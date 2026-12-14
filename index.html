@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>THE CRATE — TC-16 MK III</title>
+<title>THE CRATE — TC-16 MK III · Night Shift</title>
 <style>
 :root{
   --ground:#0a0a0b;
@@ -885,6 +885,156 @@ body:has(#djBox[open]){overflow:hidden}
 .djTitle:hover .djName{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.05em}
 #djSurface:focus-visible{outline:2px solid var(--cobalt)}
 @media(prefers-reduced-motion:reduce){.disc{transition:none}}
+/* Night Shift · the same control positions in both finishes */
+.finish{display:grid;place-items:center;min-width:32px;min-height:34px;border-radius:50%;color:inherit}
+.finish svg,.files .finish svg{height:21px;width:21px}
+#djBox header{gap:10px}
+#djBox .grill{flex:1}
+#djBox .fromGrid{font:700 13px var(--sans);padding:9px 6px;min-height:38px;color:var(--b)}
+.djGauges{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:90%;column-gap:6%}
+.djGauges b{font:700 12px/1 var(--mono);letter-spacing:.04em;white-space:pre}
+.djGauges b:last-child{text-align:right}
+.gauge{--lit:0%;--led:#de411a;display:block;height:9px;background:#1519202b;mask:repeating-linear-gradient(to right,#000 0 4.7%,transparent 4.7% 6.25%);-webkit-mask:repeating-linear-gradient(to right,#000 0 4.7%,transparent 4.7% 6.25%)}
+.gauge:after{content:"";display:block;height:100%;background:var(--led);width:var(--lit)}
+.gauge:last-child{transform:scaleX(-1);--led:#3865c7}
+#djSurface{border-radius:7px;margin:10px 0 6px;height:clamp(106px,calc(17dvh - 16px),164px);padding:12px 0;background:linear-gradient(155deg,#81879033,#a0a5aa11);box-shadow:inset 0 1px 3px #0003,0 1px #ffffff80}
+#djSurface:active .djAxis{opacity:.35}
+.djRail:before{content:"";background:linear-gradient(90deg,var(--a) 0%,var(--a) var(--x),var(--b) var(--x),var(--b) 100%);position:absolute;inset:3px;border-radius:5px}
+#djBox .djControls{gap:9px}
+#djBox .djControls .key{padding:5px;min-width:0;text-transform:none;font-size:15px;letter-spacing:-.03em}
+#djBox #djPlay{flex:1.35}
+#djBox #djRec{flex:.88}
+#djBox #djHelp{width:11%}
+#djFade{flex:1.2;box-shadow:var(--lip);color:#121419;background:#f9f9f5}
+#djFade[aria-pressed=true]{background:#a5e5b0;box-shadow:inset 0 2px 3px #12161b40}
+#djCuts{border:0}
+#djCuts button{border-radius:5px}
+#djCuts button:active{background:#0b0c0e17}
+#djBox .djControls .key:active{box-shadow:inset 0 2px 3px #0003}
+.djControls{border-top:1px solid #1112}
+.djControls #djRec[aria-pressed=true]{background:#be2916}
+@media(max-width:540px){
+ #djSurface{height:clamp(96px,calc(88dvh - 100vw - 166px),210px)}
+}
+@media(max-height:695px){
+ #djSurface{height:92px;padding:7px 0;margin:7px 0 3px}
+ #djThumb{height:46px}
+ .djScale{height:38px}
+}
+@media(max-height:598px){
+ #djSurface{height:80px;margin:5px 0 3px;padding:5px 0}
+ #djThumb{height:40px}
+ .djScale{height:30px}
+}
+@media(orientation:landscape) and (max-height:600px) and (min-width:540px){
+ #djSurface{height:40dvh;padding:10px 0}
+ #djBox header{gap:14px}
+}
+@media(max-width:380px),(orientation:landscape) and (max-width:799px){
+ #djBox .djControls .key{font-size:13px;gap:4px;padding-inline:2px}
+ #djBox .djControls{gap:6px}
+ #djBox header{gap:6px}
+ .djGauges b{font-size:11px;letter-spacing:0}
+ .djGauges{column-gap:5%}
+ .djAxis{font-size:9px}
+}
+@media(max-width:400px){
+ .files{gap:4px}
+ .brand{gap:3px}
+ .brand h1{font-size:21px}
+ .files .finish{min-width:28px}
+}
+@media(max-width:357px){
+ .files .key{width:29px}
+ .brand h1{font-size:18px}
+ .brand .files{gap:3px}
+}
+@media(pointer:coarse){
+ .pad .key{display:none}
+ .pad .num{font-size:11px}
+ .pad .lbl{letter-spacing:0;text-transform:none;font-size:12px}
+ .pad canvas{width:78%}
+}
+html.graphite{--chassis:#27292d;--ink:#f2f2ed;--ink-2:#c3c6cc;--hair:#ffffff2d;--keyface:linear-gradient(#474a4e,#383b40);--lip:inset 0 1px 1px #ffffff24,0 2px #141518,0 4px 4px #08090a7d;--darklip:inset 0 1px 1px #ffffff1f,0 2px #09090b,0 4px 5px #08090a80;--hotlip:inset 0 1px #ffffff55,0 2px #a9350c,0 4px 6px #0006;--cobalt:#90b7ff;--lcd:#090a0d}
+.graphite body{background:radial-gradient(ellipse at 42% 13%,#46494c,#1a1b1f 77%)}
+.graphite .machine,.graphite #djBox{background:linear-gradient(125deg,#36393c,#26282b 72%);box-shadow:inset 0 1px 1px #ffffff57,inset 0 -2px 2px #0003,0 4px #16181a,0 7px #101114,0 14px 16px #0006,0 35px 68px #0006}
+.graphite #djBox::backdrop{background:radial-gradient(ellipse at 45% 25%,#3a3c40,#1a1c1f 80%)}
+.graphite .grill{background:radial-gradient(#07080a 1.2px,#181a1d 1.5px,transparent 1.9px) 0 0/6px 6px;filter:drop-shadow(0 1px 0 #fff2)}
+.graphite .screw{background:radial-gradient(#070709 25%,#26272b 28%);box-shadow:inset 0 1px 2px #000a,0 1px #fff3}
+.graphite .rail,.graphite .sequence,.graphite nav,.graphite .model,.graphite nav button,.graphite dialog header,.graphite .djControls{border-color:#ffffff24;box-shadow:none}
+.graphite .rail{background:#303235}
+.graphite .railRange input::-webkit-slider-runnable-track{box-shadow:0 1px #fff2;background:#101115}
+.graphite .railRange input::-webkit-slider-thumb{background:linear-gradient(#fff,#ededeb 43%,#1b1b1d 43% 56%,#f7f8f6 56%)}
+.graphite .screen,.graphite #vBpm,.graphite .glass{box-shadow:0 1px #ffffff30,inset 0 1px 3px #0008}
+.graphite .key:disabled{color:#fff9;background:#242527;border-color:#fff3}
+.graphite #bStop,.graphite #bRec:not([aria-pressed=true]),.graphite #listen,.graphite .banks select,.graphite .files #djOpen,.graphite #djRec:not([aria-pressed=true]){background:#191a1d}
+.graphite #bPlay,.graphite #djPlay,.graphite .banks .seg button[aria-pressed=true]{color:#181818}
+.graphite .seg button:not([aria-pressed=true]){color:var(--ink-2)}
+.graphite .sw[aria-pressed=true],.graphite .seg:not(.amber) button[aria-pressed=true],.graphite nav button[aria-pressed=true]{background:#131418;color:var(--blue)}
+.graphite .banks .seg button[aria-pressed=true]{background:var(--signal);color:#101114}
+.graphite .sw .led{background:#17181a}
+.graphite .sw[aria-pressed=true] .led{background:var(--blue);box-shadow:0 0 6px #85afff9c}
+.graphite .sw.rec[aria-pressed=true] .led{background:var(--signal)}
+.graphite .pots .kh span,.graphite #seqLabel{color:var(--ink-2)}
+.graphite .pots .kv{color:var(--ink)!important}
+.graphite .rotor{background:repeating-conic-gradient(from -135deg,#b1b4ba 0deg 1.6deg,transparent 1.6deg 27deg)}
+.graphite .rotor:before{background:#303235}
+.graphite .pots label:nth-child(3){--cap:#18191c}
+.graphite .pad-well{background:#151619;box-shadow:inset 0 2px 4px #0009,0 1px #fff2}
+.graphite .pad-grid .pad{--light:#c2cee1;background:linear-gradient(145deg,#484b51,#35383d);box-shadow:inset 0 1px 2px #ffffff2b,inset 0 -1px 1px #0002,0 3px #222428,0 4px 4px #0008}
+.graphite .pad .num,.graphite .pad .key{color:#bbbfc5;border-color:#ffffff36}
+.graphite .pad .loopdot,.graphite .pad .bar{background:var(--blue)}
+.graphite .pad-grid .pad.sel,.graphite .pad-grid .pad.drop{background:var(--signal);box-shadow:var(--hotlip)}
+.graphite .pad-grid .pad.hit,.graphite .pad-grid .pad:active{background:var(--blue);box-shadow:0 0 13px #75acff54,inset 0 2px 4px #12141750}
+.graphite .pad-grid .pad:is(.sel,.hit,.drop,:active),.graphite .pad-grid .pad:is(.sel,.hit,.drop,:active) :is(.num,.key,.lbl,.tag){color:#131416;border-color:#15171855}
+.graphite .pad:is(.sel,.hit,.drop,:active) canvas{filter:brightness(.12)}
+.graphite .pad:is(.sel,.hit,.drop,:active) :is(.bar,.loopdot){background:#141517}
+.graphite .brow .steps .step{background:var(--keyface);color:var(--ink);box-shadow:var(--lip)}
+.graphite .brow .steps .step:is(:nth-child(8n+5),:nth-child(8n+6),:nth-child(8n+7),:nth-child(8n+8)){background:#202226;box-shadow:var(--darklip)}
+.graphite .brow .steps button.step.on{background:var(--signal);color:#111;box-shadow:var(--hotlip)}
+.graphite .step.cur{outline:2px solid var(--blue)}
+.graphite .step.cur:before{background:var(--blue)}
+.graphite .drawer .mod,.graphite .mod:not(.minor){background:#ffffff09;box-shadow:none}
+.graphite .dial.live .cap,.graphite dialog a,.graphite .take a{color:var(--blue)}
+.graphite .dial.live .face:after{background:#101114}
+.graphite #djSurface{background:linear-gradient(140deg,#141517,#202226);box-shadow:inset 0 1px 5px #0008,0 1px #fff2}
+.graphite .djScale{background:repeating-linear-gradient(to right,#ececed 0 1px,transparent 1px 10%);border-right-color:#ececed}
+.graphite .djScale:before{background:repeating-linear-gradient(to right,#7e8083 0 1px,transparent 1px 2.5%)}
+.graphite .djRail{box-shadow:0 1px #fff3,inset 0 2px 3px #000b;background:#08090b}
+.graphite #djThumb{background:linear-gradient(90deg,transparent 46%,#161719 46% 54%,transparent 54%),repeating-linear-gradient(90deg,#dadbd8 0 2px,#f8f9f6 2px 4px);box-shadow:inset 0 2px #fff,0 2px #92969a,0 5px 9px #000b}
+.graphite .djAxis{color:#c5c7ca}
+.graphite .gauge{background:#ffffff26;--led:var(--a)}
+.graphite #amtA{color:var(--a)}
+.graphite .gauge:last-child{--led:var(--b)}
+.graphite #amtB{color:var(--b)}
+.graphite #djCuts button:active{background:#ffffff17}
+.graphite #djFade:not([aria-pressed=true]){background:var(--b)}
+.graphite #djFade[data-deck=A]:not([aria-pressed=true]){background:var(--a)}
+.graphite #djBox select{color:#18191a;background:#ebeded}
+.graphite #djBox .djLoad{color:#141516}
+.graphite .key[disabled]{opacity:.56}
+.graphite .seg.amber button[aria-pressed=true]{color:#151617}
+.graphite .seg button:not([aria-pressed=true]):hover{background:#484c51}
+.graphite .seg{box-shadow:var(--darklip)}
+.graphite .step.cur.on:before{background:white}
+.graphite #bPlay[aria-pressed=true]{box-shadow:inset 0 2px 3px #0003,0 0 11px #ff592466}
+.graphite .sw.rec[aria-pressed=true] .led{background:var(--signal)}
+.graphite dialog input:not([type=file]):not(#q){color:#17191c}
+.graphite #djBox .finish,.graphite .files .finish{color:#e8e8e7}
+@media(max-width:355px){#djBox .fromGrid{font-size:12px;padding:3px}}
+.graphite{--chassis-hi:#43474d;--chassis-lo:#303337}
+.graphite :is(.pick,.chip2:not(.on),.res .toPad,.take a){background:var(--keyface);box-shadow:var(--lip);color:var(--ink)}
+.graphite .res:is(:hover,:focus-visible){background:#343d4e}
+.graphite .ms button.s[aria-pressed=true]{color:#151719}
+.graphite .tog:not(.ghost):not(.warn):not([aria-pressed=true]){background:var(--keyface);color:var(--ink)}
+.graphite .field input::placeholder{color:#a0a1a9}
+.graphite .step.cur:before{box-shadow:0 0 7px #9cf}
+@media(orientation:landscape) and (max-height:370px){
+ .djHead b{font-size:13px}
+ .djTempo i{display:none}
+ #djBox .fromGrid{font-size:11px;padding:2px;min-height:30px}
+}
+
 </style>
 </head>
 <body>
@@ -895,7 +1045,7 @@ body:has(#djBox[open]){overflow:hidden}
   <h1><svg class="crateMark" viewBox="0 0 40 32" aria-hidden="true"><path fill="currentColor" d="M0 1h40v5H0zM0 9h40v5H0zM0 17h13a7 7 0 0 0 14 0h13v14H0z"/></svg>The Crate</h1>
   <div class="model">TC–16 <em>MK III</em><small>Sampling workstation</small></div>
   <div class="grill"></div>
-  <div class="files">
+  <div class="files"><button class="finish" aria-label="Graphite finish" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18z"/></svg></button>
    <button id="djOpen" class="key" aria-label="Thumb DJ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="12" r="6"/><circle cx="17" cy="12" r="6"/><circle cx="7" cy="12" r="1"/><circle cx="17" cy="12" r="1"/></svg> DJ</button>
    <button class="key" id="bLoad" aria-label="Open project" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V5h7l2 3h8v3M3 19l3-8h16l-3 8z"/></svg>Open</button>
    <button class="key" id="bSave" aria-label="Save project" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3zM8 3v6h8V3M7 21v-8h10v8"/></svg>Save</button>
@@ -1242,7 +1392,7 @@ body:has(#djBox[open]){overflow:hidden}
   </div>
 </section><output id="notice" role="status" hidden></output></main>
 <dialog id="djBox" aria-label="Thumb DJ">
-  <header><h2><svg class="crateMark" viewBox="0 0 40 32" aria-hidden="true"><path fill="currentColor" d="M0 1h40v5H0zM0 9h40v5H0zM0 17h13a7 7 0 0 0 14 0h13v14H0z"/></svg>The Crate</h2><div class="grill"></div><button class="key" id="djClose" aria-label="Back to sampler">← Sampler</button></header>
+  <header><h2><svg class="crateMark" viewBox="0 0 40 32" aria-hidden="true"><path fill="currentColor" d="M0 1h40v5H0zM0 9h40v5H0zM0 17h13a7 7 0 0 0 14 0h13v14H0z"/></svg>The Crate</h2><div class="grill"></div><button class="finish" aria-label="Graphite finish" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18z"/></svg></button><button class="key" id="djClose" aria-label="Back to sampler">← Sampler</button></header>
   <div class="glass">
     <div class="djHead"><b>Thumb DJ</b><span class="djTempo"><i aria-hidden="true"></i><span id="djBpm"></span></span><time id="djTime">00:00</time></div>
     <div class="turns"><section class="turn" aria-label="Deck A">
@@ -1251,7 +1401,7 @@ body:has(#djBox[open]){overflow:hidden}
     </button>
     <button class="vinyl" aria-label="Cue deck A from the start"><canvas width="900" height="900" class="disc"></canvas></button>
     <div class="djSheet" id="sourceA" hidden>
-      <div class="djRow"><strong>Deck A</strong><button class="done">Done</button></div>
+      <div class="djRow"><strong>Deck A</strong><button class="fromGrid" aria-label="Copy sequencer pattern to deck A">+ Pattern</button><button class="done">Done</button></div>
       <div class="djInputs">
       <select class="selectClip" aria-label="Deck A source"></select>
       <button class="key djLoad" aria-label="Import audio on deck A">File</button>
@@ -1268,7 +1418,7 @@ body:has(#djBox[open]){overflow:hidden}
     </button>
     <button class="vinyl" aria-label="Cue deck B from the start"><canvas width="900" height="900" class="disc"></canvas></button>
     <div class="djSheet" id="sourceB" hidden>
-      <div class="djRow"><strong>Deck B</strong><button class="done">Done</button></div>
+      <div class="djRow"><strong>Deck B</strong><button class="fromGrid" aria-label="Copy sequencer pattern to deck B">+ Pattern</button><button class="done">Done</button></div>
       <div class="djInputs">
       <select class="selectClip" aria-label="Deck B source"></select>
       <button class="key djLoad" aria-label="Import audio on deck B">File</button>
@@ -1285,20 +1435,27 @@ body:has(#djBox[open]){overflow:hidden}
   </div>
   <div class="djStrip">
     <div id="djSurface" tabindex="0" role="slider" aria-label="Crossfader" aria-describedby="djGuide" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-      <span class="djAxis">+ High pass</span>
+      <div class="djGauges" aria-hidden="true">
+        <i class="gauge"></i><span class="djAxis">+ High pass</span><i class="gauge"></i>
+      </div>
       <div class="djScale"></div><div class="djRail"></div>
       <div id="djThumb"></div>
-      <span class="djAxis">− Low pass</span>
+      <div class="djGauges" aria-hidden="true">
+        <b id="amtA"></b><span class="djAxis">− Low pass</span><b id="amtB"></b>
+      </div>
     </div>
     <div id="djCuts"><button data-mix="0">A only</button><button data-mix=".5">50 / 50</button><button data-mix="1">B only</button></div>
     <div class="djControls">
       <button id="djPlay" class="key">Play both</button>
+      <button id="djFade" class="key" aria-pressed="false" title="Crossfade on the next beat"></button>
       <button id="djRec" class="key" aria-pressed="false">● Rec</button>
       <button class="key" id="djHelp" aria-label="How to mix" aria-expanded="false" aria-controls="howDJ">?</button>
     </div>
   </div>
   <section id="howDJ" hidden><div class="djRow"><strong>Thumb DJ</strong><button class="done">Done</button></div><p id="djGuide">Slide across the records or the fader to blend. Drag up to cut bass or down to soften the highs. Lift to keep the blend. Use the arrow keys or Home and End on a keyboard.</p>
   <p>Tap a record to restart that deck. Tap either title to load a pad or file and set the loop length. Fit stretches the loop to the chosen beat count by changing speed and pitch. Trim longer tracks on a pad first.</p>
+  <p><b>Fade</b> moves to the other deck over four beats, starting on the next beat. Tap Hold or take the fader to interrupt. Free loops keep their own speed.</p>
+  <p><b>+ Pattern</b> copies the current step grid to this deck. Change the beat in Sampler, then copy the new version to the other side. The decks share your master effects.</p>
   <p>Record saves your mix to Export. Deck choices last for this session. Spotify stays in listening mode and cannot feed the decks.</p></section>
 </dialog><dialog id="searchBox" aria-label="Dig for a record"><header><h2>Dig for a record</h2><button class="key" aria-label="Close" onclick="this.closest('dialog').close()">✕</button></header><p>Search iTunes previews. Only sample audio you have permission to use.</p>    <div class="crate-row">
       <div class="field"><input id="q" type="text" placeholder="artist or track" autocomplete="off" spellcheck="false" aria-label="Search for a track"></div>
@@ -1329,7 +1486,7 @@ body:has(#djBox[open]){overflow:hidden}
           </div>
         </div>
 <button class="key" id="resetCut" >Reset trim</button></dialog><dialog id="helpBox" aria-label="Quick guide"><header><h2>Quick guide</h2><button class="key" aria-label="Close" onclick="this.closest('dialog').close()">✕</button></header><p>Press Play to hear a beat. Tap a pad to select it, then tap steps to add or remove hits. Rec records your playing into the pattern.</p>
-<p>Open DJ and slide across the records to mix. Tap a track name to load a sample or file. Drag vertically to filter the sound.</p>
+<p>Use the half-circle switch for graphite or silver. Open DJ and slide across the records to mix. Tap a track name to load a loop, file or pad. Choose + Pattern to copy a beat from the sequencer. Drag vertically to filter the sound.</p>
 <p>Choose an empty bank for new sounds. Import a file, record a mic or use ROM for raw PCM. Spotify opens a separate listening session.</p>
 <p>Drag the edges of the waveform to trim. Drag knobs vertically or double-click to reset. Use Edit for layers, mixer, timeline and song patterns.</p>
 <p>Save stores the pad setup and patterns. Bounce live loops and takes separately before closing.</p>  <div class="pane">
@@ -5682,6 +5839,26 @@ $("#romDemo").onclick=()=>{
   $("#instrument").dispatchEvent(new Event("change"));
 };
 
+(()=>{
+  // A single finish switch follows the player between both panels.
+  const switches=document.querySelectorAll(".finish");
+  function finish(dark){
+    document.documentElement.classList.toggle("graphite",dark);
+    switches.forEach(button=>{
+      button.setAttribute("aria-pressed",String(dark));
+      button.title=dark?"Switch to silver":"Switch to graphite";
+    });
+  }
+  let dark=true;
+  try{dark=localStorage.getItem("tc16.finish")!=="silver";}catch{}
+  finish(dark);
+  switches.forEach(button=>button.onclick=()=>{
+    dark=!dark;finish(dark);
+    padEls.forEach((el,i)=>drawMini(el.querySelector("canvas"),pads[idx(i)]));
+    try{localStorage.setItem("tc16.finish",dark?"graphite":"silver");}catch{}
+  });
+})();
+
 /* Thumb DJ. Only local buffers enter the two deck channels. */
 (()=>{
   const box=$("#djBox"), pad=$("#djSurface"), info=$("#djInfo");
@@ -5696,10 +5873,10 @@ $("#romDemo").onclick=()=>{
   let context, low, high, demos, frame, startAt, gesture;
   let active=false, mix=.5, sweep=0, recordingMix=false;
 
-  // Two compatible four-bar breaks, synthesised from the built-in kit.
+  // Six compatible four-bar loops from the onboard kit and synth.
   function grooves(){
     const kit=renderROM(), sr=16000, step=sr*60/96/4, length=64*step;
-    return ["Night bus","Dub garden"].map((title,side)=>{
+    return ["Night bus","Dub garden","Silk keys","Break 04","Neon run","Low tide"].map((title,side)=>{
       const buffer=new AudioBuffer({numberOfChannels:1,length,sampleRate:sr});
       const channel=buffer.getChannelData(0);
       function note(slot,beat,gain,pitch=0){
@@ -5709,8 +5886,54 @@ $("#romDemo").onclick=()=>{
           channel[(offset+i)%length]+=wave[Math.floor(i*rate)]*gain;
         }
       }
+      // Additional four-bar parts in the same key. Wrap each synth voice
+      // through the seam so the last chord can ring into the first bar.
+      function key(at,semi,decay,level,tone){
+        const hz=196*2**(semi/12), offset=Math.round(at*step);
+        const n=Math.floor(Math.min(4,decay*8)*sr);
+        for(let i=0;i<n;i++){
+          const t=i/sr, a=2*Math.PI*t*hz, env=Math.exp(-t/decay);
+          const partial=tone?Math.sin(a+.9*env*Math.sin(2*a))+.18*Math.sin(a*3.01):
+            Math.sin(a)*.58+.42*Math.sin(a*1.006)+.21*Math.sin(a*2.01);
+          channel[(offset+i)%length]+=level*partial*env*Math.min(1,t/(tone ? .003 : .025));
+        }
+      }
       for(let bar=0;bar<4;bar++){
         const t=bar*16, root=[0,0,5,-2][bar];
+        if(side===2){
+          for(const i of [0,6.1,10]){
+            for(const n of [0,3,7,10,14]) key(t+i,root+n,.35,i===0?.115:.072,1);
+          }
+          for(const i of [0,8]) note(12,t+i,.55,root);
+          for(const i of [2,6,10,14]) note(11,t+i,.32,-5);
+          note(3,t+12,.26,-3);
+          continue;
+        }
+        if(side===3){
+          for(const i of [0,3.16,7,10,14]) note(0,t+i,.67,-1);
+          for(const i of [4,12,15.1]) note(2,t+i,i>13?.19:.55,3);
+          for(let i=0;i<16;i++) note(i===6?9:8,t+i+(i%2?.16:0),i%2?.1:.21,1);
+          for(const i of [2,5.15,9,13.15]) note(6,t+i,.37,i%3-5);
+          if(bar%2) note(7,t+14,.23,7);
+          continue;
+        }
+        if(side===4){
+          for(let i=0;i<16;i++){
+            const semi=root+[0,7,12,15,19,15,12,7][i%8];
+            key(t+i,semi,.091,i%2?.13:.22,1);
+            key(t+i+3,semi,.115,.058,1);
+          }
+          for(const i of [0,4,8,12]) note(0,t+i,.54);
+          continue;
+        }
+        if(side===5){
+          for(const n of [-12,3,7,10,14]) key(t,root+n,.98,.175,0);
+          key(t+6,root+19,.41,.15,0);
+          key(t+11,root+14,.3,.13,0);
+          for(const i of [2,6,10,14]) note(9,t+i,.12,-6);
+          note(10,t,.09,-10);
+          continue;
+        }
         for(const i of side?[0,4,8,12]:[0,3.12,10,bar%2?14:9.12]) note(0,t+i,.74);
         for(const i of [4,12]) note(side?3:2,t+i+.04,.48);
         for(let i=0;i<16;i+=2) note(i%4&&side?9:8,t+i,i%4?.26:.16,side?2:0);
@@ -5741,11 +5964,150 @@ $("#romDemo").onclick=()=>{
     high=ctx.createBiquadFilter(); high.type="highpass";
     low.Q.value=high.Q.value=-3;
     low.connect(high); high.connect(master);
-    sides.forEach(d=>{d.volume=ctx.createGain(); d.volume.connect(low);});
+    sides.forEach(d=>{
+      d.volume=ctx.createGain();
+      d.volume.connect(low);
+      d.meter=ctx.createAnalyser();
+      d.meter.fftSize=1024;
+      d.volume.connect(d.meter);
+      d.samples=new Float32Array(d.meter.fftSize);
+      d.led=box.querySelectorAll(".gauge")[d.index];
+      d.peak=0;
+    });
     applyMix(true);
   }
-  function applyMix(now=false){
+  // The audio thread owns the fade. Frames only read the position for the display.
+  const fadeKey=$("#djFade");
+  let fade=null;
+  function mixAt(time){
+    if(!fade) return mix;
+    const x=clamp((time-fade.start)/fade.length,0,1);
+    return fade.from+(fade.to-fade.from)*x*x*(3-2*x);
+  }
+  function gainAt(index,position){
+    const angle=position*Math.PI/2;
+    return .68*(index?Math.sin(angle):Math.cos(angle));
+  }
+  function updateFadeKey(){
+    const target=fade?fade.to:mix<=.5?1:0;
+    const label=fade?"Hold":target?"Fade → B":"A ← Fade";
+    if(fadeKey.textContent!==label){
+      fadeKey.textContent=label;
+      fadeKey.setAttribute("aria-label",fade?"Hold current blend":"Fade to deck "+(target?"B":"A")+" over one bar");
+      fadeKey.setAttribute("aria-pressed",String(!!fade));
+      fadeKey.dataset.deck=target?"B":"A";
+    }
+  }
+  function tickFade(now){
+    if(!fade) return;
+    mix=mixAt(now);
+    const remaining=(fade.start+fade.length-now)/fade.length;
+    const target=fade.to?"B":"A";
+    if(remaining<=0){mix=fade.to; fade=null;}
+    showMix();
+    if(fade){
+      const status=now<fade.start?"Next beat → "+target:
+        "Fade to "+target+" · "+Math.ceil(4*remaining)+" / 4";
+      if(info.textContent!==status) info.textContent=status;
+    }
+  }
+  function takeControl(){
+    if(!fade) return;
+    const now=context.currentTime;
+    mix=mixAt(now);
+    fade=null;
+    for(const d of sides){
+      const gain=d.volume.gain;
+      gain.cancelScheduledValues(now);
+      gain.setValueAtTime(gainAt(d.index,mix),now);
+    }
+    showMix();
+  }
+  fadeKey.onclick=()=>{
+    if(fade){takeControl();return;}
+    if(gesture) return;
+    playBoth();
+    const now=context.currentTime, beat=60/bpm;
+    const start=startAt+Math.max(0,Math.ceil((now+.012-startAt)/beat))*beat;
+    fade={start,length:4*beat,from:mix,to:mix<=.5?1:0};
+    for(const d of sides){
+      const gain=d.volume.gain;
+      gain.cancelScheduledValues(now);
+      gain.setValueAtTime(gain.value,now);
+      gain.linearRampToValueAtTime(gainAt(d.index,mix),start);
+      // Short linear segments allow manual takeover even on mobile engines
+      // without cancelAndHoldAtTime. Preserve the same equal-power law.
+      for(let i=1;i<=96;i++){
+        const t=start+fade.length*i/96;
+        gain.linearRampToValueAtTime(gainAt(d.index,mixAt(t)),t);
+      }
+    }
+    tickFade(now);
+  };
+  function levels(clear=false){
+    for(const d of sides){
+      let peak=0;
+      if(!clear && !motion.matches){
+        d.meter.getFloatTimeDomainData(d.samples);
+        for(const value of d.samples) peak=Math.max(peak,Math.abs(value));
+      }
+      d.peak=clear||motion.matches?0:Math.max(peak,d.peak*.89);
+      const lit=Math.round(16*clamp((20*Math.log10(d.peak+.00001)+48)/48,0,1));
+      if(d.lit!==lit){
+        d.lit=lit;
+        d.led.style.setProperty("--lit",lit*6.25+"%");
+      }
+    }
+  }
+  // Freeze the audible step grid before the common live master chain. Two
+  // passes carry decays over the loop seam. Retain only the second pass.
+  async function copyPattern(d){
+    const token=++d.ticket, length=patLen(), step=stepDur(), duration=length*step;
+    const rows=pads.filter((p,i)=>p.buffer && audible(i) && p.steps.slice(0,length).some(Boolean));
+    if(!rows.length){info.textContent="Add some hits in the sequencer first";return;}
+    info.textContent="Loading pattern…";
+    try{
+      const buffer=await renderOffline(duration*2,oc=>{
+        for(const row of rows){
+          let prev;
+          for(let n=0;n<length*2;n++){
+            const i=n%length;
+            if(!row.steps[i]) continue;
+            const when=step*(n+(i%2?swing/100:0));
+            if(prev && row.mono) cutVoice(prev,when);
+            prev=schedVoice(oc,oc.destination,row,when,{offline:true,until:duration*2,velocity:row.steps[i],max:row.lens?.[i]});
+          }
+        }
+      },2);
+      if(!box.open || token!==d.ticket) return;
+      const sr=buffer.sampleRate, frames=Math.round(duration*sr);
+      const loop=context.createBuffer(2,frames,sr);
+      let peak=0;
+      for(let ch=0;ch<2;ch++){
+        const part=buffer.getChannelData(ch).subarray(frames,frames*2);
+        loop.copyToChannel(part,ch);
+        for(const v of part) peak=Math.max(peak,Math.abs(v));
+      }
+      if(peak<.00001){info.textContent="Pattern is silent · Check pad levels";return;}
+      d.pattern={title:"Pattern "+(d.index?"B":"A"),buffer:loop,start:0,end:loop.duration,
+        rate:1,beats:length/4,level:Math.min(1,.95/peak)};
+      choices(d); loadSide(d,d.pattern,"pattern");
+      if(opener===d.el.querySelector(".djTitle")) hidePanel(true);
+      info.textContent="Pattern copied · Edit the grid to make another";
+    }catch{
+      if(token===d.ticket) info.textContent="Couldn’t copy this pattern · Try fewer bars";
+    }
+  }
+  const readA=$("#amtA"), readB=$("#amtB");
+  function showMix(){
     const a=Math.round(100*(1-mix)), b=100-a;
+    updateFadeKey();
+    if(readA.textContent!=="A  "+a+"%"){
+      readA.textContent="A  "+a+"%";
+      readB.textContent=b+"%  B";
+      pad.setAttribute("aria-valuenow",b);
+      pad.setAttribute("aria-valuetext","A "+a+"%, B "+b+"%");
+    }
     box.style.setProperty("--x",b+"%");
     box.style.setProperty("--y",50-sweep*28+"%");
     sides.forEach((d,i)=>{
@@ -5754,17 +6116,20 @@ $("#romDemo").onclick=()=>{
       d.disc.style.setProperty("--shift",(1-2*d.index)*Math.max(0,amount-.5)*12+"%");
       d.disc.style.opacity=.52+.48*Math.min(1,amount*2);
     });
-    pad.setAttribute("aria-valuenow",b);
-    pad.setAttribute("aria-valuetext","A "+a+"%, B "+b+"%");
-    if(active) info.textContent="A "+a+"%   ·   "+(sweep? (sweep>0?"HP ":"LP ")+Math.round(Math.abs(sweep)*100)+"%":"BLEND")+"   ·   "+b+"% B";
+    if(active && !fade){
+      const status=sweep?(sweep>0?"HP ":"LP ")+Math.round(Math.abs(sweep)*100)+"% · Release to clear":"BLEND · Drag up or down to filter";
+      if(info.textContent!==status) info.textContent=status;
+    }
+  }
+  function applyMix(now=false){
+    showMix();
     if(!context) return;
     function glide(param,value){
       if(now) param.value=value;
       else param.setTargetAtTime(value,context.currentTime,.009);
     }
     // Equal-power curve with headroom for simultaneous peaks.
-    glide(sides[0].volume.gain,.68*Math.cos(mix*Math.PI/2));
-    glide(sides[1].volume.gain,.68*Math.sin(mix*Math.PI/2));
+    sides.forEach(d=>glide(d.volume.gain,gainAt(d.index,mix)));
     glide(high.frequency,16*Math.pow(210,Math.max(0,sweep)));
     glide(low.frequency,Math.min(20500,context.sampleRate*.48)*Math.pow(.012,Math.max(0,-sweep)));
   }
@@ -5915,6 +6280,8 @@ $("#romDemo").onclick=()=>{
         d.disc.style.transform="rotate("+(360*turn)+"deg)";
       }
     }
+    tickFade(now);
+    levels();
     drawMix(Math.max(0,now-startAt));
     if(recordingMix){
       const label="■ "+Math.floor(now-recordStart)+" s";
@@ -6019,6 +6386,8 @@ $("#romDemo").onclick=()=>{
     }
   }
   function halt(){
+    takeControl();
+    levels(true);
     active=false;
     cancelAnimationFrame(frame);
     sides.forEach(d=>{retire(d); d.progress=0; d.disc.style.transform="";});
@@ -6058,7 +6427,12 @@ $("#romDemo").onclick=()=>{
   }
   function choices(d){
     const menu=d.choice;
-    menu.replaceChildren(new Option("Demo · "+demos[d.index].title,"demo"));
+    menu.replaceChildren();
+    const group=document.createElement("optgroup");
+    group.label="Crate loops";
+    demos.forEach((loop,i)=>group.append(new Option(loop.title,i===d.index?"demo":"loop"+i)));
+    menu.append(group);
+    if(d.pattern) menu.add(new Option("Saved · "+d.pattern.title,"pattern"));
     if(d.upload) menu.add(new Option("File · "+d.upload.title,"file"));
     pads.forEach((p,i)=>{
       if(!p.buffer || p.end-p.start<.005) return;
@@ -6067,7 +6441,15 @@ $("#romDemo").onclick=()=>{
     });
     menu.value=d.source;
   }
+  function selectedClip(d,key){
+    if(key==="demo") return demos[d.index];
+    if(key.startsWith("loop")) return demos[Number(key.slice(4))];
+    if(key==="pattern") return d.pattern;
+    if(key==="file") return d.upload;
+    return padClip(+key);
+  }
   for(const d of sides){
+    d.el.querySelector(".fromGrid").onclick=()=>copyPattern(d);
     d.el.querySelector(".djLoad").onclick=()=>d.file.click();
     d.file.onchange=async()=>{
       const file=d.file.files?.[0]; d.file.value="";
@@ -6088,7 +6470,7 @@ $("#romDemo").onclick=()=>{
     d.choice.onchange=()=>{
       d.ticket++;
       const key=d.choice.value;
-      const clip=key==="demo"?demos[d.index]:key==="file"?d.upload:padClip(+key);
+      const clip=selectedClip(d,key);
       if(clip) loadSide(d,clip,key);
     };
     d.fit.onchange=()=>{align(d);if(!active) drawMix(0);};
@@ -6105,6 +6487,7 @@ $("#romDemo").onclick=()=>{
       const dx=e.clientX-touch.x, dy=touch.y-e.clientY;
       if(!touch.moved && Math.hypot(dx,dy)<8) return;
       if(gesture && gesture!==touch) return;
+      if(fade){takeControl(); touch.mix=mix;}
       gesture=touch; touch.moved=true;
       const size=vinyl.clientWidth;
       mix=clamp(touch.mix+dx/(size*1.45),0,1);
@@ -6140,7 +6523,7 @@ $("#romDemo").onclick=()=>{
     box.scrollTop=0;
     for(const d of sides){
       choices(d);
-      const clip=d.source==="file"?d.upload:d.source==="demo"?demos[d.index]:padClip(+d.source);
+      const clip=selectedClip(d,d.source);
       const fit=d.fit.value;
       const same=clip && d.clip?.buffer===clip.buffer;
       loadSide(d,clip||demos[d.index],clip?d.source:"demo");
@@ -6176,6 +6559,7 @@ $("#romDemo").onclick=()=>{
   pad.onpointerdown=e=>{
     if(gesture || !e.isPrimary || e.button!==0) return;
     e.preventDefault(); pad.focus({preventScroll:true}); pad.setPointerCapture(e.pointerId);
+    takeControl();
     gesture={id:e.pointerId,y:e.clientY};
     glide(e); playBoth();
   };
@@ -6184,10 +6568,10 @@ $("#romDemo").onclick=()=>{
   pad.onkeydown=e=>{
     const x={ArrowLeft:mix-.05,ArrowRight:mix+.05,Home:0,End:1}[e.key];
     if(typeof x!=="number") return;
-    e.preventDefault(); mix=clamp(x,0,1); playBoth(); applyMix();
+    e.preventDefault(); takeControl(); mix=clamp(x,0,1); playBoth(); applyMix();
   };
   box.querySelectorAll("[data-mix]").forEach(button=>{
-    button.onclick=()=>{mix=+button.dataset.mix; playBoth(); applyMix();};
+    button.onclick=()=>{takeControl();mix=+button.dataset.mix; playBoth(); applyMix();};
   });
   window.addEventListener("pagehide",()=>{ if(box.open) halt(); });
 })();
