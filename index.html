@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>THE CRATE — TC-16 MK II</title>
+<title>THE CRATE — TC-16 MK III</title>
 <style>
 :root{
   --ground:#0a0a0b;
@@ -390,7 +390,7 @@ canvas#trim{display:block;width:100%;height:30px;margin-top:7px;cursor:ew-resize
   .th .nm{font-size:8px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
-/* TC-16 Mk II front panel */
+/* TC-16 front panel */
 :root{--signal:#ff5924;--ink:#212220;--chassis:#dedbd1;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--sans:"Helvetica Neue",Arial,sans-serif}
 [hidden]{display:none!important}
 html,body{height:auto;min-height:100vh}
@@ -687,97 +687,204 @@ dialog label>*{display:block;width:100%;margin-top:6px}
 #romFile{display:block}
 #searchBox .res .t,#searchBox .res .a,#searchBox .status{font-size:12px}
 #searchBox .res{min-height:48px}
-/* Two-deck thumb mixer */
-.files #djOpen{gap:6px;background:linear-gradient(#ff7847,#ff5723);color:#201c18;font:bold 13px var(--sans);width:auto;padding:5px 12px;box-shadow:inset 0 1px #fffa,0 2px #ac421a,0 3px 5px #0003}
-.files #djOpen svg{height:21px;width:21px}
-@media(max-width:760px){.files #djOpen{padding:4px 8px;gap:4px}}
+/* TC–16 • control surfaces */
+:root{--chassis:#dadcdb;--ink:#17191c;--ink-2:#43464b;--signal:#ff582d;--cobalt:#3869c8;--lcd:#0b0c0f;--blue:#86b1ff;--keyface:linear-gradient(#f9f9f7,#ebedec);--lip:inset 0 1px 1px #fff9,0 2px 0 #a9acaf,0 3px 4px #10151b36;--darklip:inset 0 1px #ffffff2b,0 2px 0 #101115,0 3px 4px #10151b38;--hotlip:inset 0 1px #ffffff63,0 2px #b74218,0 3px 4px #10151b40}
+body{background:#adb1b5}
+.machine,#djBox{background:linear-gradient(115deg,#e9eae9,#d4d6d5);box-shadow:inset 0 2px 2px #fff9,inset 0 -1px 3px #0002,0 4px #9b9e9f,0 6px #76797d,0 12px 14px #161c2436,0 35px 65px #14182238;border-radius:14px}
+.machine:after{opacity:.038}
+.brand h1,#djBox header h2{font-style:normal;font-weight:700;letter-spacing:-.075em;text-transform:none;display:flex;align-items:center;gap:.29em;-webkit-text-stroke:.02em}
+.brand h1 .crateMark,#djBox .crateMark{color:var(--signal);height:.79em}
+.model small{letter-spacing:.08em}
+.grill{background:radial-gradient(#202327 1.1px,#494c51 1.4px,transparent 1.8px) 0 0/6px 6px}
+.screw{width:7px;height:7px;background:radial-gradient(#3f4246 25%,#a4a7aa 28%);box-shadow:inset 0 1px 2px #0005,0 1px #fff}
+.rail{background:var(--chassis)}
+.key,.key.sm,.sw,.btn,select,.seg button{letter-spacing:.035em;border-color:#151b211a;border-radius:5px;background:var(--keyface);box-shadow:var(--lip)}
+.seg button{box-shadow:none;border-radius:0}
+.run button,#listen,.banks select,.key[aria-expanded=true],.seg button[aria-pressed=true],.sw[aria-pressed=true]{background:#2b2e32;color:white;box-shadow:var(--darklip)}
+#bPlay,#djPlay{background:var(--signal);box-shadow:var(--hotlip);color:#101114}
+.files #djOpen{font:bold 13px var(--sans);width:auto;padding:4px 12px;gap:6px;background:#17191d;color:white;box-shadow:var(--darklip)}
+.files #djOpen svg{height:23px;width:23px;stroke:none}
+#djOpen circle:nth-child(1){fill:#ff6045}
+#djOpen circle:nth-child(2){fill:var(--blue)}
+#djOpen circle:nth-child(n+3){fill:#111}
+#vBpm,.screen,#notice,#rawWave{background:var(--lcd);color:#f6f6f0}
+#vBpm{color:var(--blue)}
+.screen{border-color:var(--lcd);border-radius:8px}
+.displayTitle{font:700 21px/1 var(--sans);letter-spacing:-.05em;gap:9px;text-transform:none}
+.displayTitle b{background:var(--signal);color:#0f1012;font:700 13px var(--mono)}
+.displayTitle span,.scr-foot{color:#c4c8ce;letter-spacing:.02em}
+.displayTitle span{font:700 12px var(--mono)}
+.pots label{--cap:#78aaff;--bottom:#4169a6;--stripe:#111}
+.pots label:nth-child(2){--cap:#f6f6f3;--bottom:#a6a9a8}
+.pots label:nth-child(3){--cap:#33373a;--bottom:#111317;--stripe:white}
+.pots label:nth-child(4){--cap:#ff6336;--bottom:#bf4218}
+.rotor{background:repeating-conic-gradient(from -135deg,#181a1d 0deg 1.6deg,transparent 1.6deg 27deg)}
+.rotor:after{display:none}
+.pots label:after{background:linear-gradient(120deg,#ffffff14,#00000007),var(--cap);box-shadow:inset 0 2px 2px #fff6,inset 0 -1px 2px #0002,0 4px var(--bottom),0 6px 6px #0a0c1355,0 2px 0 3px #10131727}
+.pots label:before{background:var(--stripe);border-radius:1px;box-shadow:0 1px #ffffff40}
+.pots .kh{margin-top:3px}
+.pots .kv{color:#45484c!important}
+.pad-well{background:#b6b8ba;box-shadow:0 1px #fff9,inset 0 2px 4px #0004;border-radius:8px}
+.pad-grid .pad{--light:#25292e;border-radius:6px;box-shadow:inset 0 1px 2px #fffc,inset 0 -1px 1px #0001,0 3px #9b9e9f,0 4px 5px #10131b63;background:linear-gradient(145deg,#f7f8f6,#eaebe9);color:var(--ink)}
+.pad .num,.pad .key,.pad.sel .num{color:#42474a}
+.pad .key{background:none;border:1px solid #12161940;box-shadow:none}
+.pad canvas{width:66%}
+.pad .lbl{letter-spacing:.025em}
+.pad-grid .pad.sel,.pad-grid .pad.drop{box-shadow:var(--hotlip);background:var(--signal)}
+.pad.sel .num,.pad.sel .key{color:#121316}
+.pad-grid .pad.hit,.pad-grid .pad:active{background:var(--blue);box-shadow:inset 0 1px 3px #0003,0 1px #496391}
+.brow .steps .step{border-radius:4px;background:var(--keyface);box-shadow:var(--lip)}
+.brow .steps .step:nth-child(8n+5),.brow .steps .step:nth-child(8n+6),.brow .steps .step:nth-child(8n+7),.brow .steps .step:nth-child(8n+8){background:#b8babc;box-shadow:inset 0 1px #fff6,0 2px #86898b,0 3px 4px #0002}
+.brow .steps button.step.on{background:var(--signal);box-shadow:var(--hotlip);color:var(--ink)}
+.brow .step:before{background:#65696b;height:3px}
+.brow .step.on:before{background:#242426}
+.brow .step.cur:before{background:white;box-shadow:0 0 6px white}
+nav button{letter-spacing:.035em;display:flex;justify-content:center;align-items:center;gap:7px}
+nav button:before,nav button[aria-pressed=true]:before{content:none}
+nav button[aria-pressed=true]{background:#232529}
+nav button[aria-pressed=true] svg{color:var(--blue)}
+.mod:not(.minor),.mod.perform{background:#ffffff45;box-shadow:0 1px #fff8,inset 0 1px 1px #17191d22;border-radius:6px}
+.mod.minor>.silk{opacity:.92;font-size:10px}
+.pad .bar{background:#141518}
+.pad .loopdot{background:#2a427c}
+.dial .face{background:#35383d;box-shadow:inset 0 2px 2px #fff4,0 3px #131516,0 5px 5px #0a0c1355}
+.dial.live .face{background:var(--blue);box-shadow:inset 0 2px 2px #fff6,0 3px #4468a4,0 5px 5px #0a0c1355}
+.dial .face:after{box-shadow:none;border-radius:0}
+.dial.live .face:after{background:var(--ink);box-shadow:none}
+.dial.live .cap{color:#143575}
+.drawer .hint,.hint{color:var(--ink-2)}
+dialog h2,.seqRow h2{font-size:18px;letter-spacing:-.04em;text-transform:none}
+dialog h2{font-size:22px}
+dialog a{color:#214d99}
+dialog::backdrop{background:#171b226b;backdrop-filter:blur(7px)}
+@media(max-width:760px){
+ .files #djOpen{padding:4px 8px;gap:4px}
+ .displayTitle{font-size:16px}
+ .displayTitle b,.displayTitle span{font-size:11px}
+ .seqRow h2{font-size:14px}
+ .pots .kh{margin-top:-1px}
+ .rail .key,.editkeys button,.toolbar button{letter-spacing:0}
+ nav button{font-size:10px}
+}
 @media(max-width:430px){.model{display:none}}
-@media(max-width:365px){.files #djOpen svg{display:none}.brand h1{font-size:20px}.files{gap:4px}}
+@media(max-width:365px){.files #djOpen svg{display:none}.brand h1{font-size:20px}.files{gap:4px}.seqRow h2{font-size:12px}}
+/* Two-deck thumb mixer */
 body:has(#djBox[open]){overflow:hidden}
-#djBox{--a:#ff7843;--b:#8adebc;--x:50%;--y:50%;width:min(545px,97vw);max-height:96dvh;overscroll-behavior:contain;padding:18px 20px 13px;background:linear-gradient(145deg,#eeece3,#cfcdc4);box-shadow:inset 0 2px #fff,0 5px #938f86,0 15px 50px #0009}
-#djBox header{margin-bottom:12px;padding-bottom:10px;gap:12px}
-#djBox h2{font:1000 italic 25px/.98 var(--sans);letter-spacing:-1.5px;-webkit-text-stroke:.6px}
-#djBox em{color:#ec4816}
-#djBpm{font:bold 13px var(--mono);color:#acfbce;background:#12201d;box-shadow:inset 0 2px 4px #000,0 1px white;padding:6px 9px;border-radius:4px;margin-left:auto}
-#djClose{width:39px;height:37px;font-size:15px}
-.turns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.turn{--label:var(--a);position:relative;min-width:0}
-.turn+.turn{--label:var(--b)}
-.djTitle{display:flex;gap:8px;align-items:center;background:#242522;border-radius:7px 7px 0 0;padding:8px 10px;color:white;font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.02em}
-.djTitle strong{background:var(--label);border-radius:2px;padding:3px 6px;color:#131413}
-.djName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vinyl{width:100%;display:grid;place-items:center;background:linear-gradient(#242522,#343532 76%,#242522);padding:4px 0 10px;position:relative;user-select:none}
-.disc{display:grid;place-items:center;width:min(85%,23dvh,194px);aspect-ratio:1;position:relative;border-radius:50%;box-shadow:0 0 0 2px #151515,0 0 0 4px #84847c,0 4px 10px 4px #000a;
- background:repeating-radial-gradient(circle,#0000 0 1.3px,#08090799 1.5px 2px),conic-gradient(from 21deg,#0e0f0f,#161617 10%,#5f615f 19%,#171818 25%,#090909 37%,#292929 44%,#101011 54%,#575954 69%,#101111 77%,#212324 90%,#0e0f0f)}
-.disc:before{content:"";position:absolute;inset:6%;border-radius:50%;border:1px solid #ffffff20;box-shadow:0 0 0 3px #0004,inset 0 0 0 8px #17171633}
-.disc b{position:relative;display:grid;place-items:start center;background:var(--label);border-radius:50%;width:40%;aspect-ratio:1;box-shadow:0 0 0 4px #101010,0 0 0 5px #626262;color:#181a18;font:1000 italic clamp(14px,4.6vw,19px)/1.12 var(--sans);padding-top:4%}
-.disc b:before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:10%;height:10%;background:linear-gradient(#fff,#747473);border-radius:50%;box-shadow:0 0 0 2px #151715}
-.disc b:after{content:"";position:absolute;bottom:14%;height:12%;width:58%;background:repeating-linear-gradient(#181919 0 2px,transparent 2px 4px)}
-.disc:after{content:"";position:absolute;left:49%;top:2%;height:12%;width:2%;background:#eeeae1}
-.track{position:relative;background:#141614;border-radius:0 0 7px 7px;overflow:hidden}
-.track canvas{width:100%;height:36px;display:block;color:var(--label)}
-.track i{height:100%;position:absolute;top:0;width:2px;background:white;box-shadow:0 0 6px #fff}
-.djInputs,.djControls,#djCuts{display:flex;align-items:center;gap:8px;margin-top:10px}
-#djBox select,#djBox .djLoad{min-width:0;height:38px;font:700 11px var(--mono);letter-spacing:0;padding:4px 8px}
-#djBox select{flex:1}
-#djBox .fitClip{width:100%;margin-top:7px}
-.djControls{margin-top:14px}
-.djControls button{flex:1;height:44px;font-size:12px}
-#djPlay{background:linear-gradient(#40423e,#242523);box-shadow:0 2px #111,0 3px 5px #0004;color:white}
-#djRec[aria-pressed=true]{background:#c64220;color:#fff}
-#djSave{margin:0;padding:8px 4px;font-size:12px}
-.djInfo{min-height:39px;display:grid;align-items:center;text-align:center;font:600 12px/1.3 var(--mono)}
-#djSurface{position:relative;height:clamp(102px,21dvh,178px);touch-action:none;user-select:none;cursor:crosshair;border-radius:10px;color:#c4c4bd;box-shadow:inset 0 2px 7px #000,0 1px 1px #fff;overflow:hidden;
- background:linear-gradient(90deg,#ff69342a,transparent 41% 59%,#93eac824),linear-gradient(#ffffff09 1px,transparent 1px) center/100% 20%,linear-gradient(90deg,#ffffff09 1px,transparent 1px) center/10% 100%,#212320}
-#djSurface:focus-visible{outline:3px solid #3561cc}
-.djAxis{position:absolute;left:0;right:0;top:10px;text-align:center;font:700 10px var(--mono);letter-spacing:.16em;text-transform:uppercase}
-.djAxis:last-child{top:auto;bottom:10px}
-.djRail,.djScale{position:absolute;left:8%;right:8%;top:50%;height:7px;border-radius:6px;box-shadow:inset 0 2px 2px #0007,0 1px #fff4;background:linear-gradient(to right,var(--a) var(--x),var(--b) var(--x));transform:translateY(-50%)}
-.djScale{height:23px;box-shadow:none;background:repeating-linear-gradient(to right,#eceee977 0 1px,transparent 1px 5%)}
-#djThumb{position:absolute;top:var(--y);left:calc(8% + .84 * var(--x));width:42px;height:58px;border:2px solid #151615;transform:translate(-50%,-50%);border-radius:7px;
-  box-shadow:inset 0 2px #fff,0 4px #121411,1px 6px 7px #0007;background:linear-gradient(90deg,transparent 45%,#252521 45% 55%,transparent 55%),linear-gradient(#e9e8df 0%,#969691 20%,#eeede7 30%,#efeee9 70%,#969691 80%,#f4f2ed)}
-#djCuts{gap:0}
-#djCuts button{flex:1;padding:11px 4px;font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase}
-#djCuts button+button{border-left:1px solid #0002}
-#djCuts button:active{background:#0001}
-#djBox summary{cursor:pointer;text-align:center;font-size:12px;padding:8px;color:#41413f}
-#djBox details{margin-top:5px;border-top:1px solid #0002}
+#djBox{--a:#ff6045;--b:#85afff;--x:50%;--y:50%;width:min(700px,97vw,calc(82dvh - 191px));min-width:min(97vw,358px);max-width:98vw;max-height:97dvh;overscroll-behavior:contain;padding:clamp(12px,2.2dvh,22px);overflow-x:hidden}
+#djBox::backdrop{background:#a4a9afeb;backdrop-filter:blur(16px)}
+#djBox header{border:0;margin:0 0 13px;padding:0;gap:18px}
+#djBox header h2{font-size:25px}
+#djBox .grill{max-width:130px;height:24px;display:block}
+#djClose{min-height:36px}
+.glass{background:var(--lcd);border-radius:9px;box-shadow:0 1px 1px #fff,inset 0 2px 4px #0009;color:#faf9f2;container-type:inline-size;padding:3% 4% 2%;overflow:hidden}
+.djHead,.djRow,.djInfo,.djTempo{display:flex;justify-content:space-between;align-items:center}
+.djHead{border-bottom:1px solid #f8f8f675;padding-bottom:2%;font:700 clamp(12px,3cqw,16px) var(--mono)}
+.djHead b{font:700 clamp(15px,3.8cqw,21px) var(--sans);letter-spacing:-.05em}
+.djTempo{gap:7px}
+.djTempo i{width:25px;height:11px;background:repeating-linear-gradient(90deg,#ffffff50 0 4px,transparent 4px 7px);position:relative}
+.djTempo i:after{content:'';position:absolute;left:0;width:4px;height:100%;background:white}
+.djTempo i[data-beat="1"]:after{left:7px}
+.djTempo i[data-beat="2"]:after{left:14px}
+.djTempo i[data-beat="3"]:after{left:21px}
+.turns{display:grid;grid-template-columns:1fr 1fr;position:relative;isolation:isolate}
+.turns:before{content:"";position:absolute;left:46%;top:4cqw;width:8%;height:4.8cqw;background:currentColor;clip-path:polygon(0 44%,80% 44%,58% 10%,67% 0,100% 50%,67% 100%,58% 90%,80% 56%,0 56%)}
+.turn{min-width:0;color:var(--a)}
+.turn+.turn{color:var(--b)}
+.djTitle{display:block;width:90%;text-align:left;padding:2.6cqw 0 1.5cqw}
+.turn+.turn .djTitle{margin-left:auto;text-align:right}
+.djName{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#faf9f2;font:700 7.45cqw/1.08 var(--sans);letter-spacing:-.065em;padding-right:1px}
+.djTitle span{display:block;font:700 clamp(12px,3.7cqw,20px)/1.4 var(--sans);letter-spacing:-.025em}
+.djTitle span:after{content:"";display:inline-block;margin:0 2px 3px 8px;width:.41em;height:.41em;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.djTitle[aria-expanded=true] span:after{transform:rotate(225deg);margin-bottom:0}
+.vinyl{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;width:100%;display:block;position:relative;aspect-ratio:1/1.14;mix-blend-mode:screen}
+.disc{position:absolute;width:111%;height:auto;top:50%;left:55%;pointer-events:none;translate:calc(-50% + var(--shift,0%)) -50%;transition:translate 90ms,scale 90ms,opacity 90ms}
+.turn+.turn .disc{left:45%}
+#djWave{display:block;width:100%;height:12cqw;margin:1.8% 0}
+.djInfo{justify-content:center;min-height:27px;text-align:center;font:600 clamp(10px,3cqw,13px)/1.2 var(--mono);color:#c7c8cd;gap:6px;border-top:1px solid #ffffff33;padding-top:1.5%;overflow-wrap:anywhere}
+#djSave{margin:0 0 0 auto;color:var(--blue);white-space:nowrap;font-size:12px}
+.djSheet,#howDJ{position:absolute;background:#212326;color:white;padding:12px 16px 18px;border-radius:8px;box-shadow:0 12px 32px #0009;z-index:2}
+.djSheet{left:0;right:0;top:16cqw;margin:auto;max-width:400px}
+.djRow{font-size:18px;margin-bottom:8px}
+.djRow strong{color:var(--a)}
+.turn+.turn .djRow strong{color:var(--b)}
+.done{font-size:13px;font-weight:bold;background:#ffffff1f;padding:10px 16px;border-radius:5px}
+.djInputs{display:flex;gap:8px;margin-bottom:10px}
+#djBox select{width:100%;min-width:0;text-transform:none;font-size:14px;letter-spacing:0}
+#djBox .djLoad{min-height:40px;background:var(--blue);font-size:12px}
+#howDJ{inset:5% 5% auto;max-height:89%;overflow:auto;padding:18px 20px}
+#djSurface{height:clamp(116px,17dvh,180px);touch-action:none;user-select:none;cursor:ew-resize;position:relative;display:flex;align-items:center;flex-direction:column;justify-content:space-between;padding:13px 0 9px;outline-offset:-4px}
+.djAxis{font:700 10px var(--mono);letter-spacing:.11em;text-transform:uppercase;color:#4a4d52}
+.djRail,.djScale{position:absolute;left:8%;right:8%;top:50%;transform:translateY(-50%)}
+.djRail{height:9px;background:#171819;box-shadow:0 1px #fff,inset 0 2px 3px #000b;border-radius:9px}
+.djScale{height:44px;background:repeating-linear-gradient(to right,#46494d 0 1px,transparent 1px 10%);border-right:1px solid #46494d}
+.djScale:before{content:"";position:absolute;inset:8px 0;background:repeating-linear-gradient(to right,#7e8083 0 1px,transparent 1px 2.5%)}
+#djThumb{position:absolute;left:calc(8% + var(--x) * .84);top:var(--y);transform:translate(-50%,-50%);height:54px;width:clamp(38px,12%,62px);border-radius:6px;background:linear-gradient(90deg,transparent 46%,white 46% 54%,transparent 54%),repeating-linear-gradient(90deg,#212226 0 2px,#343539 2px 4px);box-shadow:inset 0 2px #fff2,0 2px 0 1px #111,0 6px 8px #0005}
+#djCuts,.djControls{display:flex;gap:9px}
+#djCuts{border-block:1px solid #1113;padding:3px 0}
+#djCuts button{flex:1;font:700 12px var(--mono);min-height:37px;text-transform:uppercase}
+#djCuts button:first-child:before,#djCuts button:last-child:after{content:"";display:inline-block;border-radius:50%;width:11px;height:11px;background:var(--a);margin:0 7px 0 0;vertical-align:-1px}
+#djCuts button:last-child:after{background:#5588ec;margin:0 0 0 7px}
+.djControls{padding:14px 0 4px}
+.djControls .key{height:47px;min-width:48px;font-size:13px;letter-spacing:.02em}
+#djPlay{flex:2}
+#djPlay:before{content:"";width:11px;height:12px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+#djPlay[data-running]:before{clip-path:none}
+#djRec{flex:1;background:#2a2d31;color:white;box-shadow:var(--darklip)}
+#djRec[aria-pressed=true]{background:#ba2913}
 @media(max-width:540px){
- #djBox{padding:14px 12px 8px;margin:auto auto max(8px,env(safe-area-inset-bottom));max-height:calc(100dvh - 20px - env(safe-area-inset-bottom))}
- .turns{gap:9px}.djTitle{font-size:11px;gap:5px;padding:8px}
- .djInputs{gap:5px}
- #djBox .djLoad,#djBox select{padding:4px;font-size:10px}
- .djControls button{font-size:11px}
- .djInfo{font-size:11px}
+ #djBox{padding:13px 12px}
+ #djBox header{gap:10px}
+ #djBox header h2{font-size:21px}
+ #djBox .grill{max-width:78px}
+ #djClose{font-size:10px}
+ #djSurface{height:clamp(110px,calc(88dvh - 100vw - 150px),225px)}
+ #djBox .key{padding:5px 9px}
 }
-@media(max-height:720px){
- #djBox{padding-block:9px}
- #djBox header{margin-bottom:8px;padding-bottom:6px}
- .disc{width:min(70%,18dvh)}
- .track canvas{height:25px}
- .djInputs,.djControls,#djCuts{margin-top:6px}
- #djSurface{height:clamp(88px,17dvh,120px)}
- .djInfo{min-height:31px}
+@media(max-height:695px){
+ #djBox{padding:9px}
+ #djBox header{margin-bottom:8px}
+ #djSurface{height:102px;padding:6px 0}
+ .djControls{padding-top:8px}
+ .djControls .key,#djCuts button{height:37px;min-height:35px}
 }
-@media(max-height:550px) and (orientation:landscape){
- #djBox{width:min(840px,98vw)}
- #djBox[open]{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
- #djBox header,#djBox details{grid-column:span 2}
- .turns{grid-row:span 4}
- .disc{width:76px}
- #djSurface{height:115px}
- .djTitle{font-size:11px}
+@media(orientation:landscape) and (max-height:600px) and (min-width:540px){
+ #djBox[open]{width:min(96vw,900px);display:grid;grid-template-columns:1.1fr 1fr;gap:0 16px}
+ #djBox header{grid-column:span 2}
+ #djBox .glass{width:min(100%,calc(96dvh - 81px));margin:auto}
+ .djStrip{align-self:center}
+ #djSurface{height:40dvh}
+ .djSheet{padding:5px 9px 12px;top:19cqw}
+ .djInputs{margin-bottom:6px}
 }
-#djPlay:before{content:"";width:10px;height:11px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
-#djPlay[data-running]:before{clip-path:none;background:var(--signal)}
-.disc b{display:block;font-size:clamp(9px,1.65dvh,16px);padding-top:5%;transform:rotate(-21deg)}
-.disc b:after{bottom:17%;height:9%;width:47%;left:26.5%}
-.disc b:before{width:8%;height:8%}
-#djBox .turn:nth-child(2) .disc b{transform:rotate(18deg)}
-#djSurface:active .djAxis{opacity:.6}
-@media(max-height:720px){#djThumb{height:42px;width:33px}.djAxis{font-size:9px}}
-@media(max-width:365px){.djInfo{font-size:10px}.djControls button{padding:4px}#djBox .djLoad{padding:5px 9px}}
-
+@media(max-height:695px){
+ #djBox{width:min(97vw,calc(99dvh - 280px));min-width:min(97vw,310px)}
+}
+@media(max-height:598px){
+ #djBox header{margin-bottom:6px}
+ #djBox header h2{font-size:18px}
+ #djBox .glass{padding-block:2% 1%}
+ #djBox .djInfo{min-height:22px}
+ #djSurface{height:88px}
+ #djThumb{height:43px}
+ .djScale{height:32px}
+ .djControls{padding-bottom:1px}
+}
+@media(orientation:landscape) and (max-height:370px) and (min-width:540px){
+ #djBox .glass{width:min(100%,calc(96dvh - 95px))}
+ #djBox .djTitle span{font-size:10px}
+ .djSheet .djRow{margin-bottom:4px;font-size:15px}
+ .djSheet{top:20cqw}
+ .djSheet .done{padding:5px 9px}
+ #djBox .djSheet :is(select,.done,.djLoad){min-height:31px;padding-block:4px;font-size:12px}
+ #djCuts button{font-size:10px}
+ .djControls{gap:6px}
+ .djControls .key{font-size:11px;min-width:36px;padding-inline:6px}
+}
+.djSheet .done,.djSheet select{min-height:38px}
+.djSheet .done:focus-visible,.djTitle:focus-visible,.vinyl:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.djTitle:hover .djName{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.05em}
+#djSurface:focus-visible{outline:2px solid var(--cobalt)}
+@media(prefers-reduced-motion:reduce){.disc{transition:none}}
 </style>
 </head>
 <body>
@@ -785,8 +892,8 @@ body:has(#djBox[open]){overflow:hidden}
 <main class="machine">
 <i class="screw"></i><i class="screw"></i><i class="screw"></i><i class="screw"></i>
 <header class="brand">
-  <h1><svg viewBox="0 0 44 34" aria-hidden="true"><path fill="currentColor" d="M1 1h42v6H1zM1 10h42v6H1zM1 19h15l5 5h2l5-5h15v14H1z"/></svg>THE CRATE</h1>
-  <div class="model">TC–16 <em>MK II</em><small>Sampling workstation</small></div>
+  <h1><svg class="crateMark" viewBox="0 0 40 32" aria-hidden="true"><path fill="currentColor" d="M0 1h40v5H0zM0 9h40v5H0zM0 17h13a7 7 0 0 0 14 0h13v14H0z"/></svg>The Crate</h1>
+  <div class="model">TC–16 <em>MK III</em><small>Sampling workstation</small></div>
   <div class="grill"></div>
   <div class="files">
    <button id="djOpen" class="key" aria-label="Thumb DJ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="12" r="6"/><circle cx="17" cy="12" r="6"/><circle cx="7" cy="12" r="1"/><circle cx="17" cy="12" r="1"/></svg> DJ</button>
@@ -934,7 +1041,7 @@ body:has(#djBox[open]){overflow:hidden}
 
 </section>
 <nav aria-label="Studio tools">
-<button aria-pressed="false" aria-controls="tool0">Sound</button><button aria-pressed="false" aria-controls="tool1">Perform</button><button aria-pressed="false" aria-controls="tool2">Effects</button><button aria-pressed="false" aria-controls="tool3">Looper</button><button aria-pressed="false" aria-controls="tool4">MIDI</button><button aria-pressed="false" aria-controls="tool5">Export</button></nav><section class="drawer" id="tool0" hidden>        <div class="row deckbar">
+<button aria-pressed="false" aria-controls="tool0"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9v6m4-9v12m4-16v20m4-15v10m4-12v14m4-10v6"/></svg>Sound</button><button aria-pressed="false" aria-controls="tool1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Perform</button><button aria-pressed="false" aria-controls="tool2"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 8h8m4 0h8M2 16h3m4 0h13M10 5h4v6h-4zM5 13h4v6H5z"/></svg>Effects</button><button aria-pressed="false" aria-controls="tool3"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M20 10a8 8 0 1 0-2 8M14 10h6V4M9 9l5 3-5 3z"/></svg>Looper</button><button aria-pressed="false" aria-controls="tool4"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M7 11v2m10-2v2M9 8v1m6-1v1m-3-2v1m0 9v4"/></svg>MIDI</button><button aria-pressed="false" aria-controls="tool5"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M3 14v6h18v-6"/></svg>Export</button></nav><section class="drawer" id="tool0" hidden>        <div class="row deckbar">
           <button class="key" id="smpPlay">&#9654;&nbsp; Play sample</button>
           <button class="key" id="smpStop">&#9632;&nbsp; Stop</button>
           <button class="sw" id="smpCue" aria-pressed="false"><span class="led"></span>Loop it</button>
@@ -1135,12 +1242,17 @@ body:has(#djBox[open]){overflow:hidden}
   </div>
 </section><output id="notice" role="status" hidden></output></main>
 <dialog id="djBox" aria-label="Thumb DJ">
-  <header><h2>THUMB <em>DJ</em></h2><span id="djBpm"></span><button class="key" id="djClose" aria-label="Close DJ">✕</button></header>
-  <div class="turns"><section class="turn" aria-label="Deck A">
-    <div class="djTitle"><strong>A</strong><span class="djName"></span></div>
-    <button class="vinyl" aria-label="Cue deck A from the start"><span class="disc"><b>A</b></span></button>
-    <div class="track"><canvas width="420" height="72"></canvas><i></i></div>
-    <div class="djInputs">
+  <header><h2><svg class="crateMark" viewBox="0 0 40 32" aria-hidden="true"><path fill="currentColor" d="M0 1h40v5H0zM0 9h40v5H0zM0 17h13a7 7 0 0 0 14 0h13v14H0z"/></svg>The Crate</h2><div class="grill"></div><button class="key" id="djClose" aria-label="Back to sampler">← Sampler</button></header>
+  <div class="glass">
+    <div class="djHead"><b>Thumb DJ</b><span class="djTempo"><i aria-hidden="true"></i><span id="djBpm"></span></span><time id="djTime">00:00</time></div>
+    <div class="turns"><section class="turn" aria-label="Deck A">
+    <button class="djTitle" aria-expanded="false" aria-controls="sourceA">
+      <strong class="djName"></strong><span>Deck A · <b class="djMeta"></b></span>
+    </button>
+    <button class="vinyl" aria-label="Cue deck A from the start"><canvas width="900" height="900" class="disc"></canvas></button>
+    <div class="djSheet" id="sourceA" hidden>
+      <div class="djRow"><strong>Deck A</strong><button class="done">Done</button></div>
+      <div class="djInputs">
       <select class="selectClip" aria-label="Deck A source"></select>
       <button class="key djLoad" aria-label="Import audio on deck A">File</button>
       <input class="djFile" type="file" accept="audio/*,.wav,.m4a,.mp3,.ogg,.flac" hidden>
@@ -1149,11 +1261,15 @@ body:has(#djBox[open]){overflow:hidden}
       <option value="0">Original speed</option><option value="1">Fit 1 beat</option><option value="2">Fit 2 beats</option>
       <option value="4">Fit 1 bar</option><option value="8">Fit 2 bars</option><option value="16">Fit 4 bars</option><option value="32">Fit 8 bars</option>
     </select>
+  </div>
   </section><section class="turn" aria-label="Deck B">
-    <div class="djTitle"><strong>B</strong><span class="djName"></span></div>
-    <button class="vinyl" aria-label="Cue deck B from the start"><span class="disc"><b>B</b></span></button>
-    <div class="track"><canvas width="420" height="72"></canvas><i></i></div>
-    <div class="djInputs">
+    <button class="djTitle" aria-expanded="false" aria-controls="sourceB">
+      <strong class="djName"></strong><span>Deck B · <b class="djMeta"></b></span>
+    </button>
+    <button class="vinyl" aria-label="Cue deck B from the start"><canvas width="900" height="900" class="disc"></canvas></button>
+    <div class="djSheet" id="sourceB" hidden>
+      <div class="djRow"><strong>Deck B</strong><button class="done">Done</button></div>
+      <div class="djInputs">
       <select class="selectClip" aria-label="Deck B source"></select>
       <button class="key djLoad" aria-label="Import audio on deck B">File</button>
       <input class="djFile" type="file" accept="audio/*,.wav,.m4a,.mp3,.ogg,.flac" hidden>
@@ -1162,23 +1278,28 @@ body:has(#djBox[open]){overflow:hidden}
       <option value="0">Original speed</option><option value="1">Fit 1 beat</option><option value="2">Fit 2 beats</option>
       <option value="4">Fit 1 bar</option><option value="8">Fit 2 bars</option><option value="16">Fit 4 bars</option><option value="32">Fit 8 bars</option>
     </select>
+  </div>
   </section></div>
-  <div class="djControls">
-    <button id="djPlay" class="key">Play both</button>
-    <button id="djRec" class="key" aria-pressed="false">● Rec</button>
-    <a id="djSave" hidden>Save WAV</a>
+    <canvas id="djWave" width="1200" height="144" aria-label="Loop waveforms with the current beat at centre"></canvas>
+    <div class="djInfo"><span id="djInfo" role="status"></span><a id="djSave" hidden>Save WAV ↓</a></div>
   </div>
-  <div class="djInfo"><span id="djInfo" role="status">Swipe to mix · Lift to clear the filter</span></div>
-  <div id="djSurface" tabindex="0" role="slider" aria-label="Crossfader" aria-describedby="djGuide" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-    <span class="djAxis">↑ High pass</span>
-    <div class="djScale"></div><div class="djRail"></div>
-    <div id="djThumb"></div>
-    <span class="djAxis">↓ Low pass</span>
+  <div class="djStrip">
+    <div id="djSurface" tabindex="0" role="slider" aria-label="Crossfader" aria-describedby="djGuide" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <span class="djAxis">+ High pass</span>
+      <div class="djScale"></div><div class="djRail"></div>
+      <div id="djThumb"></div>
+      <span class="djAxis">− Low pass</span>
+    </div>
+    <div id="djCuts"><button data-mix="0">A only</button><button data-mix=".5">50 / 50</button><button data-mix="1">B only</button></div>
+    <div class="djControls">
+      <button id="djPlay" class="key">Play both</button>
+      <button id="djRec" class="key" aria-pressed="false">● Rec</button>
+      <button class="key" id="djHelp" aria-label="How to mix" aria-expanded="false" aria-controls="howDJ">?</button>
+    </div>
   </div>
-  <div id="djCuts"><button data-mix="0">A only</button><button data-mix=".5">50 / 50</button><button data-mix="1">B only</button></div>
-  <details><summary>How to mix</summary><p id="djGuide">Slide left or right to blend. Drag up to cut bass or down to soften the highs. Lift to keep the blend. Use the arrow keys or Home and End on a keyboard.</p>
-  <p>Tap a record to restart that deck. Choose a pad or file on each side. Fit stretches the loop to the chosen beat count by changing speed and pitch. Trim longer tracks on a pad first.</p>
-  <p>Record saves your mix to Export. Deck choices last for this session. Spotify stays in listening mode and cannot feed the decks.</p></details>
+  <section id="howDJ" hidden><div class="djRow"><strong>Thumb DJ</strong><button class="done">Done</button></div><p id="djGuide">Slide across the records or the fader to blend. Drag up to cut bass or down to soften the highs. Lift to keep the blend. Use the arrow keys or Home and End on a keyboard.</p>
+  <p>Tap a record to restart that deck. Tap either title to load a pad or file and set the loop length. Fit stretches the loop to the chosen beat count by changing speed and pitch. Trim longer tracks on a pad first.</p>
+  <p>Record saves your mix to Export. Deck choices last for this session. Spotify stays in listening mode and cannot feed the decks.</p></section>
 </dialog><dialog id="searchBox" aria-label="Dig for a record"><header><h2>Dig for a record</h2><button class="key" aria-label="Close" onclick="this.closest('dialog').close()">✕</button></header><p>Search iTunes previews. Only sample audio you have permission to use.</p>    <div class="crate-row">
       <div class="field"><input id="q" type="text" placeholder="artist or track" autocomplete="off" spellcheck="false" aria-label="Search for a track"></div>
       <button class="btn" id="dig">Dig</button>
@@ -1208,6 +1329,7 @@ body:has(#djBox[open]){overflow:hidden}
           </div>
         </div>
 <button class="key" id="resetCut" >Reset trim</button></dialog><dialog id="helpBox" aria-label="Quick guide"><header><h2>Quick guide</h2><button class="key" aria-label="Close" onclick="this.closest('dialog').close()">✕</button></header><p>Press Play to hear a beat. Tap a pad to select it, then tap steps to add or remove hits. Rec records your playing into the pattern.</p>
+<p>Open DJ and slide across the records to mix. Tap a track name to load a sample or file. Drag vertically to filter the sound.</p>
 <p>Choose an empty bank for new sounds. Import a file, record a mic or use ROM for raw PCM. Spotify opens a separate listening session.</p>
 <p>Drag the edges of the waveform to trim. Drag knobs vertically or double-click to reset. Use Edit for layers, mixer, timeline and song patterns.</p>
 <p>Save stores the pad setup and patterns. Bounce live loops and takes separately before closing.</p>  <div class="pane">
@@ -2304,10 +2426,10 @@ function drawMini(cv,pad){
 function drawScreen(){
   const p = pads[sel], c = tc.getContext("2d");
   const w = tc.width = Math.max(200,tc.clientWidth*2), h = tc.height = Math.max(80,tc.clientHeight*2);
-  c.fillStyle="#233837";
+  c.fillStyle="#202328";
   for(let i=0;i<32;i++) c.fillRect(Math.floor(w*i/32),0,i%4?1:2,h);
   for(let i=1;i<8;i++) c.fillRect(0,Math.floor(h*i/8),w,i===4?2:1);
-  c.fillStyle="#749589";
+  c.fillStyle="#888f99";
   for(let i=0;i<64;i++) c.fillRect(Math.floor(w*i/64),0,2,i%4?5:12);
   if(!p.buffer) return;
   const x1 = Math.floor(w*p.start/p.buffer.duration), x2 = Math.ceil(w*p.end/p.buffer.duration);
@@ -2315,12 +2437,12 @@ function drawScreen(){
   if(profiles.get(p.buffer)?.length!==resolution) profiles.set(p.buffer,profile(p.buffer,resolution));
   profiles.get(p.buffer).forEach((peak,i)=>{
     const x=i*3;
-    c.fillStyle = x<x1 || x>x2 ? "#496459" : "#9cf5c5";
+    c.fillStyle = x<x1 || x>x2 ? "#424855" : "#89b6ff";
     const dy = Math.max(1,Math.round(peak*h*.42));
     c.fillRect(x,h/2-dy,2,dy*2);
   });
   for(const [x,dir] of [[x1,1],[x2,-1]]){
-    c.fillStyle="#ff632d";
+    c.fillStyle="#ff5934";
     c.fillRect(x,0,dir*4,h);
     c.fillRect(x,0,dir*25,22);
     c.fillRect(x,h-22,dir*25,22);
@@ -5510,7 +5632,7 @@ function decodeRaw(){
     samples[i]=(x-dc)*.18;
   }
   const c=$("#rawWave").getContext("2d");
-  c.fillStyle="#9cf5c5";
+  c.fillStyle="#89b6ff";
   profile(rawBuffer,450).forEach((v,i)=>c.fillRect(2*i,75-v*70,1,v*140+1));
   $("#romStatus").textContent=rawBuffer.duration.toFixed(2)+" seconds · mono · "+rate+" Hz";
   $("#assign").disabled=$("#audition").disabled=false;
@@ -5565,11 +5687,11 @@ $("#romDemo").onclick=()=>{
   const box=$("#djBox"), pad=$("#djSurface"), info=$("#djInfo");
   const sides=Array.from(box.querySelectorAll(".turn"),(el,index)=>({
     index, el, choice:el.querySelector(".selectClip"), fit:el.querySelector(".fitClip"),
-    disc:el.querySelector(".disc"), marker:el.querySelector(".track i"),
+    disc:el.querySelector(".disc"), progress:0,
     file:el.querySelector(".djFile"), source:"demo", ticket:0
   }));
   const clamp=(value,min,max)=>Math.min(max,Math.max(min,value));
-  const idle="Swipe to mix · Lift to clear the filter";
+  const idle="Drag to mix · Tap a title to load";
   const motion=matchMedia("(prefers-reduced-motion: reduce)");
   let context, low, high, demos, frame, startAt, gesture;
   let active=false, mix=.5, sweep=0, recordingMix=false;
@@ -5626,6 +5748,12 @@ $("#romDemo").onclick=()=>{
     const a=Math.round(100*(1-mix)), b=100-a;
     box.style.setProperty("--x",b+"%");
     box.style.setProperty("--y",50-sweep*28+"%");
+    sides.forEach((d,i)=>{
+      const amount=i?mix:1-mix;
+      d.disc.style.scale=.89+amount*.22;
+      d.disc.style.setProperty("--shift",(1-2*d.index)*Math.max(0,amount-.5)*12+"%");
+      d.disc.style.opacity=.52+.48*Math.min(1,amount*2);
+    });
     pad.setAttribute("aria-valuenow",b);
     pad.setAttribute("aria-valuetext","A "+a+"%, B "+b+"%");
     if(active) info.textContent="A "+a+"%   ·   "+(sweep? (sweep>0?"HP ":"LP ")+Math.round(Math.abs(sweep)*100)+"%":"BLEND")+"   ·   "+b+"% B";
@@ -5640,18 +5768,111 @@ $("#romDemo").onclick=()=>{
     glide(high.frequency,16*Math.pow(210,Math.max(0,sweep)));
     glide(low.frequency,Math.min(20500,context.sampleRate*.48)*Math.pow(.012,Math.max(0,-sweep)));
   }
+  // Cache grooves on each canvas. The playhead follows the audio clock.
+  const inks=["#ff6045","#85afff"];
+  const wave=$("#djWave"), g=wave.getContext("2d");
   function paint(d){
-    const c=d.el.querySelector("canvas"), g=c.getContext("2d"), clip=d.clip;
+    const c=d.disc, pen=c.getContext("2d"), clip=d.clip;
     const name=d.el.querySelector(".djName");
     name.textContent=clip.title; name.title=clip.title;
-    const bars=profile(clip.buffer,140,clip.start,clip.end);
-    g.clearRect(0,0,c.width,c.height); g.fillStyle=getComputedStyle(c).color;
-    bars.forEach((v,i)=>{
-      const h=Math.max(1,v*32);
-      g.fillRect(i*3,36-h,2,h*2);
-    });
-    d.marker.style.left="0";
+    d.progress=0; d.disc.style.transform="";
+    d.peaks=profile(clip.buffer,1536,clip.start,clip.end);
+    const ink=inks[d.index], tau=Math.PI*2;
+    pen.clearRect(0,0,c.width,c.height);
+    pen.save(); pen.translate(450,450);
+    function arc(radius,color,weight,from=0,to=tau){
+      pen.beginPath(); pen.arc(0,0,radius,from,to);
+      if(weight){pen.strokeStyle=color;pen.lineWidth=weight;pen.stroke();}
+      else{pen.fillStyle=color;pen.fill();}
+    }
+    arc(429,ink+"45");
+    arc(431,ink,5); arc(442,ink+"ad",4,.03,3.02); arc(442,ink+"ad",4,3.16,6.14);
+    arc(442,"#fffefa",8,-1.61,-1.35);
+    const count=c.clientWidth>275?49:34;
+    const step=287/count;
+    pen.lineJoin="round";
+    for(let ring=0;ring<count;ring++){
+      pen.beginPath();
+      for(let j=0;j<=480;j++){
+        const a=tau*j/480;
+        const n=Math.floor((j%480)*d.peaks.length/480);
+        const radius=135+ring*step+2.9*d.peaks[n]+1.1*Math.sin(12*a+ring*.12);
+        pen.lineTo(Math.sin(a)*radius,-Math.cos(a)*radius);
+      }
+      pen.closePath();
+      pen.lineWidth=step*(.41+.09*Math.sin(ring*.35));
+      pen.strokeStyle=ink;pen.stroke();
+    }
+    const black="#0b0b0d";
+    arc(129,black); arc(113,ink);
+    if(d.index){
+      for(let k=0;k<12;k++){
+        pen.rotate(tau/12);pen.fillStyle=black;pen.fillRect(-12,53,24,62);
+      }
+      arc(55,black,6); arc(28,black,5);
+    }else{
+      pen.rotate(-.42);
+      for(const x of [-58,58]){
+        pen.save();pen.translate(x,0);arc(55,black);arc(31,ink);arc(15,black);pen.restore();
+      }
+    }
+    arc(14,black);arc(8,"#fffdf4");
+    pen.restore();
   }
+  const time=$("#djTime"), meter=box.querySelector(".djTempo i");
+  function drawMix(seconds){
+    const stamp=[Math.floor(seconds/60),Math.floor(seconds%60)].map(x=>String(x).padStart(2,"0")).join(":");
+    if(time.textContent!==stamp) time.textContent=stamp;
+    const beat=Math.floor(seconds*bpm/60)%4;
+    if(meter.dataset.beat!==String(beat)) meter.dataset.beat=beat;
+    if(!sides.every(d=>d.peaks)) return;
+    g.clearRect(0,0,1200,144);
+    for(const d of sides){
+      const peaks=d.peaks, length=peaks.length;
+      const period=(d.clip.end-d.clip.start)/(d.node?.rate || speed(d));
+      // Show four beats, capped at eight repeats for very short samples.
+      const windowSize=Math.min(length*8,length*240/bpm/period);
+      const position=motion.matches?0:d.progress;
+      g.fillStyle=inks[d.index];
+      for(let j=-100;j<100;j++){
+        const start=Math.floor(length*position+windowSize*j/200);
+        const end=Math.max(start+1,Math.floor(length*position+windowSize*(j+1)/200));
+        let v=0;
+        for(let k=start;k<end;k++) v=Math.max(v,peaks[(k+length*5)%length]);
+        g.globalAlpha=j<0 ? .44 : 1;
+        g.fillRect(600+j*6,72,4,(d.index?1:-1)*(2+64*v));
+      }
+    }
+    g.globalAlpha=1;g.fillStyle="#fffdf4";g.fillRect(598,0,4,144);
+    for(const y of [0,144]){
+      g.beginPath();g.moveTo(587,y);g.lineTo(613,y);g.lineTo(600,y?y-15:15);g.fill();
+    }
+  }
+  let opener;
+  function hidePanel(focus=false){
+    if(!opener) return;
+    document.getElementById(opener.getAttribute("aria-controls")).hidden=true;
+    opener.setAttribute("aria-expanded","false");
+    if(focus) opener.focus({preventScroll:true});
+    opener=null;
+  }
+  box.querySelectorAll("[aria-controls]").forEach(btn=>{
+    const sheet=document.getElementById(btn.getAttribute("aria-controls"));
+    btn.onclick=()=>{
+      const wasOpen=opener===btn;
+      hidePanel();
+      if(wasOpen) return;
+      opener=btn;
+      sheet.hidden=false;
+      btn.setAttribute("aria-expanded","true");
+      (sheet.querySelector("select") || sheet.querySelector(".done")).focus({preventScroll:true});
+    };
+    sheet.querySelector(".done").onclick=()=>hidePanel(true);
+  });
+  box.addEventListener("cancel",e=>{if(opener){e.preventDefault();hidePanel(true);}});
+  box.addEventListener("pointerdown",e=>{
+    if(!e.target.closest(".djTitle,.djSheet,#djHelp,#howDJ")) hidePanel();
+  });
   function speed(d){
     const clip=d.clip;
     return +d.fit.value ? (clip.end-clip.start)*bpm/(60*Number(d.fit.value)) : clip.rate;
@@ -5687,9 +5908,14 @@ $("#romDemo").onclick=()=>{
     for(const d of sides){
       const v=d.node, elapsed=Math.max(0,now-v.when)*v.rate+v.offset;
       const progress=(elapsed/(d.clip.end-d.clip.start))%1;
-      d.marker.style.left=(progress*100)+"%";
-      if(!motion.matches) d.disc.style.transform="rotate("+(200*elapsed%360)+"deg)";
+      d.progress=progress;
+      if(!motion.matches){
+        const duration=(d.clip.end-d.clip.start)/v.rate;
+        const turn=duration<1.6?(elapsed/v.rate/1.6)%1:progress;
+        d.disc.style.transform="rotate("+(360*turn)+"deg)";
+      }
     }
+    drawMix(Math.max(0,now-startAt));
     if(recordingMix){
       const label="■ "+Math.floor(now-recordStart)+" s";
       if($("#djRec").textContent!==label) $("#djRec").textContent=label;
@@ -5795,8 +6021,8 @@ $("#romDemo").onclick=()=>{
   function halt(){
     active=false;
     cancelAnimationFrame(frame);
-    sides.forEach(d=>{retire(d); d.marker.style.left="0"; d.disc.style.transform="";});
-    gesture=null; sweep=0; applyMix();
+    sides.forEach(d=>{retire(d); d.progress=0; d.disc.style.transform="";});
+    gesture=null; sweep=0; applyMix(); drawMix(0);
     $("#djPlay").textContent="Play both";
     $("#djPlay").toggleAttribute("data-running",false);
     info.textContent=idle;
@@ -5810,6 +6036,8 @@ $("#romDemo").onclick=()=>{
     }else if(d.fit.value!=="0"){
       info.textContent="Fit changes pitch · "+rate.toFixed(2)+"× speed";
     }else info.textContent="Original speed · Loops independently";
+    const beats=Number(d.fit.value);
+    d.el.querySelector(".djMeta").textContent=beats>=4? beats/4+(beats===4?" bar":" bars"):beats?beats+(beats===1?" beat":" beats"):"Free";
     if(active){
       const when=Math.max(startAt,context.currentTime+.012);
       spin(d,when,Number(d.fit.value)?when-startAt:0);
@@ -5818,7 +6046,7 @@ $("#romDemo").onclick=()=>{
   function loadSide(d,clip,key){
     d.clip=clip; d.source=key; d.choice.value=key;
     d.fit.value=String(clip.beats||0);
-    paint(d); align(d);
+    paint(d); align(d); if(!active) drawMix(0);
   }
   function padClip(i){
     const p=pads[i];
@@ -5830,8 +6058,8 @@ $("#romDemo").onclick=()=>{
   }
   function choices(d){
     const menu=d.choice;
-    menu.replaceChildren(new Option("Demo","demo"));
-    if(d.upload) menu.add(new Option("My file","file"));
+    menu.replaceChildren(new Option("Demo · "+demos[d.index].title,"demo"));
+    if(d.upload) menu.add(new Option("File · "+d.upload.title,"file"));
     pads.forEach((p,i)=>{
       if(!p.buffer || p.end-p.start<.005) return;
       const ref="ABCD"[Math.floor(i/16)]+String(i%16+1).padStart(2,"0");
@@ -5863,8 +6091,33 @@ $("#romDemo").onclick=()=>{
       const clip=key==="demo"?demos[d.index]:key==="file"?d.upload:padClip(+key);
       if(clip) loadSide(d,clip,key);
     };
-    d.fit.onchange=()=>align(d);
-    d.el.querySelector(".vinyl").onclick=()=>{
+    d.fit.onchange=()=>{align(d);if(!active) drawMix(0);};
+    const vinyl=d.el.querySelector(".vinyl");
+    // A tap re-cues this record. A drag blends both records, like the fader.
+    let touch;
+    vinyl.onpointerdown=e=>{
+      if(gesture || !e.isPrimary || e.button!==0) return;
+      touch={id:e.pointerId,x:e.clientX,y:e.clientY,mix};
+      vinyl.setPointerCapture(e.pointerId);
+    };
+    vinyl.onpointermove=e=>{
+      if(touch?.id!==e.pointerId) return;
+      const dx=e.clientX-touch.x, dy=touch.y-e.clientY;
+      if(!touch.moved && Math.hypot(dx,dy)<8) return;
+      if(gesture && gesture!==touch) return;
+      gesture=touch; touch.moved=true;
+      const size=vinyl.clientWidth;
+      mix=clamp(touch.mix+dx/(size*1.45),0,1);
+      sweep=Math.sign(dy)*clamp((Math.abs(dy)/size-.08)*2.5,0,1);
+      applyMix(); playBoth();
+    };
+    vinyl.onpointerup=vinyl.onlostpointercapture=vinyl.onpointercancel=e=>{
+      if(touch?.id!==e.pointerId) return;
+      releaseDJ(e);
+      touch.id=null;
+    };
+    vinyl.onclick=e=>{
+      if(e.detail && touch?.moved) return;
       if(!active) playBoth();
       else spin(d,context.currentTime+.008);
     };
@@ -5883,7 +6136,7 @@ $("#romDemo").onclick=()=>{
     demos ||= grooves();
     box.showModal();
     $("#djBpm").textContent=bpm+" BPM";
-    box.querySelector("details").open=false;
+    hidePanel();
     box.scrollTop=0;
     for(const d of sides){
       choices(d);
@@ -5895,7 +6148,7 @@ $("#romDemo").onclick=()=>{
     }
     $("#djSave").hidden=!takes.some(t=>t.url===$("#djSave").href);
     info.textContent=idle;
-    applyMix();
+    applyMix(); drawMix(0);
   };
   $("#djClose").onclick=()=>box.close();
   box.onclose=()=>{halt();sides.forEach(d=>d.ticket++);};
@@ -5921,8 +6174,8 @@ $("#romDemo").onclick=()=>{
     gesture=null; sweep=0; applyMix();
   }
   pad.onpointerdown=e=>{
-    if(gesture || e.button!==0) return;
-    e.preventDefault(); pad.setPointerCapture(e.pointerId);
+    if(gesture || !e.isPrimary || e.button!==0) return;
+    e.preventDefault(); pad.focus({preventScroll:true}); pad.setPointerCapture(e.pointerId);
     gesture={id:e.pointerId,y:e.clientY};
     glide(e); playBoth();
   };
