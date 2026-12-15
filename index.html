@@ -1035,6 +1035,26 @@ html.graphite{--chassis:#27292d;--ink:#f2f2ed;--ink-2:#c3c6cc;--hair:#ffffff2d;-
  #djBox .fromGrid{font-size:11px;padding:2px;min-height:30px}
 }
 
+/* Open Flip separately so sampler projects stay loaded. */
+.files #openFlip{display:flex;align-items:center;justify-content:center;height:34px;padding:0 15px;border-radius:5px;background:#cefb68;color:#151714;box-shadow:inset 0 1px #fff7,0 2px #849b46,0 3px 5px #0005;font:bold 16px var(--sans);letter-spacing:-.055em;text-decoration:none}
+#openFlip:focus-visible{outline:2px solid var(--blue)}
+@media(max-width:760px){
+ .files #openFlip{padding:0 9px;font-size:14px;height:32px}
+ .brand .model{display:none}
+}
+@media(max-width:420px){
+ .files #djOpen svg{display:none}
+ .files #djOpen{padding-inline:7px}
+ .brand h1{font-size:19px}
+}
+@media(max-width:369px){
+ .brand h1{font-size:16px;gap:3px}
+ .brand .files{gap:3px}
+ .files .key,.files #guide{width:28px}
+ .files .finish{min-width:23px}
+ .files #openFlip{padding-inline:6px}
+}
+@media(max-width:341px){.brand h1 .crateMark{display:none}}
 </style>
 </head>
 <body>
@@ -1046,6 +1066,7 @@ html.graphite{--chassis:#27292d;--ink:#f2f2ed;--ink-2:#c3c6cc;--hair:#ffffff2d;-
   <div class="model">TC–16 <em>MK III</em><small>Sampling workstation</small></div>
   <div class="grill"></div>
   <div class="files"><button class="finish" aria-label="Graphite finish" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18z"/></svg></button>
+   <a id="openFlip" href="flip.html" target="_blank" rel="noopener" aria-label="Flip live remix, opens in a new tab">Flip</a>
    <button id="djOpen" class="key" aria-label="Thumb DJ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="12" r="6"/><circle cx="17" cy="12" r="6"/><circle cx="7" cy="12" r="1"/><circle cx="17" cy="12" r="1"/></svg> DJ</button>
    <button class="key" id="bLoad" aria-label="Open project" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V5h7l2 3h8v3M3 19l3-8h16l-3 8z"/></svg>Open</button>
    <button class="key" id="bSave" aria-label="Save project" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3zM8 3v6h8V3M7 21v-8h10v8"/></svg>Save</button>
@@ -1486,6 +1507,7 @@ html.graphite{--chassis:#27292d;--ink:#f2f2ed;--ink-2:#c3c6cc;--hair:#ffffff2d;-
           </div>
         </div>
 <button class="key" id="resetCut" >Reset trim</button></dialog><dialog id="helpBox" aria-label="Quick guide"><header><h2>Quick guide</h2><button class="key" aria-label="Close" onclick="this.closest('dialog').close()">✕</button></header><p>Press Play to hear a beat. Tap a pad to select it, then tap steps to add or remove hits. Rec records your playing into the pattern.</p>
+<p>Open Flip to remix an audio file with live drums, bass, music and thumb effects. Your sampler stays in this tab.</p>
 <p>Use the half-circle switch for graphite or silver. Open DJ and slide across the records to mix. Tap a track name to load a loop, file or pad. Choose + Pattern to copy a beat from the sequencer. Drag vertically to filter the sound.</p>
 <p>Choose an empty bank for new sounds. Import a file, record a mic or use ROM for raw PCM. Spotify opens a separate listening session.</p>
 <p>Drag the edges of the waveform to trim. Drag knobs vertically or double-click to reset. Use Edit for layers, mixer, timeline and song patterns.</p>
@@ -5632,6 +5654,12 @@ syncPanel();
 drawScreen();
 
 /* Front panel */
+$("#openFlip").onclick=e=>{
+  if(micPending || micOn || capturing || takeRec || lpRecording || lpRecArm || recording){
+    e.preventDefault();setStatus("Finish recording before opening Flip.");return;
+  }
+  silence();
+};
 function silence(){
   if(lpOn) lpStop();
   if(takePlaying) takeStopAll();
