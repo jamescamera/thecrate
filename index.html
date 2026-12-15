@@ -1585,6 +1585,52 @@ header .modes.compact{order:1;flex-basis:100%}
  .takeActions{margin-top:6px}
 }
 @media(max-height:670px) and (orientation:portrait){header{row-gap:7px}.modes.compact .mode{min-height:34px}}
+
+/* Performance controls */
+.parts button{touch-action:none;-webkit-touch-callout:none}
+.parts button.solo{box-shadow:0 0 0 2px white,inset 0 2px 4px #0003;transform:translateY(2px)}
+.parts button.solo:after{content:"SOLO";width:auto;height:auto;right:4px;top:4px;padding:2px 4px;color:white;border-radius:3px;font:700 9px var(--mono)}
+
+#kind{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track>div{flex:1}
+#loopFlag{min-height:35px;padding:0 8px;font:700 11px var(--mono);color:var(--lime);background:#1f2814;border:1px solid #869f52;box-shadow:none}
+#phrase{position:absolute;top:0;bottom:0;min-width:3px;background:#83aeff36;border-inline:1px solid var(--blue);pointer-events:none}
+#phrase.fixed{background:#cefb6836;border-color:var(--lime)}
+.transport{grid-template-columns:1.47fr 1fr 1.18fr .62fr}
+.transport button{padding-inline:2px}
+#slices{background:var(--blue);color:#0f1520;position:relative;box-shadow:inset 0 1px 1px #fff8,0 2px #51699b,0 4px 5px #0005}
+#slices svg{width:16px;fill:currentColor}
+#slices[aria-pressed=true] .gridIcon,#slices[aria-pressed=false] .waveIcon{display:none}
+#slices.looping::after{content:"";width:26px;height:3px;border-radius:2px;background:#17283d;position:absolute;bottom:4px}
+#sliceGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));padding:6px;gap:6px;min-height:90px;touch-action:none;-webkit-touch-callout:none;box-shadow:inset 0 2px 4px #0006,0 1px #fff3;background:var(--dark);border-radius:11px}
+#sliceGrid button{position:relative;padding:0;min-height:0;touch-action:none;overflow:hidden;box-shadow:inset 0 1px 1px #fff2,0 2px #070809;background:linear-gradient(155deg,#282d34,#14171c);font:700 12px var(--mono);color:#c4d0df}
+#sliceGrid button>*{pointer-events:none}
+#sliceGrid button b{position:absolute;top:8%;left:10%;letter-spacing:.03em}
+#sliceGrid button:after{position:absolute;content:"";top:11%;right:11%;width:6px;height:6px;background:#0e1012;border-radius:50%}
+#sliceGrid button.lit{box-shadow:inset 0 0 0 2px var(--blue);color:#fff;background:#263852}
+#sliceGrid button.lit:after{background:var(--blue);box-shadow:0 0 8px #83aeffa6}
+#sliceGrid button[aria-pressed=true]{background:var(--lime);color:#161b10;box-shadow:inset 0 2px 4px #0004;transform:translateY(1px)}
+#sliceGrid button[aria-pressed=true] canvas{filter:brightness(.17)}
+#sliceGrid button[aria-pressed=true]:after{background:#151714}
+#sliceGrid canvas{position:absolute;left:9%;top:29%;width:82%;height:58%}
+.fx:not(.cutMode) .sliceTool,.fx.cutMode .waveTool{display:none}
+.fx .sliceTool{gap:4px}
+.fx .sliceTool svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fx .sliceTool[aria-pressed=true]{background:var(--lime);color:#131812}
+@media(max-width:374px),(orientation:landscape) and (max-width:740px){
+ #slices svg,.fx .sliceTool svg{display:none}
+ .track{gap:5px}
+ #loopFlag{padding:0 5px;font-size:10px}
+}
+@media(orientation:landscape) and (min-width:540px) and (max-height:570px),(min-width:900px) and (min-height:571px){
+ #sliceGrid{grid-column:2;grid-row:2/4}
+}
+@media(max-height:680px) and (orientation:portrait),(max-height:440px) and (orientation:landscape){
+ #sliceGrid{gap:4px;padding:4px}
+ #sliceGrid button{font-size:10px}
+ #sliceGrid canvas{top:39%;height:52%}
+ #sliceGrid button:after{width:4px;height:4px}
+}
 </style>
 <div class="flipStage"><main>
 <header>
@@ -1599,19 +1645,19 @@ header .modes.compact{order:1;flex-basis:100%}
   <button id="help" aria-label="How to play">?</button>
 </header>
 <section class="scope">
-  <div class="track"><div><strong id="title">Night Swim</strong><div id="kind">Original stems</div></div><button id="tempo" title="Tap in time to set tempo" aria-label="Tap tempo">112 BPM</button></div>
-  <div class="timeline"><canvas id="song" width="1400" height="140" aria-hidden="true"></canvas><i id="head"></i>
+  <div class="track"><div><strong id="title">Night Swim</strong><div id="kind">Original stems</div></div><button id="loopFlag" aria-label="Exit loop" hidden>LOOP ×</button><button id="tempo" title="Tap in time to set tempo" aria-label="Tap tempo">112 BPM</button></div>
+  <div class="timeline"><canvas id="song" width="1400" height="140" aria-hidden="true"></canvas><i id="phrase" hidden></i><i id="head"></i>
     <input id="seek" aria-label="Seek in song" type="range" min="0" max="1000" step="1" value="0">
   </div>
   <div class="time"><span id="elapsed">0:00</span><span id="status" role="status">Tap play · Touch the waves</span><span id="duration">0:34</span></div>
 </section>
-<div class="parts" aria-label="Tap to mute a part">
-  <button data-part="0" aria-pressed="true" aria-label="Drums" style="--tone:var(--orange)">
+<div class="parts" aria-label="Tap to mute a part or hold to solo">
+  <button data-part="0" aria-pressed="true" aria-label="Drums" title="Tap to mute · Hold to solo" style="--tone:var(--orange)">
     <svg viewBox="0 0 50 34"><circle cx="16" cy="17" r="13" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="16" cy="17" r="4"/><path d="M34 3h5v28h-5zM43 3h5v28h-5z"/></svg>
     <span>Drums</span></button>
-  <button data-part="1" aria-pressed="true" aria-label="Bass" style="--tone:var(--blue)">
+  <button data-part="1" aria-pressed="true" aria-label="Bass" title="Tap to mute · Hold to solo" style="--tone:var(--blue)">
     <svg viewBox="0 0 50 34" fill="none" stroke="currentColor" stroke-width="4.5"><path d="M1 10q6-9 12 0t12 0 12 0 12 0M1 18q6-9 12 0t12 0 12 0 12 0M1 26q6-9 12 0t12 0 12 0 12 0"/></svg><span>Bass</span></button>
-  <button data-part="2" aria-pressed="true" aria-label="Music" style="--tone:var(--lime)">
+  <button data-part="2" aria-pressed="true" aria-label="Music" title="Tap to mute · Hold to solo" style="--tone:var(--lime)">
     <svg viewBox="0 0 50 34" stroke="currentColor" stroke-width="5"><path d="M25 0v34M8 17h34M13 5l24 24M37 5 13 29"/></svg><span>Music</span></button>
 </div>
 <section id="surface" tabindex="0" aria-label="Live effects. Drag or use arrow keys, space to release." aria-describedby="guide">
@@ -1619,16 +1665,33 @@ header .modes.compact{order:1;flex-basis:100%}
   <span class="north">Echo</span><span class="west">Dark</span><span class="east">Thin</span><span class="south">Chop</span>
   <div id="puck"></div>
 </section>
+<section id="sliceGrid" aria-label="Hold or slide across eight slices" hidden>
+  <button aria-pressed="false" aria-label="Slice 1"><b>01</b><canvas width="160" height="90" aria-hidden="true"></canvas></button>
+  <button aria-pressed="false" aria-label="Slice 2"><b>02</b><canvas width="160" height="90" aria-hidden="true"></canvas></button>
+  <button aria-pressed="false" aria-label="Slice 3"><b>03</b><canvas width="160" height="90" aria-hidden="true"></canvas></button>
+  <button aria-pressed="false" aria-label="Slice 4"><b>04</b><canvas width="160" height="90" aria-hidden="true"></canvas></button>
+  <button aria-pressed="false" aria-label="Slice 5"><b>05</b><canvas width="160" height="90" aria-hidden="true"></canvas></button>
+  <button aria-pressed="false" aria-label="Slice 6"><b>06</b><canvas width="160" height="90" aria-hidden="true"></canvas></button>
+  <button aria-pressed="false" aria-label="Slice 7"><b>07</b><canvas width="160" height="90" aria-hidden="true"></canvas></button>
+  <button aria-pressed="false" aria-label="Slice 8"><b>08</b><canvas width="160" height="90" aria-hidden="true"></canvas></button>
+</section>
 <footer>
   <div class="fx">
-    <button id="roll" aria-pressed="false" title="Hold to repeat a quarter of a beat"><i>▥</i> Roll</button>
-    <button id="slow" aria-pressed="false"><i>½</i> Speed</button>
-    <button id="lock" aria-pressed="false"><i>◎</i> Latch</button>
+    <button class="waveTool" id="roll" aria-pressed="false" title="Hold to repeat a quarter of a beat"><i>▥</i> Roll</button>
+    <button class="waveTool" id="slow" aria-pressed="false"><i>½</i> Speed</button>
+    <button class="waveTool" id="lock" aria-pressed="false"><i>◎</i> Latch</button>
+    <button class="sliceTool" id="barLoop" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11V8a3 3 0 0 1 3-3h14m-4-4 4 4-4 4M21 13v3a3 3 0 0 1-3 3H4m4-4-4 4 4 4"/></svg>Loop</button>
+    <button class="sliceTool" id="backwards" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14l-10-7zM22 5v14l-10-7z"/></svg>Reverse</button>
+    <button class="sliceTool" id="shuffle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h4c5 0 6 12 12 12h4m-4-4 4 4-4 4M2 18h4c2 0 3-2 4-3m4-6q2-3 4-3h4m-4-4 4 4-4 4"/></svg>Shuffle</button>
     <button id="reset"><i>↺</i> Reset</button>
   </div>
   <div class="transport">
     <button id="play" class="lime" aria-pressed="false">Play</button>
     <button id="rec" aria-pressed="false">Rec</button>
+    <button id="slices" aria-label="Show slices" aria-pressed="false">
+      <svg class="gridIcon" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>
+      <svg class="waveIcon" viewBox="0 0 20 20" aria-hidden="true"><path d="M0 7q5-6 10 0t10 0v3q-5 6-10 0T0 10zm0 6q5-6 10 0t10 0v3q-5 6-10 0T0 16z"/></svg>
+      <span>Slices</span></button>
     <button id="again" aria-label="Restart song" title="Restart song"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h3v16H4zM20 4v16L8 12z"/></svg></button>
   </div>
   <div class="takeActions" hidden>
@@ -1661,8 +1724,10 @@ header .modes.compact{order:1;flex-basis:100%}
 </dialog>
 <dialog id="tips" aria-label="How to play">
   <div class="row"><h2>Play the song</h2><button class="close" aria-label="Close help">×</button></div>
-  <p id="guide">Tap a coloured key to take that part out. Tap again to bring it back. Drag the timeline to jump through the song.</p>
+  <p id="guide">Tap a coloured key to take that part out. Tap again to bring it back. Hold any part to hear it solo, then lift to restore your mix. Drag the timeline to jump through the song.</p>
   <p>Slide your thumb left to cut highs, right to cut bass, up for echo and down to chop the beat. Lift to clear, or use <b>Latch</b> to hold the effect.</p>
+  <p>Tap <b>Slices</b> to split the highlighted four beats into eight pads. Tap one to play a slice, hold to repeat it or slide across the pads. Lift to rejoin the song.</p>
+  <p><b>Loop</b> holds that phrase. <b>Shuffle</b> rearranges it each time. <b>Reverse</b> plays it backwards. Both start a loop. Tap <b>Waves</b> to add effects. Tap <b>LOOP ×</b> to drop back into the song. Seeking picks a new phrase.</p>
   <p>Hold <b>Roll</b> to repeat a slice. Release to drop back in on time. Try half speed to slow and pitch down. Tap the BPM in time to correct the estimated tempo.</p>
   <p><b>Rec</b> captures what you play. Stop recording to download it or tap <b>To pad</b> to send it to an empty sampler pad. Recent takes stay in <b>Sampler → Export</b> for this session. Use audio you have permission to remix.</p>
   <button id="back" class="wide lime">Got it</button>
@@ -7110,6 +7175,238 @@ function init(){
     return {line,meter,data:new Float32Array(meter.fftSize)};
   });
 }
+// A second playing surface. The full song keeps running under the finger
+// and the loop. All three layers still feed the same mutes, FX and recorder.
+const cuts=(()=>{
+  const grid=$("#sliceGrid"),switcher=$("#slices"),loopKey=$("#barLoop"),rev=$("#backwards");
+  const keys=all("#sliceGrid button"),band=$("#phrase");
+  const straight=[0,1,2,3,4,5,6,7];
+  let panel=false,bar=null,looping=false,reverse=false,order=straight,offset=0,at=0;
+  let loopClips=null,loopVoices=[],hitVoices=[],held=-1,owner=null,hitTime=0,endTimer,lit=-1;
+  const phase=()=>looping?(offset+(playing?Math.max(0,ctx.currentTime-at)*rate:0))%bar.span:0;
+  function volumes(){
+    for(const [voices,active] of [[nodes,!looping],[loopVoices,looping]]){
+      const audible=active && !rolling && held<0;
+      for(const v of voices){
+        const gain=v.g.gain;
+        gain.cancelScheduledValues(ctx.currentTime);
+        ramp(gain,audible?1:0,.003);
+      }
+    }
+  }
+  function chooseBar(){
+    if(!track || looping || held>=0 || !panel)return;
+    const sr=track.clips[0].sampleRate;
+    const step=Math.floor(Math.min(240/tempo,duration)*sr/8);
+    const span=step*8/sr;
+    const exact=Math.min(240/tempo,duration);
+    const index=Math.floor(now()/exact+1e-7);
+    // Keep eight usable pads at the end of a song and on very short files.
+    const first=Math.min(Math.round(index*exact*sr),track.clips[0].length-step*8);
+    if(bar && bar.first===first && bar.step===step)return;
+    bar={step,first,sr,span};
+    drawPads();
+    band.style.left=100*first/(duration*sr)+"%";
+    band.style.width=100*span/duration+"%";
+  }
+  function drawPads(){
+    if(!bar)return;
+    const {first,step}=bar;
+    keys.forEach((key,i)=>{
+      const c=key.querySelector("canvas"),brush=c.getContext("2d");
+      const a=first+step*i;
+      brush.clearRect(0,0,c.width,c.height);
+      for(let k=0;k<40;k++){
+        const lo=a+Math.floor(k*step/40),hi=a+Math.floor((k+1)*step/40);
+        let height=0;
+        for(let j=0;j<3;j++){
+          if(!on(parts[j]))continue;
+          const data=track.clips[j].getChannelData(0);
+          let peak=0;
+          for(let n=lo;n<hi;n+=Math.max(1,Math.floor((hi-lo)/36)))peak=Math.max(peak,Math.abs(data[n]));
+          const size=Math.min(17,Math.sqrt(peak)*20);
+          brush.fillStyle=colours[j];
+          const x=(reverse?39-k:k)*4;
+          brush.fillRect(x,45-height,3,-size);brush.fillRect(x,45+height,3,size);
+          height+=size;
+        }
+      }
+    });
+  }
+  // Copy at most four beats. Taper both sides of each discontinuity to
+  // prevent clicks. Uncut neighbours retain their original samples.
+  function render(pattern){
+    const {first,step,sr}=bar;
+    const edge=Math.min(Math.ceil(sr*.003),Math.floor(step/6));
+    return track.clips.map(src=>{
+      const dest=ctx.createBuffer(src.numberOfChannels,step*pattern.length,sr);
+      for(let ch=0;ch<src.numberOfChannels;ch++){
+        const from=src.getChannelData(ch),to=dest.getChannelData(ch);
+        pattern.forEach((i,k)=>{
+          const a=first+i*step,b=k*step;
+          to.set(from.subarray(a,a+step),b);
+          if(reverse)to.subarray(b,b+step).reverse();
+          const dir=reverse?-1:1;
+          const fadeIn=k===0 || pattern[k-1]!==i-dir;
+          const fadeOut=k===pattern.length-1 || pattern[k+1]!==i+dir;
+          for(let j=0;j<edge;j++){
+            if(fadeIn)to[b+j]*=j/edge;
+            if(fadeOut)to[b+step-1-j]*=j/edge;
+          }
+        });
+      }
+      return dest;
+    });
+  }
+  function refresh(){
+    band.hidden=!panel&&!looping;
+    band.classList.toggle("fixed",looping);
+    press(loopKey,looping);press(rev,reverse);
+    press($("#shuffle"),order!==straight);
+    switcher.classList.toggle("looping",looping);
+    $("#loopFlag").hidden=!looping;
+    drawPads();light();
+  }
+  function light(){
+    if(!panel || !bar)return;
+    let current=-1;
+    if(playing){
+      const t=looping?phase():now()-bar.first/bar.sr;
+      const n=clamp(Math.floor(t*8/bar.span),0,7);
+      current=held>=0?held:looping?order[reverse?7-n:n]:n;
+    }
+    if(current===lit)return;
+    if(lit>=0)keys[lit].classList.remove("lit");
+    lit=current;
+    if(lit>=0)keys[lit].classList.add("lit");
+  }
+  function tick(){
+    if(!panel)return;
+    chooseBar();light();
+  }
+  function launch(time){
+    if(!looping)return;
+    at=time;
+    loopVoices=createVoices(offset,at,0,loopClips);
+    volumes();
+  }
+  function changeLoop(action){
+    releaseRoll();endHit();chooseBar();
+    if(!bar)return;
+    if(action==="loop" && looping){clearLoop();say("Back to the song");return;}
+    if(action==="reverse")reverse=!reverse;
+    if(action==="shuffle"){
+      // Keep the downbeat and change the rest without losing a slice.
+      const next=straight.slice();
+      for(let i=7;i>1;i--){
+        const j=1+Math.floor(Math.random()*i);
+        [next[j],next[i]]=[next[i],next[j]];
+      }
+      if(next.join()===order.join() || next.join()===straight.join()){
+        [next[1],next[2]]=[next[2],next[1]];
+        if(next.join()===straight.join())[next[3],next[4]]=[next[4],next[3]];
+      }
+      order=next;
+    }
+    const pattern=reverse?[...order].reverse():order;
+    loopClips=render(pattern);
+    const time=ctx.currentTime+.006;
+    const p=looping?phase():clamp(now()-bar.first/bar.sr,0,bar.span);
+    offset=(p+(playing?(time-ctx.currentTime)*rate:0))%bar.span;
+    removeVoices(loopVoices);looping=true;
+    if(playing)launch(time);else start();
+    refresh();
+    say(reverse?"Reverse loop":order!==straight?"Shuffled · Tap Loop to exit":"Loop on · Tap again to exit");
+  }
+  function clearLoop(){
+    endHit();
+    if(!looping)return;
+    removeVoices(loopVoices);
+    looping=false;loopClips=null;offset=0;reverse=false;order=straight;
+    volumes();chooseBar();refresh();
+  }
+  function endHit(){
+    clearTimeout(endTimer);owner=null;
+    if(held<0)return;
+    press(keys[held],false);
+    held=-1;removeVoices(hitVoices);
+    volumes();tick();
+  }
+  function hit(i){
+    if(i===held || !bar)return;
+    releaseRoll();clearTimeout(endTimer);
+    if(held>=0)press(keys[held],false);
+    removeVoices(hitVoices);
+    held=i;press(keys[i],true);
+    const clips=render([i]);
+    hitTime=ctx.currentTime+.004;
+    hitVoices=createVoices(0,hitTime,0,clips);
+    volumes();light();say("Slice 0"+(i+1)+" · Slide to play");
+  }
+  function letGo(cancelled){
+    owner=null;
+    if(held<0)return;
+    const ms=1000*(hitTime+bar.span/(8*rate)-ctx.currentTime);
+    if(cancelled || ms<=0)endHit();
+    else endTimer=setTimeout(endHit,ms);
+    say(looping?"Loop playing":"Back in time");
+  }
+  grid.onpointerdown=e=>{
+    if(e.button!==0 || owner!==null)return;
+    const i=keys.indexOf(e.target.closest("button"));
+    if(i<0)return;
+    e.preventDefault();grid.setPointerCapture(e.pointerId);
+    endHit();chooseBar();start();owner=e.pointerId;hit(i);
+  };
+  grid.onpointermove=e=>{
+    if(e.pointerId!==owner)return;
+    const r=grid.getBoundingClientRect();
+    const x=clamp(Math.floor(4*(e.clientX-r.left)/r.width),0,3);
+    const y=clamp(Math.floor(2*(e.clientY-r.top)/r.height),0,1);
+    hit(y*4+x);
+  };
+  grid.onpointerup=e=>{if(e.pointerId===owner)letGo(false);};
+  grid.onpointercancel=grid.onlostpointercapture=e=>{if(e.pointerId===owner)letGo(true);};
+  grid.oncontextmenu=e=>e.preventDefault();
+  keys.forEach((key,i)=>{
+    key.onkeydown=e=>{
+      if(![" ","Enter"].includes(e.key))return;
+      e.preventDefault();
+      if(e.repeat)return;
+      endHit();chooseBar();start();owner=key;hit(i);
+    };
+    key.onkeyup=key.onblur=()=>{if(owner===key)letGo(false);};
+    key.onclick=e=>{if(e.detail===0 && owner===null){endHit();chooseBar();start();hit(i);letGo(false);}};
+  });
+  switcher.onclick=()=>{
+    releaseRoll();endHit();release();panel=!panel;
+    press(switcher,panel);
+    $("#surface").hidden=panel;grid.hidden=!panel;
+    $(".fx").classList.toggle("cutMode",panel);
+    switcher.querySelector("span").textContent=panel?"Waves":"Slices";
+    switcher.setAttribute("aria-label",panel?"Show waves":"Show slices");
+    chooseBar();refresh();
+    if(!panel)drawField(ctx.currentTime);
+    say(panel?"Hold a pad · Slide across":"Drag the waves for effects");
+  };
+  loopKey.onclick=()=>changeLoop("loop");
+  $("#loopFlag").onclick=()=>{releaseRoll();clearLoop();say("Back to the song");};
+  rev.onclick=()=>changeLoop("reverse");
+  $("#shuffle").onclick=()=>changeLoop("shuffle");
+  return {
+    tick,launch,volumes,endHit,clearLoop,
+    redraw(){if(panel)drawPads();},
+    visible:()=>panel,
+    reset(){clearLoop();bar=null;chooseBar();light();},
+    pause(){endHit();offset=phase();removeVoices(loopVoices);},
+    speed(value){
+      endHit();offset=phase();at=ctx.currentTime;
+      for(const v of loopVoices)v.s.playbackRate.setValueAtTime(value,at);
+    },
+    rollSource:()=>looping?{clips:loopClips,t:phase(),length:bar.span}:{clips:track.clips,t:now(),length:duration}
+  };
+})();
+
 function setTempo(v){
   tempo=clamp(Math.round(v),50,225);
   $("#tempo").textContent=tempo+" BPM";
@@ -7121,7 +7418,9 @@ $("#tempo").onclick=()=>{
   if(!taps.length || t-taps.at(-1)>1400) taps=[];
   taps.push(t);if(taps.length>7)taps.shift();
   if(taps.length<2) return say("Tap again in time");
+  releaseRoll();cuts.clearLoop();
   setTempo(60000*(taps.length-1)/(t-taps[0]));
+  cuts.reset();
   say("Tempo set · "+tempo+" BPM");
 };
 function guess(buffer){
@@ -7152,11 +7451,11 @@ function guess(buffer){
 function now(){
   return playing?(position+Math.max(0,ctx.currentTime-anchor)*rate)%duration:position;
 }
-function createVoices(offset,at,repeat=0){
-  return track.clips.map((buffer,i)=>{
+function createVoices(offset,at,repeat=0,clips=track.clips){
+  return clips.map((buffer,i)=>{
     const s=ctx.createBufferSource(),g=ctx.createGain();
     s.buffer=buffer;s.playbackRate.value=rate;s.loop=true;
-    s.loopStart=repeat?offset:0;s.loopEnd=repeat?offset+repeat:duration;
+    s.loopStart=repeat?offset:0;s.loopEnd=repeat?offset+repeat:buffer.duration;
     s.connect(g).connect(lanes[i].line);
     s.onended=()=>{s.disconnect();g.disconnect();};
     g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(1,at+.007);
@@ -7176,20 +7475,20 @@ function start(){
   if(playing||!track||picker.open)return;
   ctx.resume();anchor=ctx.currentTime+.012;
   nodes=createVoices(position,anchor);
-  playing=true;animation=requestAnimationFrame(animate);play.textContent="Pause";press(play,true);
-  say("Playing · Tap a part to mute");
+  playing=true;cuts.launch(anchor);animation=requestAnimationFrame(animate);play.textContent="Pause";press(play,true);
+  say(cuts.visible()?"Hold a pad · Slide across":"Tap to mute · Hold to solo");
   updateFX();
 }
 function stop(){
-  releaseRoll();
+  restoreSolo();releaseRoll();cuts.pause();
   position=now();playing=false;cancelAnimationFrame(animation);removeVoices(nodes);
   play.textContent="Play";press(play,false);
   if(recorder?.state==="recording")recordStop();
   ramp(wet.gain,0);ramp(feed.gain,0);
-  say("Paused");drawField(0);
+  say("Paused");clock();drawField(0);
 }
 function locate(seconds){
-  releaseRoll();position=clamp(seconds,0,duration-.001);
+  releaseRoll();cuts.clearLoop();position=clamp(seconds,0,duration-.001);
   if(playing){
     removeVoices(nodes);anchor=ctx.currentTime+.01;
     nodes=createVoices(position,anchor);
@@ -7199,6 +7498,7 @@ function locate(seconds){
 function slow(enabled){
   if(enabled===(rate===.5)) return;
   releaseRoll();
+  cuts.speed(enabled ? .5 : 1);
   position=now();anchor=ctx.currentTime;rate=enabled ? .5 : 1;
   for(const v of nodes)v.s.playbackRate.setValueAtTime(rate,anchor);
   press($("#slow"),enabled);say(enabled?"Half speed · −12 semitones":"Original speed");
@@ -7206,16 +7506,16 @@ function slow(enabled){
 function startRoll(){
   if(rolling || !track)return;
   start();rolling=true;press($("#roll"),true);
-  const length=Math.min(duration,15/tempo),p=now();
-  const snap=clamp(Math.floor(p/length)*length,0,duration-length);
-  slice=createVoices(snap,ctx.currentTime+.004,length);
-  nodes.forEach(v=>{v.g.gain.cancelScheduledValues(ctx.currentTime);ramp(v.g.gain,0,.005);});
+  const src=cuts.rollSource(),length=Math.min(src.length,15/tempo);
+  const snap=clamp(Math.floor(src.t/length)*length,0,src.length-length);
+  slice=createVoices(snap,ctx.currentTime+.004,length,src.clips);
+  cuts.volumes();
   say("Roll · Release to drop back in");
 }
 function releaseRoll(){
   if(!rolling)return;
   rolling=false;press($("#roll"),false);
-  removeVoices(slice);nodes.forEach(v=>ramp(v.g.gain,1,.004));
+  removeVoices(slice);cuts.volumes();
   say("Back in time");
 }
 const roll=$("#roll");
@@ -7233,7 +7533,7 @@ $("#again").onclick=()=>locate(0);
 $("#seek").oninput=e=>locate(duration*e.target.value/1000);
 function toggle(i,enabled){
   press(parts[i],enabled);ramp(lanes[i].line.gain,enabled?1:0);
-  paintOverview();
+  paintOverview();cuts.redraw();
 }
 parts.forEach((button,i)=>button.onclick=()=>{
   const enabled=!on(button);
@@ -7285,15 +7585,16 @@ $("#lock").onclick=e=>{
   if(!locked)clearFX();say(locked?"Latch on · Effects stay put":"Latch off");
 };
 function reset(){
-  releaseRoll();finger=null;press($("#lock"),false);clearFX();
+  restoreSolo();releaseRoll();cuts.reset();finger=null;press($("#lock"),false);clearFX();
   slow(false);parts.forEach((_,i)=>toggle(i,true));
-  taps=[];setTempo(track.tempo||120);say("Original mix");
+  taps=[];setTempo(track.tempo||120);cuts.tick();say("Original mix");
 }
 $("#reset").onclick=reset;
-window.addEventListener("blur",()=>{releaseRoll();release();});
+window.addEventListener("blur",()=>{restoreSolo();releaseRoll();cuts.endHit();release();});
 window.addEventListener("pagehide",()=>{if(playing)stop();});
 function install(item){
-  if(playing)stop();
+  restoreSolo();if(playing)stop();
+  cuts.clearLoop();
   track=item;duration=track.clips[0].duration;position=0;
   $("#title").textContent=item.title;$("#title").title=item.title;
   $("#kind").textContent=item.kind;$("#duration").textContent=stamp(duration);
@@ -7306,7 +7607,7 @@ function install(item){
     return points;
   });
   levels=[0,0,0];reset();clock();drawField(0);
-  say(item.tempo?"Tap play · Touch the waves":"Tap BPM to set the beat");
+  say(item.tempo?(cuts.visible()?"Hold a pad · Slide across":"Tap play · Try Slices"):"Tap BPM to set the beat");
 }
 function paintOverview(){
   if(!peaks.length)return;
@@ -7322,6 +7623,7 @@ function paintOverview(){
   }
 }
 function clock(){
+  cuts.tick();
   const t=now(),f=t/duration;
   $("#elapsed").textContent=stamp(t);
   $("#seek").value=Math.round(f*1000);
@@ -7368,11 +7670,68 @@ function animate(ms){
   if(!playing)return;
   animation=requestAnimationFrame(animate);
   if(ms-clockAt>=45){clock();clockAt=ms;}
-  if(!reduce.matches && ms-frameAt>=33){drawField(ctx.currentTime);frameAt=ms;}
+  if(!cuts.visible() && !reduce.matches && ms-frameAt>=33){drawField(ctx.currentTime);frameAt=ms;}
 }
+// Solo is momentary. Restore even a previously muted part to its old state
+// on pointer cancellation, an interrupted gesture, or a mode change.
+let solo=null;
+function restoreSolo(){
+  if(!solo)return;
+  clearTimeout(solo.timer);
+  const {mix,button}=solo;
+  solo=null;
+  if(!mix)return;
+  button.classList.remove("solo");
+  mix.forEach((enabled,i)=>toggle(i,enabled));
+  say("Mix restored");
+}
+parts.forEach((button,i)=>{
+  const tap=button.onclick;
+  function arm(id){
+    if(solo || !track)return;
+    solo={button,id};
+    solo.timer=setTimeout(()=>{
+      solo.mix=parts.map(on);
+      start();
+      parts.forEach((_,j)=>toggle(j,j===i));
+      button.classList.add("solo");
+      say(button.getAttribute("aria-label")+" solo · Lift to restore");
+    },340);
+  }
+  function finish(id,inside){
+    if(!solo || solo.button!==button || solo.id!==id)return;
+    const short=!solo.mix;
+    restoreSolo();
+    if(short && inside)tap();
+  }
+  button.onpointerdown=e=>{
+    if(!e.isPrimary || e.button!==0 || solo)return;
+    button.setPointerCapture(e.pointerId);
+    arm(e.pointerId);
+  };
+  button.onpointermove=e=>{
+    if(!solo || solo.id!==e.pointerId || solo.mix)return;
+    const r=button.getBoundingClientRect();
+    if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)restoreSolo();
+  };
+  button.onpointerup=e=>{
+    const r=button.getBoundingClientRect();
+    finish(e.pointerId,e.clientX>=r.left && e.clientX<=r.right && e.clientY>=r.top && e.clientY<=r.bottom);
+  };
+  button.onpointercancel=button.onlostpointercapture=e=>finish(e.pointerId,false);
+  button.oncontextmenu=e=>e.preventDefault();
+  button.onkeydown=e=>{
+    if(![" ","Enter"].includes(e.key))return;
+    e.preventDefault();if(!e.repeat)arm("key");
+  };
+  button.onkeyup=e=>{if([" ","Enter"].includes(e.key)){e.preventDefault();finish("key",true);}};
+  button.onblur=()=>finish("key",false);
+  button.onclick=e=>{if(e.detail===0 && !solo)tap();};
+});
+
 // Commit a tap on pointer-up. Mobile browsers sometimes discard the
 // compatibility click immediately after an effects-pad swipe.
-for(const button of [...parts,$("#lock"),$("#slow"),$("#reset")]){
+for(const button of [...all(".sliceTool"),$("#slices"),$("#lock"),$("#slow"),$("#reset")]){
   const act=button.onclick;
   let held=null;
   button.onpointerdown=e=>{
@@ -7593,6 +7952,7 @@ $("#flipToDJ").onclick=()=>switchFromFlip(true);
 return {
   chooseSong(){$("#load").click();},
   leave(){
+    restoreSolo();
     if(playing)stop();
     if(ctx && track)release();
     cancel();
