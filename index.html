@@ -1225,6 +1225,94 @@ body:has(#searchBox[open]){overflow:hidden}
   #seqTitle{font-size:13px}
   .seqRow button{padding-inline:5px}
 }
+/* Chop — playable slices and a one-bar phrase */
+body:has(#sliceBox[open]){overflow:hidden}
+#sliceBox[open]{
+  --cut-gap:clamp(9px,1.45dvh,14px);
+  display:flex;flex-direction:column;gap:var(--cut-gap);
+  width:min(96vw,486px);max-height:calc(100dvh - 18px - env(safe-area-inset-bottom) - env(safe-area-inset-top));
+  padding:clamp(11px,3.6vw,18px);overscroll-behavior:contain;
+  background:linear-gradient(140deg,var(--chassis-hi),var(--chassis-lo));color:var(--ink);
+  box-shadow:inset 0 1px 1px #fff7,0 4px #1114,0 14px 36px #0007;user-select:none;-webkit-user-select:none
+}
+.graphite #sliceBox[open]{background:linear-gradient(145deg,#383b3e,#25272a)}
+#sliceBox>*{flex:none;min-width:0}
+#sliceBox header,#chopTitle,.cutLCD>div,.cutCaption{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#sliceBox header{border:0;padding:0;margin:0}
+#chopTitle{font:750 24px/1 var(--sans);letter-spacing:-.055em}
+#chopTitle svg{width:24px;fill:var(--signal)}
+#cutClose{display:grid;place-items:center;width:40px;height:40px;margin-right:-7px}
+#cutInput{margin-left:auto}
+#sliceBox :is(.key,select,.seg button){font:700 13px var(--sans);letter-spacing:0;text-transform:none;min-height:42px;padding:5px;gap:6px;min-width:0}
+#sliceBox #cutInput button{padding:5px 12px;min-height:37px}
+#sliceBox #cutModes{display:flex;border-radius:6px}
+#cutModes button{flex:1}
+#sliceBox .seg button[aria-pressed=true]{background:#15171b;color:#93baff}
+#sliceBox :is(button,select,summary):focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.cutLCD{padding:10px 12px;border-radius:8px;background:#0b0d10;color:#c9cdd5;font:600 11px/1.1 var(--mono);box-shadow:inset 0 2px 4px #0009,0 1px #ffffff4a}
+#cutName{font:700 16px var(--sans);letter-spacing:-.025em;color:#f9faf8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cutTime{flex:none;color:#a1c5ff}
+#cutInfo{color:#ff8763}
+#cutWave{display:block;width:100%;height:clamp(62px,11dvh,104px);margin-block:7px;touch-action:none;cursor:crosshair}
+#cutPads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;background:#16181b;box-shadow:inset 0 2px 4px #000a,0 1px #fff4;border-radius:9px;padding:7px 7px 10px;touch-action:none}
+#cutPads .key{display:grid;grid-template-columns:1fr auto;align-items:center;align-content:space-between;text-align:left;gap:3px;padding:6px 8px;min-height:clamp(51px,7dvh,68px);font:700 12px var(--mono);background:linear-gradient(#494d53,#34383e);box-shadow:inset 0 1px 1px #ffffff40,0 3px #090b0f;color:#ebeced}
+#cutPads.many .key{min-height:clamp(42px,5.7dvh,54px);padding-block:4px}
+#cutPads canvas{grid-column:1/-1;width:100%;height:21px;color:#a9c8fa}
+#cutPads.many canvas{height:15px}
+#cutPads i{font:500 10px var(--mono);opacity:.86}
+#cutPads .key[aria-pressed=true]{background:var(--signal);color:#151617;box-shadow:var(--hotlip)}
+#cutPads .key[aria-pressed=true] canvas{color:#232326}
+#cutPads .key.strike{background:#8eb6f9;color:#151617;transform:translateY(2px);box-shadow:inset 0 2px 3px #0004}
+#cutPads .strike canvas{color:#19202e}
+.cutCaption b{font:700 15px var(--sans);letter-spacing:-.035em;white-space:nowrap}
+#cutHint,#cutMessage{font:500 12px/1.3 var(--sans);color:var(--ink-2)}
+#cutHint{text-align:right}
+#cutSteps,.cutFit,.cutActions,.cutDest{display:grid;gap:7px;grid-template-columns:repeat(8,minmax(0,1fr))}
+#sliceBox #cutSteps button{font:700 12px var(--mono);padding-inline:1px;position:relative}
+#cutSteps button:nth-child(odd){border-top:3px solid #8f96a1}
+#cutSteps button[aria-pressed=true]{background:var(--blue);color:#15191d}
+#cutSteps button.now:after{content:"";position:absolute;width:60%;height:4px;bottom:3px;left:20%;background:var(--signal);border-radius:2px}
+.cutActions{grid-template-columns:1.25fr 1.2fr .78fr .78fr}
+#sliceBox #cutUndo:disabled{opacity:.55}
+#cutTip{font:500 11px var(--sans);color:#b7bdc6}
+#sliceBox .cutActions button{min-height:45px}
+#cutPlay{background:var(--signal);color:#131519;box-shadow:var(--hotlip)}
+#cutPlay:before{content:"";border-left:9px solid;border-block:6px solid transparent}
+#cutPlay[aria-pressed=true]:before{border:0;width:10px;height:10px;background:currentColor}
+.cutDest{padding-top:var(--cut-gap);border-top:1px solid var(--hair);grid-template-columns:1.15fr 1.08fr .92fr}
+#cutSave{background:#90baff;color:#131519}
+#cutSend.warn{background:#ffc65f;color:#131519}
+#sliceBox #cutBank{font-size:12px}
+#cutMessage{min-height:16px;text-align:center}
+#cutMore{border-top:1px solid var(--hair);font:600 13px var(--sans)}
+#cutMore summary{cursor:pointer;line-height:40px}
+.cutFit{grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:6px}
+@media(max-width:370px){
+  #sliceBox :is(.key,select,.seg button){font-size:12px;gap:4px}
+  #sliceBox #cutInput button{padding-inline:8px}
+  #cutSteps,#cutPads,.cutDest,.cutActions{gap:5px}
+  #cutPads .key{padding-inline:5px}
+  #cutHint,#cutMessage{font-size:11px}
+  #sliceBox .cutActions button{padding-inline:1px;gap:3px}
+  #sliceBox #cutBank{padding-inline:2px}
+  #cutShuffle svg{width:12px}
+  #cutPads .key i{font-size:9px}
+  #cutTip{font-size:10px}
+}
+@media(max-height:710px){
+  #sliceBox[open]{--cut-gap:8px;padding-block:9px}
+  #cutWave{height:55px}
+  .cutLCD{padding-block:7px}
+}
+@media(max-width:339px){
+  #sliceBox #cutPads .key{padding-inline:4px}
+  #sliceBox #cutPads i{font-size:8px}
+  #sliceBox .cutDest .key{padding-inline:1px}
+  #cutTip{display:none}
+}
+#cutPads i{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cutPads .key{grid-template-columns:auto minmax(0,1fr)}
+#cutPads .key i{text-align:right}
 </style>
 </head>
 <body>
@@ -2092,37 +2180,66 @@ header .modes.compact{order:1;flex-basis:100%}
   <div id="results" aria-label="Search results" hidden></div>
   <footer>iTunes previews · Only sample audio you have permission to use.</footer>
 </dialog>
-<dialog id="sliceBox" aria-label="Chop sample"><header><h2>Chop sample</h2><button class="key" aria-label="Close" onclick="this.closest('dialog').close()">✕</button></header><p>In Dig, tap a coloured spine to search or type an artist or track. Tap the artwork to preview, then Load to replace the sound on the pad shown. Undo restores it.</p>
-<p>Drag the waveform edges to trim. Spreading replaces pads in this bank and keeps the rhythm. Undo restores the previous sounds.</p>        <div class="mod minor">
-          <span class="silk">Spread across bank</span>
-          <div class="row">
-            <button class="key sm" id="chop8">Chop ×8</button>
-            <button class="key sm" id="chop16">Chop ×16</button>
-            <button class="key sm" id="sliceHits">Slice at hits</button>
-            <button class="key sm" id="spreadKeys">Across keys</button>
-          </div>
-        </div>
-        <div class="mod minor">
-          <span class="silk">Fit chop to grid</span>
-          <div class="row">
-            <button class="key sm" id="fitBeat">1 beat</button>
-            <button class="key sm" id="fit1">1 bar</button>
-            <button class="key sm" id="fit2">2 bars</button>
-            <button class="key sm" id="fit4">4 bars</button>
-            <button class="key sm" id="fitOff">Reset</button>
-          </div>
-        </div>
-<button class="key" id="resetCut" >Reset trim</button></dialog><dialog id="helpBox" aria-label="Quick guide"><header><h2>Quick guide</h2><button class="key" aria-label="Close" onclick="this.closest('dialog').close()">✕</button></header><p>Press Play to hear a beat. Tap a pad to select it, then tap steps to add or remove hits. Rec records your playing into the pattern.</p>
+<dialog id="sliceBox" aria-labelledby="chopTitle">
+  <header>
+    <h2 id="chopTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 4h6v16H1zM9 4h4v16H9zM15 4h8v16h-8z"/></svg>Chop</h2>
+    <div class="seg" id="cutInput" role="group" aria-label="Source">
+      <button id="cutPad" aria-pressed="true">Pad</button>
+      <button id="cutBeat" aria-pressed="false" title="Resample the first bar of your beat">Beat</button>
+    </div>
+    <button id="cutClose" aria-label="Close Chop" autofocus><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+  </header>
+  <div class="cutLCD">
+    <div><strong id="cutName"></strong><span id="cutTime"></span></div>
+    <canvas id="cutWave" aria-label="Tap a slice to hear it. Drag an internal boundary to move the cut."></canvas>
+    <div><span id="cutInfo"></span><span id="cutTip">Drag cuts</span><span id="cutBpm"></span></div>
+  </div>
+  <div class="seg" id="cutModes" role="group" aria-label="Slice mode">
+    <button data-cut="4" id="chop4">4</button>
+    <button data-cut="8" id="chop8">8</button>
+    <button data-cut="16" id="chop16">16</button>
+    <button data-cut="hits" id="sliceHits">Hits</button>
+    <button data-cut="keys" id="spreadKeys">Keys</button>
+  </div>
+  <div id="cutPads" role="group" aria-label="Play slices"></div>
+  <div class="cutCaption"><b>One bar</b><span id="cutHint" role="status"></span></div>
+  <div id="cutSteps" role="group" aria-label="Eight loop steps"></div>
+  <div class="cutActions">
+    <button class="key" id="cutPlay" aria-pressed="false">Play loop</button>
+    <button class="key" id="cutShuffle"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h2c5 0 6 10 11 10h3l-3-3m3 3-3 3M2 15h2q2 0 4-3m3-4q2-3 4-3h3l-3-3m3 3-3 3"/></svg>Shuffle</button>
+    <button class="key" id="cutUndo" disabled>Undo</button>
+    <button class="key" id="cutReset">Reset</button>
+  </div>
+  <div class="cutDest">
+    <button class="key" id="cutSave">Save loop</button>
+    <button class="key" id="cutSend">Send slices</button>
+    <select id="cutBank" aria-label="Destination bank"></select>
+  </div>
+  <div id="cutMessage" role="status"></div>
+  <details id="cutMore">
+    <summary>Fit pad to tempo &amp; reset trim</summary>
+    <div class="cutFit">
+      <button class="key" id="fitBeat">1 beat</button>
+      <button class="key" id="fit1">1 bar</button>
+      <button class="key" id="fit2">2 bars</button>
+      <button class="key" id="fit4">4 bars</button>
+      <button class="key" id="fitOff">Reset rate</button>
+      <button class="key" id="resetCut">Reset trim</button>
+    </div>
+  </details>
+</dialog>
+<dialog id="helpBox" aria-label="Quick guide"><header><h2>Quick guide</h2><button class="key" aria-label="Close" onclick="this.closest('dialog').close()">✕</button></header><p>Press Play to hear a beat. Tap a pad to select it, then tap steps to add or remove hits. Rec records your playing into the pattern.</p>
 <p><b>Flip · Remix a song</b> sits between Sampler and DJ. Tap Play to try the demo, or Load song to open your own audio. Mute parts and drag the waves for effects. Tap Sampler to return to your pads. Switching modes pauses playback.</p>
 <p>Use the half-circle switch for graphite or silver. Open DJ and slide across the records to mix. Tap a track name to load a loop, file or pad. Choose + Pattern to copy a beat from the sequencer. Drag vertically to filter the sound.</p>
 <p>Choose an empty bank for new sounds. Import a file, record a mic or use ROM for raw PCM. Spotify opens a separate listening session.</p>
 <p>In Dig, tap a coloured spine to search or type an artist or track. Tap the artwork to preview, then Load to replace the sound on the pad shown. Undo restores it.</p>
+<p>Open <b>Chop</b> to play slices of a pad. Choose <b>Beat</b> for the first bar of your pattern. Drag dividers to adjust cuts. Tap Shuffle, then tap a step and a pad to change it. Tap a step twice for a rest. Loop saves a bar before master effects to a free pad and Export. Send slices puts individual sounds in the chosen bank.</p>
 <p>Drag the waveform edges to trim. Open Sound for the pad knobs. Drag vertically or double-tap to reset. Use Edit for layers, mixer, timeline and song patterns. Each bank remembers its last groove for each pattern. Choose Reapply to restore the original rhythm after edits.</p>
 <p>Open Perform for XY, Keys, Strings or Repeat. Try a preset in Effects. Tap the active tool again to return to the sample editor. A red dot on Looper or Export means a recording is armed or running.</p>
 <p>Save stores the pad setup and patterns. Bounce live loops and takes separately before closing.</p>  <div class="pane">
     <p class="hint">
       <b>Keys</b> 1234 / QWER / ASDF / ZXCV play pads 13–16 down to 1–4 · <b>Space</b> play-stop · <b>Esc</b> silence · <b>Ctrl-Z</b> undo<br>
-      <b>Drag the trim bar</b> to chop · <b>Slice at hits</b> cuts at transients · <b>Drop an audio file onto a pad</b> to sample it<br>
+      <b>Drag the trim bar</b> to chop · <b>Hits</b> cuts at transients · <b>Drop an audio file onto a pad</b> to sample it<br>
       <b>Timeline</b> draws each hit at its real length · <b>Layers</b> is the step grid with mute and solo
     </p>
   </div>
@@ -2380,12 +2497,15 @@ function stopPad(p, when){
   refreshLoopDots();
 }
 function stopAll(){ for(let p=0;p<NPADS;p++) stopPad(p); }
+const reversedAudio = new WeakMap();
 function reverseBuffer(ctx, buf){
+  if(reversedAudio.has(buf)) return reversedAudio.get(buf);
   const out = ctx.createBuffer(buf.numberOfChannels, buf.length, buf.sampleRate);
   for(let c=0;c<buf.numberOfChannels;c++){
     const s = buf.getChannelData(c), d = out.getChannelData(c);
     for(let i=0,n=buf.length;i<n;i++) d[i] = s[n-1-i];
   }
+  reversedAudio.set(buf,out);
   return out;
 }
 
@@ -3400,14 +3520,6 @@ function snapshot(p){
            start:s.start, end:s.end, pitch:s.pitch, rate:s.rate, level:s.level,
            attack:s.attack, decay:s.decay };
 }
-function spread(fn){
-  const s = snapshot(sel);
-  if(!s.buffer) return;
-  pushUndo(); stopAll();
-  fn(s);
-  sel = bank*16;
-  drawPads(); syncPanel(); drawScreen(); seqKey = ""; refreshSeq();
-}
 function writePad(p, s){
   const keep = pads[p].steps;
   pads[p] = blankPad(); pads[p].steps = keep;
@@ -3415,44 +3527,6 @@ function writePad(p, s){
   pads[p]._rev = null; pads[p]._pk = null;
   return pads[p];
 }
-$("#chop8").addEventListener("click",  () => spread(s => chopN(s, 8)));
-$("#chop16").addEventListener("click", () => spread(s => chopN(s, 16)));
-function chopN(s, n){
-  const span = (s.end - s.start)/n;
-  for(let i=0;i<n;i++){
-    const p = writePad(bank*16+i, s);
-    p.tag = "/" + (i+1);
-    p.start = s.start + i*span;
-    p.end   = s.start + (i+1)*span;
-  }
-}
-$("#spreadKeys").addEventListener("click", () => spread(s => {
-  for(let i=0;i<16;i++){
-    const p = writePad(bank*16+i, s);
-    p.pitch = Math.max(-24, Math.min(24, s.pitch + i));
-    p.tag = i ? "+"+i : "0";
-  }
-}));
-$("#sliceHits").addEventListener("click", () => {
-  if(!pads[sel].buffer) return;
-  const hits = detectOnsets(pads[sel], 16);
-  if(hits.length < 2){ setStatus("No clear hits in there. Try Chop ×16 instead."); return; }
-  const s = snapshot(sel);
-  pushUndo(); stopAll();
-  for(let i=0;i<hits.length;i++){
-    const p = writePad(bank*16+i, s);
-    p.tag = "/" + (i+1);
-    p.start = hits[i];
-    p.end   = (i+1 < hits.length) ? hits[i+1] : s.end;
-  }
-  for(let i=hits.length;i<16;i++){
-    const keep = pads[bank*16+i].steps;
-    pads[bank*16+i] = blankPad(); pads[bank*16+i].steps = keep;
-  }
-  sel = bank*16;
-  drawPads(); syncPanel(); drawScreen(); seqKey = ""; refreshSeq();
-  setStatus("Sliced into " + hits.length + " hits.");
-});
 function detectOnsets(pad, maxN){
   const buf = pad.buffer, sr = buf.sampleRate, d = buf.getChannelData(0);
   const i0 = Math.floor(pad.start*sr), i1 = Math.min(d.length, Math.floor(pad.end*sr));
@@ -6137,13 +6211,14 @@ function b64ToBlob(b64, mime){
 }
 async function projectJSON(){
   slots[curSlot]=snapSlot();
-  const out = { app:"the-crate", version:6, bpm, swing, bars:patBars, fMode, fx:Object.assign({},FX),
+  const out = { app:"the-crate", version:7, bpm, swing, bars:patBars, fMode, fx:Object.assign({},FX),
                 slots: slots.map(sl => sl ? {bars:sl.bars, grooves:sl.grooves, steps:sl.steps.map(a => a.slice()),
                         lens: sl.lens ? sl.lens.map(o => Object.assign({}, o)) : []} : null),
                 curSlot, chain: chain.map(it => ({slot:it.slot, reps:it.reps})),
                 sc: {on:scOn, source:scSource, amt:scAmt, rel:scRel},
                 midi: {notes:Object.assign({}, noteMap), cc:Object.assign({}, ccMap), next:autoSlot},
                 pads:[], _emb:0 };
+  const embedded = new Map();
   for(let i=0;i<NPADS;i++){
     const p = pads[i];
     if(!p.buffer){ out.pads.push(p.steps.some(Boolean) ? {steps:p.steps.slice()} : null); continue; }
@@ -6154,7 +6229,11 @@ async function projectJSON(){
                 steps:p.steps.slice(), lens:Object.assign({}, p.lens||{}) };
     if(p.kit && p.voice){ e.kit = p.kit; e.voice = p.voice; }
     else if(p.blob){
-      try{ e.mime = p.blob.type || "audio/webm"; e.data = await blobToB64(p.blob); out._emb += p.blob.size; }
+      if(embedded.has(p.blob)) e.audioFrom = embedded.get(p.blob);
+      else try{
+        e.mime = p.blob.type || "audio/webm"; e.data = await blobToB64(p.blob);
+        out._emb += p.blob.size; embedded.set(p.blob,i);
+      }
       catch(err){ e.src = p.src || ""; }
     }
     else if(p.src) e.src = p.src;
@@ -6206,9 +6285,9 @@ async function loadProject(data){
   for(let p=0;p<NPADS;p++) pads[p] = blankPad();
 
   const list = data.pads || [];
-  const need = list.filter(x => x && (x.kit || x.src || x.data)).length;
+  const need = list.filter(x => x && (x.kit || x.src || x.data || Number.isInteger(x.audioFrom))).length;
   let done = 0;
-  const kitCache = {};
+  const kitCache = {}, sampleCache = new Map();
 
   for(let p=0;p<Math.min(list.length, NPADS);p++){
     const d = list[p];
@@ -6222,7 +6301,7 @@ async function loadProject(data){
       });
       pad.steps = st;
     }
-    if(!d.kit && !d.src && !d.data) continue;
+    if(!d.kit && !d.src && !d.data && !Number.isInteger(d.audioFrom)) continue;
     Object.assign(pad, {
       title:d.title||"", artist:d.artist||"", spotify:d.spotify||"", art:d.art||"",
       drum:!!d.drum, tuned:!!d.tuned, kit:d.kit||"", voice:d.voice||"", src:d.src||"",
@@ -6238,16 +6317,23 @@ async function loadProject(data){
         const v = kitCache[d.kit].find(x => x.name === d.voice);
         if(!v) throw new Error("voice");
         pad.buffer = v.buffer;
+      }else if(Number.isInteger(d.audioFrom)){
+        const orig = pads[d.audioFrom];
+        if(d.audioFrom < 0 || d.audioFrom >= p || !orig?.buffer || !orig.blob) throw Error("Missing source");
+        pad.buffer = orig.buffer; pad.blob = orig.blob;
       }else if(d.data){
         const blob = b64ToBlob(d.data, d.mime);
         pad.blob = blob;
         const arr = await blob.arrayBuffer();
         pad.buffer = await new Promise((ok,no) => { const q = AC.decodeAudioData(arr, ok, no); if(q&&q.then) q.then(ok,no); });
+      }else if(sampleCache.has(d.src)){
+        pad.buffer = sampleCache.get(d.src);
       }else{
         const r = await fetch(d.src);
         if(!r.ok) throw new Error("http");
         const arr = await r.arrayBuffer();
         pad.buffer = await new Promise((ok,no) => { const q = AC.decodeAudioData(arr, ok, no); if(q&&q.then) q.then(ok,no); });
+        sampleCache.set(d.src,pad.buffer);
       }
       if(!pad.end || pad.end > pad.buffer.duration) pad.end = pad.buffer.duration;
       done++;
@@ -6593,18 +6679,433 @@ $("#fxSliders").querySelectorAll("input").forEach(input=>input.addEventListener(
 $("#fDivs").addEventListener("change",markScene);
 markScene();
 $("#guide").onclick=()=>$("#helpBox").showModal();
-$("#cuts").onclick=()=>{
-  if(!pads[sel].buffer) return setStatus("Select a loaded pad first.");
-  $("#sliceBox").showModal();
-};
-$("#resetCut").onclick=()=>{
-  pushUndo();
-  pads[sel].start=0; pads[sel].end=pads[sel].buffer.duration;
-  drawPads(); syncPanel(); drawScreen();
-};
-$("#sliceBox").addEventListener("click",e=>{
-  if(e.target.closest("button[id]")) $("#sliceBox").close();
-});
+/* Chop edits a private source and eight-step phrase until the user sends or saves it. */
+function setupChop(){
+  const box=$("#sliceBox"), wave=$("#cutWave"), grid=$("#cutPads"), strip=$("#cutSteps");
+  const send=$("#cutSend"), save=$("#cutSave"), dest=$("#cutBank"), playKey=$("#cutPlay");
+  const modeButtons=[...$("#cutModes").children];
+  let session=null, timer=null, frame=0, next=0, beat=0, start=0, lit=-1, resetWarning=0;
+  let drag=null, padFinger=null, lastPad=-1, touchVoice=null;
+  const voices=new Set();
+  const padId=p=>"ABCD"[Math.floor(p/16)]+String(p%16+1).padStart(2,"0");
+  const num=i=>String(i+1).padStart(2,"0");
+  const message=text=>$("#cutMessage").textContent=text;
+  const state=()=>session[session.source];
+  const available=p=>!p.buffer && !p.loading && !p.steps.some(Boolean) &&
+    !slots.some((slot,i)=>i!==curSlot && slot?.steps[pads.indexOf(p)]?.some(Boolean));
+  function freePad(){
+    const local=pads.findIndex((p,i)=>Math.floor(i/16)===session.bank && available(p));
+    return local<0 ? pads.findIndex(available) : local;
+  }
+  function occupied(b){
+    return pads.slice(b*16,b*16+state().parts.length).some(p=>!available(p));
+  }
+  function destinations(){
+    dest.replaceChildren(...[0,1,2,3].map(i=>new Option("Bank "+"ABCD"[i],i)));
+    const choices=[0,1,2,3];
+    dest.value=choices.find(i=>pads.slice(i*16,i*16+16).every(available)) ??
+               choices.find(i=>!occupied(i)) ?? session.bank;
+  }
+  function disarm(){
+    clearTimeout(resetWarning);
+    send.classList.remove("warn");
+    send.textContent=state().mode==="keys" ? "Send keys" : "Send slices";
+  }
+  function explain(){
+    disarm();
+    const n=state().parts.length, letter="ABCD"[+dest.value];
+    const to=freePad();
+    save.textContent=to<0 ? "To Export" : "Loop → "+padId(to);
+    save.title=to<0 ? "Save the loop in Export" : "Save the loop to "+padId(to)+" and Export";
+    message(occupied(+dest.value) ? "Sending will replace sounds on "+letter+"01–"+num(n-1)+" and keep the steps." :
+      "Send "+n+" "+(state().mode==="keys"?"notes":"slices")+" to "+letter+"01–"+num(n-1)+" · Empty pads");
+  }
+  function lock(busy){
+    session.busy=busy;
+    for(const item of box.querySelectorAll("button:not(#cutClose),select")) item.disabled=busy;
+    if(busy) drag=padFinger=null;
+    if(!busy){
+      const s=state();
+      for(const b of modeButtons) b.disabled=Number(b.dataset.cut)*.02>s.src.end-s.src.start+1e-6;
+      $("#cutPad").disabled=!session.pad;
+      $("#cutBeat").disabled=!session.rows.length;
+      $("#cutUndo").disabled=!s.history.length;
+      save.disabled=!s.order.some(i=>i>=0);
+    }
+  }
+  function makeState(src){
+    const s={src,history:[],peaks:profile(src.buffer,600,src.start,src.end),hits:null};
+    divide(s,src.end-src.start>=.16?"8":src.end-src.start>=.08?"4":"keys");
+    return s;
+  }
+  function divide(s,mode){
+    const {src}=s;
+    const n=mode==="keys"?16:Number(mode);
+    if(mode==="hits"){
+      if(!s.hits){
+        const times=detectOnsets(src,16);
+        s.hits=[src.start,...times.filter(t=>t-src.start>.02 && src.end-t>=.02)].slice(0,16);
+      }
+      if(s.hits.length<2) return false;
+      s.cuts=[...s.hits,src.end];
+    }else{
+      s.cuts=Array.from({length:n+1},(_,i)=>src.start+i*(src.end-src.start)/n);
+    }
+    s.mode=mode;
+    s.parts=s.cuts.slice(0,-1).map((a,i)=>{
+      const part={...src,tag:"/"+(i+1),start:a,end:s.cuts[i+1]};
+      if(mode==="keys"){
+        part.start=src.start; part.end=src.end; part.tag="+"+i;
+        part.pitch=Math.min(24,src.pitch+i);
+      }
+      return part;
+    });
+    s.active=0; s.edit=-1;
+    s.order=mode==="keys" ? [0,3,7,10,12,10,7,3] : Array.from({length:8},(_,i)=>i%s.parts.length);
+    return true;
+  }
+  function remember(){
+    const s=state();
+    s.history.push({mode:s.mode,cuts:s.cuts.slice(),order:s.order.slice(),active:s.active,
+      parts:s.parts.map(part=>({...part}))});
+    if(s.history.length>24) s.history.shift();
+    $("#cutUndo").disabled=false;
+  }
+  $("#cutUndo").onclick=()=>{
+    const s=state(), prev=s.history.pop();
+    if(!prev) return;
+    drag=null;
+    Object.assign(s,prev,{edit:-1});
+    redraw();
+  };
+  function paintWave(){
+    if(!session || !box.open || !state()) return;
+    const s=state(), {src,parts,active}=s;
+    const c=wave.getContext("2d"), w=wave.width=wave.clientWidth*2, h=wave.height=wave.clientHeight*2;
+    const x=t=>Math.round(w*(t-src.start)/(src.end-src.start));
+    const a=x(parts[active].start), b=x(parts[active].end);
+    c.fillStyle="#14181e"; c.fillRect(0,0,w,h);
+    c.fillStyle="#48291f"; c.fillRect(a,0,b-a,h);
+    for(let j=0;j<w;j+=4){
+      const height=Math.max(2,s.peaks[Math.floor(j*s.peaks.length/w)]*(h-33));
+      c.fillStyle=j>=a && j<b?"#ff7447":"#8cb5fb";
+      c.fillRect(j,(h-height)/2,3,height);
+    }
+    if(s.mode!=="keys"){
+      for(const t of s.cuts.slice(1,-1)){
+        const left=x(t);
+        c.fillStyle="#dbe6fe99"; c.fillRect(left-1,0,2,h);
+        c.fillStyle="#f7f7f4"; c.fillRect(left-7,0,14,10);
+      }
+    }
+    $("#cutInfo").textContent=s.mode==="keys" ? "Pitch "+parts[active].pitch+" st" :
+      "Slice "+num(active)+" / "+num(parts.length-1);
+    $("#cutTime").textContent=(parts[active].start-src.start).toFixed(2)+" – "+(parts[active].end-src.start).toFixed(2)+" s";
+  }
+  function paintStepRow(){
+    const s=state();
+    s.order.forEach((i,k)=>{
+      const key=strip.children[k];
+      key.textContent=i<0?"–":num(i);
+      key.setAttribute("aria-pressed",k===s.edit);
+      key.setAttribute("aria-label","Step "+(k+1)+(i<0?", rest":", pad "+(i+1)));
+    });
+    $("#cutHint").textContent=s.edit<0 ? "Tap a step, then a pad to change it" : "Pick a pad or tap again for a rest";
+    save.disabled=session.busy || !s.order.some(i=>i>=0);
+  }
+  for(let k=0;k<8;k++){
+    const button=document.createElement("button");
+    button.className="key";
+    button.onclick=()=>{
+      const s=state();
+      if(s.edit===k){remember();s.order[k]=-1; s.edit=-1;}
+      else s.edit=k;
+      paintStepRow(); explain();
+    };
+    strip.append(button);
+  }
+  function highlight(i){
+    const s=state();
+    const old=s.active;
+    s.active=i;
+    [...grid.children].forEach((button,j)=>button.setAttribute("aria-pressed",j===i));
+    if(i!==old){
+      paintPad(old); paintPad(i);
+    }
+    paintWave();
+  }
+  function paintPad(i){
+    const s=state(), button=grid.children[i], part=s.parts[i];
+    button.querySelector("i").textContent=s.mode==="keys"?part.tag:(part.end-part.start).toFixed(2)+"s";
+    drawMini(button.querySelector("canvas"),part);
+  }
+  function redraw(){
+    const s=state();
+    $("#cutName").textContent=s.src.title;
+    $("#cutTip").textContent=s.mode==="keys"?"Play notes":"Drag cuts";
+    $("#cutBpm").textContent=session.tempo+" BPM";
+    $("#cutPad").setAttribute("aria-pressed",session.source==="pad");
+    $("#cutBeat").setAttribute("aria-pressed",session.source==="beat");
+    $("#cutMore").hidden=session.source!=="pad";
+    $("#cutMore").open=false;
+    for(const button of modeButtons) button.setAttribute("aria-pressed",button.dataset.cut===s.mode);
+    grid.replaceChildren();
+    grid.classList.toggle("many",s.parts.length>8);
+    s.parts.forEach((part,i)=>{
+      const button=document.createElement("button");
+      button.className="key";
+      button.dataset.part=i;
+      button.innerHTML='<span>'+num(i)+'</span><i></i><canvas width="148" height="32" aria-hidden="true"></canvas>';
+      button.setAttribute("aria-label","Play "+(s.mode==="keys"?"note ":"slice ")+(i+1));
+      button.onclick=e=>{if(e.detail===0) tap(i);};
+      grid.append(button);
+    });
+    highlight(s.active);
+    s.parts.forEach((_,i)=>paintPad(i));
+    paintStepRow(); lock(false); explain();
+  }
+  function sound(i,t,limit){
+    const v=schedVoice(AC,master,state().parts[i],t,{audition:true,max:limit,velocity:1,noKey:session.source==="beat"});
+    voices.add(v);
+    v.src.onended=()=>voices.delete(v);
+    return v;
+  }
+  function tap(i){
+    if(!session || session.busy || !box.open) return;
+    const s=state();
+    if(s.edit>=0){ remember(); s.order[s.edit]=i; s.edit=-1; paintStepRow(); }
+    explain(); highlight(i);
+    const ctx=audio();
+    if(voices.has(touchVoice)) cutVoice(touchVoice,ctx.currentTime);
+    touchVoice=sound(i,ctx.currentTime,4);
+    const button=grid.children[i];
+    button.classList.add("strike");
+    setTimeout(()=>button.classList.remove("strike"),120);
+  }
+  function slide(e){
+    const target=document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-part]");
+    if(!target || !grid.contains(target)) return;
+    const i=Number(target.dataset.part);
+    if(i!==lastPad){lastPad=i;tap(i);}
+  }
+  grid.onpointerdown=e=>{
+    if(session.busy || padFinger!==null || e.button!==0) return;
+    e.preventDefault(); padFinger=e.pointerId; lastPad=-1;
+    grid.setPointerCapture(e.pointerId); slide(e);
+  };
+  grid.onpointermove=e=>{if(e.pointerId===padFinger) slide(e);};
+  grid.onlostpointercapture=()=>{padFinger=null;};
+  function timeAt(e){
+    const r=wave.getBoundingClientRect(), src=state().src;
+    return src.start+(src.end-src.start)*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+  }
+  wave.onpointerdown=e=>{
+    if(session.busy || drag || e.button!==0) return;
+    const s=state(), t=timeAt(e);
+    if(s.mode==="keys"){tap(s.active);return;}
+    const i=s.cuts.findIndex((v,j)=>j>0 && v>=t);
+    const part=i<0?s.parts.length-1:i-1;
+    const cut=t-s.cuts[part]<s.cuts[part+1]-t?part:part+1;
+    const distance=Math.abs(t-s.cuts[cut])*wave.clientWidth/(s.src.end-s.src.start);
+    if(cut===0 || cut===s.parts.length || distance>15){tap(part);return;}
+    drag={id:e.pointerId,x:e.clientX,part,cut,moved:false};
+    wave.setPointerCapture(e.pointerId);
+  };
+  wave.onpointermove=e=>{
+    if(!drag || drag.id!==e.pointerId || (!drag.moved && Math.abs(e.clientX-drag.x)<3)) return;
+    if(!drag.moved) remember();
+    drag.moved=true;
+    const s=state(), k=drag.cut;
+    const t=Math.min(s.cuts[k+1]-.02,Math.max(s.cuts[k-1]+.02,timeAt(e)));
+    s.cuts[k]=s.parts[k-1].end=s.parts[k].start=t;
+    highlight(k); paintPad(k-1); paintPad(k);
+  };
+  wave.onpointerup=e=>{
+    if(drag?.id===e.pointerId){ const i=drag.moved?drag.cut:drag.part;drag=null;tap(i); }
+  };
+  wave.onlostpointercapture=()=>{drag=null;};
+  function stopPhrase(){
+    clearInterval(timer); timer=null;cancelAnimationFrame(frame);lit=-1;
+    for(const v of voices) cutVoice(v,AC.currentTime);
+    voices.clear();
+    for(const step of strip.children) step.classList.remove("now");
+    playKey.setAttribute("aria-pressed","false"); playKey.textContent="Play loop";
+  }
+  function animate(){
+    if(!session || !timer) return;
+    const k=Math.floor((AC.currentTime-start)/session.step)%8;
+    if(k>=0 && k!==lit){
+      lit=k;
+      [...strip.children].forEach((step,i)=>step.classList.toggle("now",i===k));
+      const i=state().order[k];
+      if(i>=0 && !drag && padFinger===null) highlight(i);
+    }
+    frame=requestAnimationFrame(animate);
+  }
+  function tick(){
+    if(!session || !box.open) return stopPhrase();
+    while(next<AC.currentTime+.085){
+      const part=state().order[beat%8];
+      if(part>=0 && next>=AC.currentTime-.01) sound(part,next,session.step);
+      next+=session.step; beat++;
+    }
+  }
+  playKey.onclick=()=>{
+    if(timer) return stopPhrase();
+    stopPhrase();
+    const ctx=audio();
+    start=next=ctx.currentTime+.045; beat=0;
+    playKey.setAttribute("aria-pressed","true");playKey.textContent="Stop loop";
+    tick(); timer=setInterval(tick,24); animate();
+  };
+  $("#cutShuffle").onclick=()=>{
+    const s=state(), n=s.parts.length;
+    const pick=()=>Math.floor(Math.random()*n);
+    const hook=pick(), reply=pick();
+    const order=[0,hook,pick(),reply,0,hook,pick(),pick()];
+    if(order.every((v,i)=>s.order[i]===v)) order[7]=(order[7]+1)%n;
+    remember(); s.order=order; s.edit=-1; paintStepRow(); explain();
+    if(!timer) playKey.click();
+  };
+  function mode(m){
+    drag=null;
+    const s=state(), replacement={src:s.src,hits:s.hits};
+    if(!divide(replacement,m)){explain();message("No clear hits. Try evenly spaced cuts.");return;}
+    remember();
+    Object.assign(s,replacement);
+    stopPhrase(); redraw();
+  }
+  for(const button of modeButtons) button.onclick=()=>mode(button.dataset.cut);
+  $("#cutReset").onclick=()=>mode(state().mode);
+  dest.onchange=explain;
+  send.onclick=()=>{
+    const s=state(), b=+dest.value;
+    if(pads.slice(b*16,b*16+s.parts.length).some(p=>p.loading)){
+      disarm();message("A pad is loading. Choose another bank or wait.");return;
+    }
+    if(occupied(b) && !send.classList.contains("warn")){
+      send.textContent="Replace?"; send.classList.add("warn");
+      message("Tap Replace again to overwrite these pads. Undo restores them.");
+      resetWarning=setTimeout(explain,4000);
+      return;
+    }
+    pushUndo();
+    s.parts.forEach((part,i)=>{
+      stopPad(b*16+i);
+      const pad=writePad(b*16+i,{...part,lens:pads[b*16+i].lens});
+      if(session.source==="beat") pad.pitch-=transpose;
+    });
+    sel=b*16; setBank(b); seqKey=""; refreshSeq();
+    box.close();
+    setStatus(s.parts.length+" pads ready in bank "+"ABCD"[b]+".");
+  };
+  save.onclick=async()=>{
+    const current=session, s=state(), order=s.order.slice();
+    const step=current.step;
+    stopPhrase(); disarm(); lock(true); message("Rendering one bar…");
+    try{
+      const buf=await renderOffline(step*8,oc=>{
+        order.forEach((i,k)=>{
+          if(i>=0) schedVoice(oc,oc.destination,s.parts[i],step*k,
+            {offline:true,velocity:1,audition:true,max:step,noKey:current.source==="beat"});
+        });
+      },2);
+      if(current!==session || !box.open) return;
+      if(!prepare(buf)){lock(false);message("This loop is silent. Try another slice.");return;}
+      const blob=encodeWav(buf), p=freePad();
+      addTake("Chop-"+current.tempo+"bpm-"+stamp()+".wav",blob);
+      if(p>=0){
+        pushUndo();
+        writePad(p,{buffer:buf,blob,title:"Chop "+current.tempo,artist:s.src.title,end:buf.duration,level:1,pitch:-transpose});
+        sel=p;setBank(Math.floor(p/16)); seqKey=""; refreshSeq();
+      }
+      box.close();
+      setStatus(p>=0?"One bar saved to "+padId(p)+" and Export.":"All pads full. Your loop is in Export.");
+    }catch{
+      if(current===session){lock(false);message("Couldn’t render the loop. Try again.");}
+    }
+  };
+  function prepare(buf){
+    const channels=Array.from({length:buf.numberOfChannels},(_,i)=>buf.getChannelData(i));
+    let peak=0;
+    for(const channel of channels) for(const x of channel) peak=Math.max(peak,Math.abs(x));
+    if(!Number.isFinite(peak) || peak<.00001) return false;
+    if(peak>1) for(const channel of channels) for(let i=0;i<channel.length;i++) channel[i]*=.98/peak;
+    return true;
+  }
+  async function useSource(name){
+    const current=session;
+    stopPhrase(); drag=padFinger=null; clearTimeout(resetWarning);
+    if(name==="beat" && !current.beat){
+      lock(true); message("Resampling the first bar…");
+      try{
+        const sd=current.step/2, dur=16*sd;
+        const buf=await renderOffline(dur,oc=>{
+          for(const row of current.rows){
+            let prev;
+            for(let i=0;i<16;i++){
+              if(!row.steps[i]) continue;
+              const t=sd*(i+(i%2?swing/100:0));
+              if(prev && row.mono) cutVoice(prev,t);
+              prev=schedVoice(oc,oc.destination,row,t,{offline:true,until:dur,velocity:row.steps[i],max:row.lens?.[i]});
+            }
+          }
+        },2);
+        if(current!==session || !box.open) return;
+        if(!prepare(buf)) throw Error("silent");
+        current.beat=makeState({buffer:buf,blob:encodeWav(buf),title:"Beat · Bar 1",artist:"Pattern "+SLOTNAME[curSlot],
+          start:0,end:buf.duration,rate:1,pitch:0,level:1,attack:.002,decay:0});
+      }catch(err){
+        if(current!==session || !box.open) return;
+        const msg=err.message==="silent"?"The first bar is silent. Check the mixer.":"Couldn’t sample the beat. Try again.";
+        if(!current.pad){box.close();setStatus(msg);}
+        else{lock(false);message(msg);}
+        return;
+      }
+    }
+    current.source=name;
+    destinations(); redraw();
+  }
+  $("#cutPad").onclick=()=>useSource("pad");
+  $("#cutBeat").onclick=()=>useSource("beat");
+  $("#cuts").onclick=()=>{
+    const rows=pads.filter((p,i)=>p.buffer && audible(i) && p.steps.slice(0,16).some(Boolean));
+    const pad=pads[sel].buffer && pads[sel].end>pads[sel].start ? makeState({...snapshot(sel),reverse:pads[sel].reverse,pan:pads[sel].pan}) : null;
+    if(!pad && !rows.length) return setStatus("Select a loaded pad or add hits to the first bar.");
+    audio();
+    const resume=playing && !recording;
+    if(resume) stop(true);
+    else if(!playing) stopAll();
+    session={source:"pad",pad,beat:null,rows,bank,tempo:bpm,step:30/bpm,resume};
+    $("#notice").hidden=true;
+    $("#cutPad").textContent="Pad "+padId(sel);
+    box.showModal(); box.scrollTop=0;
+    if(!pad){
+      grid.replaceChildren();$("#cutName").textContent="Beat";
+      $("#cutMore").hidden=true; $("#cutInfo").textContent=$("#cutTime").textContent="";
+      wave.getContext("2d").clearRect(0,0,wave.width,wave.height);
+    }
+    useSource(pad?"pad":"beat");
+  };
+  $("#resetCut").onclick=()=>{
+    pushUndo();
+    pads[sel].start=0; pads[sel].end=pads[sel].buffer.duration;
+    drawPads(); syncPanel(); drawScreen();
+  };
+  $(".cutFit").onclick=e=>{if(e.target.closest("button")) box.close();};
+  $("#cutMore").ontoggle=e=>{if(e.target.open) box.scrollTop=box.scrollHeight;};
+  $("#cutClose").onclick=()=>box.close();
+  box.onclose=()=>{
+    if(box.open || !session) return;
+    stopPhrase(); clearTimeout(resetWarning); drag=padFinger=null;
+    const {resume}=session;
+    session=null;
+    if(resume && !document.hidden) play();
+  };
+  document.addEventListener("visibilitychange",()=>{if(document.hidden && session) stopPhrase();});
+  new ResizeObserver(()=>{if(session && state()) paintWave();}).observe(wave);
+}
+setupChop();
 
 /* Listening is isolated from recording and the sampler's Web Audio graph. */
 const spotifyBox=$("#spotifyBox");
