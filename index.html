@@ -1487,6 +1487,59 @@ body:has(#sessionBox[open]){overflow:hidden}
   #toolRack #fillMod{gap:7px}
   #toolRack #fillPads button{height:54px}
 }
+/* Mini monitor */
+#miniHead{flex:none;width:48px;height:44px;margin:-5px 0;padding:0;background:none;box-shadow:none;border:0;border-radius:8px;display:grid;place-items:center;color:var(--ink)}
+#miniHead canvas{display:block;width:48px;height:48px;margin:-2px;filter:drop-shadow(0 2px 1px #0004);pointer-events:none}
+#miniHead[aria-expanded=true] canvas,#miniHead[aria-expanded=false] svg{display:none}
+#miniHead svg{width:28px;height:22px}
+#headStage{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center;margin:2px 0 12px;border-radius:9px;height:142px;color:#eee;background:radial-gradient(ellipse at 50% 80%,#2b231d,transparent 46%),#0a0c10;box-shadow:inset 0 3px 7px #000,0 1px 1px #ffffff44}
+#headStage .band{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#headTurn{position:relative;width:142px;height:142px;padding:0;background:none;border:0;box-shadow:none;cursor:grab;touch-action:pan-y;user-select:none;outline-offset:-5px}
+#headTurn:active{cursor:grabbing}
+#headTurn canvas{width:100%;height:100%;display:block;pointer-events:none;filter:drop-shadow(0 5px 5px #0008)}
+#headStage .stamp{font:700 11px var(--mono);position:absolute;left:13px;top:12px;letter-spacing:.05em;color:#afb3b8}
+#headStage .stamp:before{content:"";display:inline-block;vertical-align:1px;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px}
+#headStage .stamp.hot{color:#ff865c}
+#headStage .stamp.hot:before{box-shadow:0 0 7px #ff591d}
+#headStage .stamp:last-child{left:auto;top:auto;bottom:10px;right:13px;color:#e3e6ed;letter-spacing:0}
+#headStage .stamp:last-child:before{display:none}
+#headFold{position:absolute;right:0;top:0;background:none;border:0;box-shadow:none;height:40px;width:44px;display:grid;place-items:center;color:#d3d6dc}
+#headFold svg{width:20px;height:20px}
+#headTip{position:absolute;left:13px;bottom:10px;font:600 11px var(--sans);color:#bcc1ca}
+#showHead{font:650 14px var(--sans);min-height:40px;gap:8px;display:flex;align-items:center;cursor:pointer}
+#showHead input{accent-color:var(--signal);width:18px;height:18px;margin:0}
+@media(min-width:761px) and (max-width:990px){
+ .brand:has(#miniHead:not([hidden])) .model{display:none}
+ .brand:has(#miniHead:not([hidden])){gap:9px}
+}
+@media(max-width:760px){
+ #miniHead{margin:-6px auto;width:44px}
+ .brand:has(#miniHead:not([hidden])) .files{margin-left:0}
+ .brand:has(#miniHead:not([hidden])) .model{display:none}
+ #headStage{height:114px;margin:3px 0 9px}
+ #headTurn{width:114px;height:114px}
+ #headStage .stamp{font-size:10px}
+}
+@media(max-width:459px){
+ .brand:has(#miniHead:not([hidden])) #installApp{font-size:0;gap:0;min-width:30px;padding:0;width:32px}
+ .brand:has(#miniHead:not([hidden])) #installApp svg{display:block;width:17px;height:17px}
+}
+@media(max-width:389px){
+ .brand:has(#miniHead:not([hidden])) h1{font-size:18px;gap:4px}
+ .brand:has(#miniHead:not([hidden])) .files{gap:3px}
+ .brand:has(#miniHead:not([hidden])) .files .key{width:29px}
+ #miniHead{width:40px}
+ #miniHead canvas{width:44px;height:44px}
+}
+@media(max-width:338px){
+ .brand:has(#miniHead:not([hidden])) h1{font-size:17px}
+ .brand:has(#miniHead:not([hidden])) h1 svg{display:none}
+}
+@media(min-width:390px) and (max-width:414px){
+ .brand:has(#miniHead:not([hidden])){gap:3px}
+ .brand:has(#miniHead:not([hidden])) h1{font-size:21px}
+ .brand:has(#miniHead:not([hidden])) .files{gap:4px}
+}
 </style>
 </head>
 <body>
@@ -1497,8 +1550,12 @@ body:has(#sessionBox[open]){overflow:hidden}
   <h1><svg class="crateMark" viewBox="0 0 40 32" aria-hidden="true"><path fill="currentColor" d="M0 1h40v5H0zM0 9h40v5H0zM0 17h13a7 7 0 0 0 14 0h13v14H0z"/></svg>The Crate</h1>
   <div class="model">TC–16 <em>MK III</em><small>Sampling workstation</small></div>
   <div class="grill"></div>
+  <button id="miniHead" aria-expanded="false" aria-controls="headStage" aria-label="Open 3D visualiser" title="3D visualiser" hidden>
+    <canvas width="96" height="96" aria-hidden="true"></canvas>
+    <svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M3 7v8m5-12v16m12-13v10m5-8v6"/><path d="M14 1v20" stroke="var(--signal)"/></svg>
+  </button>
   <div class="files">
-   <button class="key" id="installApp" aria-haspopup="dialog" aria-label="Install The Crate" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Install</button>
+   <button class="key" id="installApp" title="Install The Crate" aria-haspopup="dialog" aria-label="Install The Crate" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Install</button>
    <button class="finish" aria-label="Graphite finish" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18z"/></svg></button>
    <button class="key" id="bLoad" aria-label="Sessions and open project" aria-haspopup="dialog" title="Sessions and open project" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V5h7l2 3h8v3M3 19l3-8h16l-3 8z"/></svg>Sessions</button>
    <button class="key" id="bSave" aria-label="Save project" title="Download project" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3zM8 3v6h8V3M7 21v-8h10v8"/></svg>Save</button>
@@ -1507,6 +1564,13 @@ body:has(#sessionBox[open]){overflow:hidden}
    <button class="key" id="guide" aria-label="Quick guide">?</button>
   </div>
 </header>
+<section id="headStage" aria-label="Sampler visualiser" hidden>
+  <canvas class="band" id="headBars" aria-hidden="true"></canvas>
+  <span id="headSignal" class="stamp">IDLE</span>
+  <button id="headTurn" aria-label="Spin 3D portrait. Drag to turn or use arrow keys."><canvas width="256" height="256" aria-hidden="true"></canvas></button>
+  <button id="headFold" aria-label="Minimise visualiser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg></button>
+  <span id="headTip">Drag to spin</span><span id="headTempo" class="stamp"></span>
+</section>
 <div id="resumeLine" hidden>
   <button id="resumeBeat"><canvas width="128" height="64" aria-hidden="true"></canvas><b>Resume</b><span></span></button>
   <button id="resumeDismiss" aria-label="Dismiss resume suggestion">✕</button>
@@ -2466,7 +2530,9 @@ header .modes.compact{order:1;flex-basis:100%}
   <p class="appNote">Offline mode covers built-in sounds and local files. Dig and Spotify need a connection.</p>
   <p class="appNote">Drafts stay in this browser. Download a backup before switching apps. Save takes separately in Export.</p>
 </dialog>
-<dialog id="helpBox" aria-label="Quick guide"><header><h2>Quick guide</h2><button class="key" aria-label="Close" onclick="this.closest('dialog').close()">✕</button></header><button class="key" id="guideApp" aria-haspopup="dialog">Install &amp; offline mode</button><p>Press Play to hear a beat. Tap a pad to select it, then tap steps to add or remove hits. Rec records your playing into the pattern.</p>
+<dialog id="helpBox" aria-label="Quick guide"><header><h2>Quick guide</h2><button class="key" aria-label="Close" onclick="this.closest('dialog').close()">✕</button></header><button class="key" id="guideApp" aria-haspopup="dialog">Install &amp; offline mode</button>
+<label id="showHead" hidden><input type="checkbox" id="headCheck" checked>Show 3D portrait on sampler</label>
+<p>Press Play to hear a beat. Tap a pad to select it, then tap steps to add or remove hits. Rec records your playing into the pattern.</p>
 <p><b>Flip · Remix a song</b> sits between Sampler and DJ. Tap Play to try the demo, or Load song to open your own audio. Mute parts and drag the waves for effects. Tap Sampler to return to your pads. Switching modes pauses playback.</p>
 <p>Use the half-circle switch for graphite or silver. Open DJ and slide across the records to mix. Tap a track name to load a loop, file or pad. Choose + Pattern to copy a beat from the sequencer. Drag vertically to filter the sound.</p>
 <p>Choose an empty bank for new sounds. Import a file, record a mic or use ROM for raw PCM. Spotify opens a separate listening session.</p>
@@ -2503,6 +2569,7 @@ const $ = s => document.querySelector(s);
 /* ============================================================
    AUDIO GRAPH   voices -> busIn -> drive -> filter -> dry/delay/reverb -> out
    ============================================================ */
+let wakePortrait;
 let AC = null, master = null, fxOut = null, live = null;
 
 const FX = { filt:0, drive:0, dly:0, fb:0.30, rev:0, size:50, div:0.5, level:0.85 };
@@ -2608,6 +2675,7 @@ function audio(){
     scDry.connect(live.input);
   }
   if(AC.state === "suspended" && !$("#spotifyBox").open) AC.resume();
+  wakePortrait?.();
   return AC;
 }
 function pushFX(){
@@ -10453,4 +10521,6 @@ if(location.hash==="#dj"){
   $("#djOpen").click();
   history.replaceState(null,"",location.pathname+location.search);
 }
-</script></body></html>
+</script>
+<script src="./monitor.js" async></script>
+</body></html>
