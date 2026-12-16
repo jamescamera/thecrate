@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>The Crate</title>
+  <defs>
+    <linearGradient id="body" x2=".25" y2="1">
+      <stop stop-color="#41454a"/><stop offset=".5" stop-color="#26292e"/><stop offset="1" stop-color="#15171c"/>
+    </linearGradient>
+    <linearGradient id="key" x2="0" y2="1">
+      <stop stop-color="#ff8051"/><stop offset=".13" stop-color="#ff6838"/><stop offset="1" stop-color="#ff5225"/>
+    </linearGradient>
+    <linearGradient id="front" x2=".08" y2="1">
+      <stop stop-color="#ff7241"/><stop offset="1" stop-color="#fc4619"/>
+    </linearGradient>
+    <path id="rail" d="M110 0H402Q411 0 411 9V30Q411 39 402 39H110Q101 39 101 30V9Q101 0 110 0Z"/>
+    <path id="bin" d="M110 0H193Q201 0 202 8A54.6 54.6 0 0 0 310 8Q311 0 319 0H402Q411 0 411 9V91Q411 106 396 106H116Q101 106 101 91V9Q101 0 110 0Z"/>
+    <g id="stack"><use href="#rail" y="136"/><use href="#rail" y="198"/><use href="#bin" y="260"/></g>
+    <filter id="shade" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" fill="url(#body)"/>
+  <use href="#stack" fill="#07090b" y="13" filter="url(#shade)"/>
+  <use href="#stack" fill="#111215" stroke="#111215" stroke-width="10" y="4"/>
+  <use href="#stack" fill="#9e2808" y="7"/>
+  <use href="#stack" fill="#ffb082" y="-2"/>
+  <use href="#rail" y="136" fill="url(#key)"/>
+  <use href="#rail" y="198" fill="url(#key)"/>
+  <use href="#bin" y="260" fill="url(#front)"/>
+  <circle cx="256" cy="272" r="27" fill="#0b0c10"/>
+  <circle cx="256" cy="270" r="21" fill="#92baff"/>
+  <circle cx="256" cy="270" r="6" fill="#13151a"/>
+</svg>

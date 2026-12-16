@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#25272a">
+<meta name="application-name" content="The Crate">
+<meta name="apple-mobile-web-app-title" content="The Crate">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="A pocket sampler, song remixer and two-deck DJ mixer. Make beats with your thumb.">
+<link rel="manifest" href="./app.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/crate-32.png">
+<link rel="icon" type="image/svg+xml" href="./icons/crate.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/crate-180.png">
 <title>THE CRATE — TC-16 MK III · Night Shift</title>
 <style>
 :root{
@@ -1313,6 +1323,47 @@ body:has(#sliceBox[open]){overflow:hidden}
 #cutPads i{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #cutPads .key{grid-template-columns:auto minmax(0,1fr)}
 #cutPads .key i{text-align:right}
+/* Install the instrument */
+#installApp{background:#93baff;color:#11151a;text-transform:none;letter-spacing:0;font-size:13px;min-width:0}
+#installApp svg{width:17px;height:17px}
+#appBox{max-width:390px;padding:20px;background:linear-gradient(145deg,#eeefed,#cecfd1)}
+.graphite #appBox{background:linear-gradient(145deg,#393c40,#242629)}
+#appBox header{gap:14px;padding-bottom:18px;border-color:var(--hair);margin-bottom:18px}
+#appBox header img{border-radius:16px;box-shadow:0 3px 6px #0004}
+#appBox header div{flex:1}
+#appBox h2{font:750 26px/1.15 var(--sans);letter-spacing:-.065em}
+#appBox header span{display:block;font:600 12px var(--sans);color:var(--ink-2);margin-top:4px}
+#appClose{width:38px;height:38px;padding:0;font-size:14px}
+#appBox h3{font:700 18px var(--sans);letter-spacing:-.035em}
+#appBox p{font:400 15px/1.45 var(--sans);margin:6px 0 14px}
+#appPrompt{display:flex;width:100%;padding:14px;color:#101214;background:var(--signal);box-shadow:var(--hotlip);font:700 16px var(--sans);text-transform:none;letter-spacing:0}
+#appBox #appHow{font-weight:600;line-height:1.5}
+#appOffline{display:flex;align-items:center;gap:9px;margin-top:20px;padding:12px;background:#14161a;border-radius:7px;color:#f5f5f5;font:600 13px var(--sans)}
+#appOffline i{width:8px;height:8px;background:#ffa462;border-radius:50%;flex:none}
+#appOffline.ready i{background:#95e0b8;box-shadow:0 0 9px #84eeb267}
+#appBox .appNote{font:500 13px/1.5 var(--sans);color:var(--ink-2);margin:10px 0 0}
+#guideApp{font:650 14px var(--sans);letter-spacing:0;text-transform:none;min-height:40px}
+@media(max-width:870px){
+  .brand:has(#installApp:not([hidden])) .model{display:none}
+}
+@media(max-width:760px){
+  #installApp{width:auto;min-height:32px;gap:3px;padding:0 7px;font:700 12px var(--sans)}
+  #installApp svg{height:15px;width:15px}
+}
+@media(max-width:379px){
+  #installApp svg{display:none}
+  #installApp{padding:0 6px}
+}
+@media(max-width:337px){
+  .brand:has(#installApp:not([hidden])) h1{font-size:17px}
+  #installApp{font-size:11px;padding:0 4px}
+  #appBox{padding:15px}
+}
+@media(display-mode:standalone){
+  #installApp{display:none}
+  html{overscroll-behavior-y:contain}
+  body{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}
+}
 </style>
 </head>
 <body>
@@ -1323,7 +1374,9 @@ body:has(#sliceBox[open]){overflow:hidden}
   <h1><svg class="crateMark" viewBox="0 0 40 32" aria-hidden="true"><path fill="currentColor" d="M0 1h40v5H0zM0 9h40v5H0zM0 17h13a7 7 0 0 0 14 0h13v14H0z"/></svg>The Crate</h1>
   <div class="model">TC–16 <em>MK III</em><small>Sampling workstation</small></div>
   <div class="grill"></div>
-  <div class="files"><button class="finish" aria-label="Graphite finish" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18z"/></svg></button>
+  <div class="files">
+   <button class="key" id="installApp" aria-haspopup="dialog" aria-label="Install The Crate" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Install</button>
+   <button class="finish" aria-label="Graphite finish" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18z"/></svg></button>
    <button class="key" id="bLoad" aria-label="Open project" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V5h7l2 3h8v3M3 19l3-8h16l-3 8z"/></svg>Open</button>
    <button class="key" id="bSave" aria-label="Save project" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3zM8 3v6h8V3M7 21v-8h10v8"/></svg>Save</button>
          <input type="file" id="fileIn" accept=".json,application/json" hidden>
@@ -2228,7 +2281,23 @@ header .modes.compact{order:1;flex-basis:100%}
     </div>
   </details>
 </dialog>
-<dialog id="helpBox" aria-label="Quick guide"><header><h2>Quick guide</h2><button class="key" aria-label="Close" onclick="this.closest('dialog').close()">✕</button></header><p>Press Play to hear a beat. Tap a pad to select it, then tap steps to add or remove hits. Rec records your playing into the pattern.</p>
+<dialog id="appBox" aria-labelledby="appName">
+  <header>
+    <img src="./icons/crate-192.png" alt="" width="68" height="68">
+    <div><h2 id="appName">The Crate</h2><span>Sampler · Flip · DJ</span></div>
+    <button type="button" class="key" id="appClose" aria-label="Close app settings">✕</button>
+  </header>
+  <div id="appIntro">
+    <h3>Add to your home screen</h3>
+    <p>Tap the Crate icon to launch the sampler in its own window.</p>
+    <button class="key" id="appPrompt" hidden>Install The Crate</button>
+    <p id="appHow"></p>
+  </div>
+  <div id="appOffline" role="status"><i></i><b id="appState">Preparing offline mode…</b></div>
+  <p class="appNote">Offline mode covers built-in sounds and local files. Dig and Spotify need a connection.</p>
+  <p class="appNote">Save your project before closing or switching to the installed app. Export recordings separately.</p>
+</dialog>
+<dialog id="helpBox" aria-label="Quick guide"><header><h2>Quick guide</h2><button class="key" aria-label="Close" onclick="this.closest('dialog').close()">✕</button></header><button class="key" id="guideApp" aria-haspopup="dialog">Install &amp; offline mode</button><p>Press Play to hear a beat. Tap a pad to select it, then tap steps to add or remove hits. Rec records your playing into the pattern.</p>
 <p><b>Flip · Remix a song</b> sits between Sampler and DJ. Tap Play to try the demo, or Load song to open your own audio. Mute parts and drag the waves for effects. Tap Sampler to return to your pads. Switching modes pauses playback.</p>
 <p>Use the half-circle switch for graphite or silver. Open DJ and slide across the records to mix. Tap a track name to load a loop, file or pad. Choose + Pattern to copy a beat from the sequencer. Drag vertically to filter the sound.</p>
 <p>Choose an empty bank for new sounds. Import a file, record a mic or use ROM for raw PCM. Spotify opens a separate listening session.</p>
@@ -3037,6 +3106,7 @@ function showPicks(){
   digStatus.textContent="Crate picks";
 }
 $("#browse").onclick=()=>{
+  if(!navigator.onLine) return setStatus("Dig needs a connection. Try File or Mic while offline.");
   showPicks();
   $("#notice").hidden=true;
   digTarget=sel;
@@ -7110,6 +7180,7 @@ setupChop();
 /* Listening is isolated from recording and the sampler's Web Audio graph. */
 const spotifyBox=$("#spotifyBox");
 $("#listen").onclick=()=>{
+  if(!navigator.onLine) return setStatus("Spotify needs a connection. Your sampler works offline.");
   if(micOn || micPending || capturing || takeRec || lpRecording || lpRecArm || recording)
     return setStatus("Finish recording before listening on Spotify.");
   silence();
@@ -9285,5 +9356,88 @@ return {
 };
 }
 
+/* The install prompt belongs to the browser. Keep a manual path for Safari and other browsers. */
+(()=>{
+  const box=$("#appBox"), install=$("#installApp"), prompt=$("#appPrompt"), how=$("#appHow");
+  const standalone=matchMedia("(display-mode: standalone)");
+  const mobileApple=/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+  const android=/Android/.test(navigator.userAgent);
+  let offered=null, installed=false, ready=false;
+  const web=location.protocol==="https:" || location.protocol==="http:";
+  let preparing=web && "serviceWorker" in navigator && isSecureContext;
+  function refresh(){
+    const running=standalone.matches || !!navigator.standalone;
+    const done=installed || running;
+    install.hidden=done || !web;
+    $("#appIntro").hidden=done;
+    $("#guideApp").textContent=done?"App & offline mode":"Install & offline mode";
+    prompt.hidden=done || !offered;
+    how.hidden=!!offered;
+    if(!web) how.textContent="Open The Crate on the web to install it.";
+    else if(mobileApple) how.textContent="In Safari, tap Share → Add to Home Screen. Turn on Open as Web App if shown, then tap Add.";
+    else if(android) how.textContent="Open your browser menu ⋮ and choose Install app or Add to Home screen. If neither appears, open this page in Chrome.";
+    else how.textContent="Use the install icon in the address bar or look for Install in your browser menu. In Safari on Mac, choose File → Add to Dock.";
+    $("#appOffline").classList.toggle("ready",ready);
+    $("#appState").textContent=ready?(navigator.onLine?"Ready offline":"Offline · Ready to play"):
+      preparing?"Preparing offline mode…":"Offline copy unavailable";
+  }
+  function show(){
+    refresh();
+    box.showModal();
+    box.scrollTop=0;
+  }
+  install.onclick=show;
+  $("#guideApp").onclick=show;
+  $("#appClose").onclick=()=>box.close();
+  window.addEventListener("beforeinstallprompt",e=>{
+    e.preventDefault(); offered=e; refresh();
+  });
+  window.addEventListener("appinstalled",()=>{
+    installed=true;offered=null;
+    if(box.open)box.close();
+    refresh();setStatus("The Crate installed. Save your project before switching.");
+  });
+  prompt.onclick=async()=>{
+    if(!offered) return;
+    const event=offered;
+    offered=null;
+    prompt.disabled=true;
+    try{
+      await event.prompt();
+      const choice=await event.userChoice;
+      if(choice.outcome==="accepted" && box.open) box.close();
+    }catch{
+      // A dismissed or expired prompt can still be followed by a manual install.
+    }finally{
+      prompt.disabled=false;refresh();
+    }
+  };
+  standalone.addEventListener?.("change",refresh);
+  window.addEventListener("online",refresh);
+  window.addEventListener("offline",refresh);
+  refresh();
+  if(preparing){
+    const pending=setTimeout(()=>{preparing=false;refresh();},15000);
+    navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"})
+      .then(()=>navigator.serviceWorker.ready)
+      .then(async registration=>{
+        const base=new URL("./",location.href);
+        if(registration.scope!==base.href)return;
+        ready=!!(await caches.match(new URL("index.html",base).href));
+      }).catch(()=>{ready=false;}).finally(()=>{clearTimeout(pending);preparing=false;refresh();});
+  }
+  if(web && new URLSearchParams(location.search).has("install") && !location.hash){
+    const link=new URL(location.href);
+    link.searchParams.delete("install");
+    history.replaceState(null,"",link.href);
+    show();
+  }
+})();
+
 if(location.hash==="#flip")$("#openFlip").click();
+if(location.hash==="#dj"){
+  $("#djOpen").click();
+  history.replaceState(null,"",location.pathname+location.search);
+}
 </script></body></html>
