@@ -1448,6 +1448,45 @@ body:has(#sessionBox[open]){overflow:hidden}
   #nowSession canvas{width:30%}
   .openBeat small{font-size:10px}
 }
+/* Live fills */
+#toolRack .rackTabs [aria-controls=fillMod][aria-pressed=false]{color:#ff885f}
+#toolRack #fillMod{gap:9px}
+#fillLCD{padding:10px 12px 11px;background:#101216;border-radius:7px;box-shadow:inset 0 2px 5px #000a,0 1px #fff4}
+#fillLCD>div{display:flex;align-items:center;justify-content:space-between}
+#fillTitle{font:700 17px/1.1 var(--sans);letter-spacing:-.035em;color:#f5f4f2}
+#fillCounter{font:600 11px var(--mono);color:#97bcff}
+#fillMap{width:100%;height:50px;display:block;margin-top:8px}
+#fillPads,#fillSlots,#fillActions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;min-width:0}
+#fillPads{border-radius:9px;background:#15171a;box-shadow:inset 0 2px 5px #0009,0 1px #ffffff40;padding:7px 7px 10px;gap:9px 7px;touch-action:none;user-select:none;-webkit-user-select:none}
+#toolRack #fillPads button{height:clamp(61px,8.3dvh,76px);border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:linear-gradient(#4c5058,#34373d);color:#f2f2f1;box-shadow:0 3px #090b0e,inset 0 1px 1px #ffffff45;font-size:13px;touch-action:none}
+#fillPads svg{display:block;width:min(80%,50px);height:18px;fill:var(--tone)}
+#toolRack #fillPads button[aria-pressed=true]{background:var(--tone);color:#16181c;box-shadow:0 1px #07090b,inset 0 1px 3px #0003;transform:translateY(2px)}
+#fillPads button[aria-pressed=true] svg{fill:#16181c}
+#fillHint{font:550 12px/1.3 var(--sans);color:var(--ink-2);text-align:center}
+#fillActions{grid-template-columns:1fr 1.38fr 1.1fr}
+#toolRack #fillActions button{min-height:43px}
+#toolRack #fillKeep{background:#91baff;color:#111419}
+#fillKeep:disabled{opacity:.55}
+#fillRec:before{content:"";width:9px;height:9px;border-radius:50%;background:#fa503a;flex:none}
+#toolRack #fillRec[aria-pressed=true]{color:white;background:#ba3124}
+#fillRec[aria-pressed=true]:before{background:white;border-radius:1px}
+#fillSlots{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+#toolRack #fillSlots button{font:700 14px var(--mono);min-height:42px;padding-inline:1px}
+#toolRack #fillSlots button[aria-pressed=true]{background:var(--signal);box-shadow:var(--hotlip);color:#111419}
+#toolRack #fillSlots button.queued{background:#c9f67f;color:#14181a}
+#fillSlots button:disabled{box-shadow:inset 0 1px 2px #0006;background:#0002;opacity:.5}
+#fillMod .rackLabel{margin-top:3px}
+@media(max-width:380px),(min-width:761px) and (max-width:870px){
+  #toolRack #fillPads button{font-size:12px}
+  #toolRack #surfaces button{padding-inline:1px}
+  #fillPads{gap:8px 5px}
+  #fillHint{font-size:11px}
+}
+@media(max-height:700px){
+  #fillMap{height:36px}
+  #toolRack #fillMod{gap:7px}
+  #toolRack #fillPads button{height:54px}
+}
 </style>
 </head>
 <body>
@@ -1520,6 +1559,7 @@ body:has(#sessionBox[open]){overflow:hidden}
     <section class="drawer" id="tool1" hidden>
       <div class="seg rackTabs" id="surfaces" role="group" aria-label="Performance surface">
         <button aria-pressed="true" aria-controls="xyMod">XY pad</button>
+        <button aria-pressed="false" aria-controls="fillMod">Fills</button>
         <button aria-pressed="false" aria-controls="kbMod">Keys</button>
         <button aria-pressed="false" aria-controls="stringMod">Strings</button>
         <button aria-pressed="false" aria-controls="repeatMod">Repeat</button>
@@ -1531,6 +1571,21 @@ body:has(#sessionBox[open]){overflow:hidden}
               <button data-m="notes" aria-pressed="false">Notes</button>
             </span> <button class="sw" id="xyHold" aria-pressed="false"><span class="led"></span>Hold</button><button class="key" id="xyOff">Release</button></div>
         <div class="rackRow" id="xyAxes"><label>X <select id="xyX" class="pick" aria-label="What the horizontal axis controls"></select></label><label>Y <select id="xyY" class="pick" aria-label="What the vertical axis controls"></select></label></div>
+      </div>
+      <div id="fillMod" class="surface" hidden>
+        <div id="fillLCD">
+          <div><strong id="fillTitle">Pattern A</strong><span id="fillCounter"></span></div>
+          <canvas id="fillMap" width="640" height="96" aria-label="Live pattern, one bar"></canvas>
+        </div>
+        <div id="fillPads" role="group" aria-label="Live fills"></div>
+        <div id="fillHint" role="status">Tap for a bar · Hold and slide · Lift to return</div>
+        <div id="fillActions">
+          <button class="key" id="fillDry">Original</button>
+          <button class="key" id="fillKeep" disabled>Keep fill</button>
+          <button class="key" id="fillRec" aria-pressed="false">Capture</button>
+        </div>
+        <div class="rackLabel"><b>Patterns</b><span id="fillLaunch">Switch on the next bar</span></div>
+        <div id="fillSlots" role="group" aria-label="Launch a pattern"></div>
       </div>
       <div id="kbMod" class="surface" hidden>
         <div class="rackLabel">Slide across the keys to glide <b id="kbNote"></b></div>
@@ -2418,6 +2473,7 @@ header .modes.compact{order:1;flex-basis:100%}
 <p>In Dig, tap a coloured spine to search or type an artist or track. Tap the artwork to preview, then Load to replace the sound on the pad shown. Undo restores it.</p>
 <p>Open <b>Chop</b> to play slices of a pad. Choose <b>Beat</b> for the first bar of your pattern. Drag dividers to adjust cuts. Tap Shuffle, then tap a step and a pad to change it. Tap a step twice for a rest. Loop saves a bar before master effects to a free pad and Export. Send slices puts individual sounds in the chosen bank.</p>
 <p>Drag the waveform edges to trim. Open Sound for the pad knobs. Drag vertically or double-tap to reset. Use Edit for layers, mixer, timeline and song patterns. Each bank remembers its last groove for each pattern. Choose Reapply to restore the original rhythm after edits.</p>
+<p>Try <b>Perform → Fills</b>. Tap a variation for one bar, or hold and slide between pads. Lift to return to the beat. Roll uses your selected pad. Keep copies the last variation across the whole pattern into an empty slot. Tap a saved letter to switch on the next bar. Capture sends your live mix to Export when you stop or leave Fills.</p>
 <p>Open Perform for XY, Keys, Strings or Repeat. Try a preset in Effects. Tap the active tool again to return to the sample editor. A red dot on Looper or Export means a recording is armed or running.</p>
 <p>Tap the <b>folder</b> to hear a bar, resume a draft or save a named copy on this device. The green dot means a draft was saved. Autosave keeps three recent drafts and their pad audio. Use the disk button to download a project. Bounce live loops and save takes separately before closing.</p>  <div class="pane">
     <p class="hint">
@@ -2661,6 +2717,7 @@ function trigger(p, when, opts){
   if(ducking) duckAt(t);
   const v = schedVoice(ctx, ducking ? scDry : master, pad, t, opts);
   if(!v) return;
+  if(opts.fill && v.looping)v.fillLoop=true;
   pad.voices.push(v);
   v.src.onended = () => {
     const i = pad.voices.indexOf(v);
@@ -2712,6 +2769,7 @@ function undo(){
   const st = undoStack.pop();
   if(!st) return;
   stopAll();
+  fills?.changed();
   if(st.session){
     sessions.restore(st);
     $("#bUndo").disabled=!undoStack.length;
@@ -4020,6 +4078,7 @@ function gotoSlot(n){
 }
 
 function paintSlots(){
+  fills?.refresh();
   showSequenceInfo();
   const seg = $("#slotSeg");
   if(seg && !seg.children.length){
@@ -4117,6 +4176,7 @@ $("#chPlay").addEventListener("click", () => {
     if(!playing) play();
   }
   paintChain();
+  fills?.refresh();
 });
 
 /* ---- audition the selected sample on its own, away from the sequencer ---- */
@@ -4234,6 +4294,7 @@ function paintSeq(){
 }
 function loadedKey(){ let k=""; for(let p=0;p<NPADS;p++) if(pads[p].buffer) k += p+":"+pads[p].title+":"+pads[p].tag+","; return k; }
 function refreshSeq(){
+  fills?.refresh();
   forgetEmptyGrooves(); showSequenceInfo();
   const key = seqView === "mixer"
     ? "mx|" + bank + "|" + loadedKey() + "|" + sel
@@ -4245,6 +4306,7 @@ function refreshSeq(){
   else paintSeq();
 }
 function showStep(i){
+  fills.show(i);
   if(seqView === "timeline") return;
   if(seqView === "layers" && patBars > 1){
     const b = Math.floor(i/16);
@@ -4259,18 +4321,22 @@ function audible(p){
   if(anySolo() && !pad.solo) return false;
   return true;
 }
+var fills;
 function schedule(){
   const ctx = audio();
   while(nextTime < ctx.currentTime + LOOKAHEAD){
+    fills.boundary();
     if(stepN === 0 && songOn && songArmed){ songAdvance(); songArmed = false; }
     const L = patLen();
     const i = stepN;
     const t = nextTime + (i%2===1 ? stepDur()*(swing/100) : 0);
     if(i === 0) zeroAt = nextTime;
+    const variation=fills.next();
     for(let p=0;p<NPADS;p++){
-      if(!pads[p].buffer || !pads[p].steps[i] || !audible(p)) continue;
-      const o = {velocity: pads[p].steps[i]};
-      const ln = pads[p].lens && pads[p].lens[i];
+      const velocity=variation?variation.steps[p][i]:pads[p].steps[i];
+      if(!pads[p].buffer || !velocity || !audible(p)) continue;
+      const o = {velocity,fill:!!variation};
+      const ln = variation?variation.lens[p][i]:pads[p].lens?.[i];
       if(ln) o.max = ln;
       trigger(p, t, o);
     }
@@ -4306,6 +4372,7 @@ function play(){
   playing = true; stepN = resumeStep%patLen(); resumeStep=0;
   nextTime = ctx.currentTime + .06; zeroAt = nextTime-stepN*stepDur();
   timer = setInterval(schedule, TICK);
+  fills?.refresh();
   $("#bPlay").setAttribute("aria-pressed","true");
   $("#bPlay span").textContent="Pause"; $("#bPlay").setAttribute("aria-label","Pause");
   if(seqView === "timeline") startTlLoop();
@@ -4313,6 +4380,7 @@ function play(){
 function stop(pause=false){
   resumeStep=pause===true ? stepN : 0;
   playing = false; clearInterval(timer); timer = null; recording = false;
+  fills?.reset();
   $("#bPlay").setAttribute("aria-pressed","false");
   $("#bPlay span").textContent="Play"; $("#bPlay").setAttribute("aria-label","Play");
   $("#bRec").setAttribute("aria-pressed","false");
@@ -4328,6 +4396,7 @@ function recordHit(p, vel){
   paintSeq();
 }
 function setBars(n){
+  if(n!==patBars) fills?.changed();
   patBars = n;
   if(viewBar >= n) viewBar = 0;
   [1,2,4,8].forEach(v => $("#len"+v).setAttribute("aria-pressed", v===n));
@@ -4893,7 +4962,7 @@ async function bounce(bars){
           const pad = pads[p];
           if(!pad.buffer || !pad.steps[i] || !audible(p)) continue;
           if(pad.mono && last[p]) cutVoice(last[p], t);
-          const v = schedVoice(oc, fx.input, pad, t, {offline:true, until:body});
+          const v = schedVoice(oc, fx.input, pad, t, {offline:true, until:body, velocity:pad.steps[i], max:pad.lens?.[i]});
           if(v) last[p] = v;
         }
       }
@@ -5085,8 +5154,8 @@ var takeT0 = 0, takeEndTid = null, takeDubbing = false;
 function takeCapture(p, t, opts){
   const at = Math.max(0,t - takeT0);
   if(takeEvents.length > 4000) return;
-  const keep = (opts.pitchAdd || opts.revFlip || opts.startAdd || opts.rateMul)
-    ? {pitchAdd:opts.pitchAdd, revFlip:opts.revFlip, startAdd:opts.startAdd, rateMul:opts.rateMul}
+  const keep = (opts.pitchAdd || opts.revFlip || opts.startAdd || opts.rateMul || opts.velocity!=null || opts.max)
+    ? {pitchAdd:opts.pitchAdd, revFlip:opts.revFlip, startAdd:opts.startAdd, rateMul:opts.rateMul, velocity:opts.velocity, max:opts.max}
     : null;
   takeEvents.push({p, t:at, o:keep});
   if(at + 0.6 > takeLen) takeLen = at + 0.6;
@@ -5309,9 +5378,9 @@ function lpCapture(p, t, opts){
   if(!lpRecording) return;
   const at = t - lpCycle0;
   if(at < -0.18 || at > lpDur() + 0.02) return;
-  const keep = (opts.pitchAdd || opts.revFlip || opts.startAdd || opts.rateMul || opts.velocity != null)
+  const keep = (opts.pitchAdd || opts.revFlip || opts.startAdd || opts.rateMul || opts.velocity != null || opts.max)
     ? {pitchAdd:opts.pitchAdd, revFlip:opts.revFlip, startAdd:opts.startAdd,
-       rateMul:opts.rateMul, velocity:opts.velocity}
+       rateMul:opts.rateMul, velocity:opts.velocity, max:opts.max}
     : null;
   lpPending.push({p, t: Math.max(0, at), o: keep});
 }
@@ -6562,6 +6631,7 @@ async function loadProject(data,prepared){
     $("#vol").value = Math.round(FX.level*100); $("#vVol").textContent = Math.round(FX.level*100);
     fxLabel(); if(live){ live.rev.buffer = makeIR(AC, FX.size); pushFX(); }
   }
+  fills?.changed();
   rebuilt.forEach((pad,i)=>pads[i]=pad);
   songOn=songArmed=false; chainPos=0; $("#chPlay").setAttribute("aria-pressed","false");
   transpose=[-5,-3,-2,0,2,3,5,7].includes(data.transpose) ? data.transpose : 0;
@@ -6815,6 +6885,7 @@ $("#seqOptions").onclick=()=>{
 const toolRack=$("#toolRack"), toolDock=$("#toolDock"), toolButtons=[...toolDock.querySelectorAll("button")];
 const waveScreen=$(".source .screen"), padKnobs=$(".source .pots");
 function endGesture(){
+  fills?.reset(true);
   if(xyDown || xyHold || xyRestore) $("#xyOff").click();
   bowDown=false; bowAllOff(); kbDown=false; kbClear(); rollOff(); wonkOff();
 }
@@ -6840,7 +6911,7 @@ function selectTool(tab){
   $("#toolName").textContent=tab?.textContent || "";
   $("#toolPad").hidden=tab!==toolButtons[1];
   if(!tab && previous) previous.focus({preventScroll:true});
-  drawScreen(); drawTake(); drawXY(); drawBow(); drawLp();
+  drawScreen(); drawTake(); drawXY(); drawBow(); drawLp(); fills?.enter();
   const rail=$(".rail"), mobile=matchMedia("(max-width:760px)").matches;
   const top=(mobile ? $(".console") : toolDock).getBoundingClientRect().top;
   const offset=rail.offsetHeight+10;
@@ -6861,7 +6932,7 @@ for(const group of document.querySelectorAll(".rackTabs")){
       button.setAttribute("aria-pressed",button===clicked);
       document.getElementById(button.getAttribute("aria-controls")).hidden=button!==clicked;
     });
-    drawXY(); drawBow(); drawTake();
+    drawXY(); drawBow(); drawTake(); fills?.enter();
   };
 }
 for(const button of [$("#showPump"),$("#managePad")]){
@@ -9512,6 +9583,296 @@ return {
 };
 }
 
+/* Build a temporary pattern once. Playback and Keep read exactly the same steps. */
+function makeVariation(kind){
+  const sl=snapSlot(), size=patLen();
+  const beats=[0,1,2,3];
+  if(kind==="Shuffle"){
+    for(let i=3;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [beats[i],beats[j]]=[beats[j],beats[i]];
+    }
+    if(beats.every((n,i)=>n===i)) beats.push(beats.shift());
+  }
+  // Displace two offbeats even when the four source beats are identical.
+  const late=kind==="Shuffle"?1+Math.floor(Math.random()*3):0;
+  const available=i=>i>=0 && !!pads[i].buffer && audible(i);
+  const snare=[padForRole("snare"),padForRole("clap"),sel].find(available);
+  const fallback=pads.findIndex((p,i)=>available(i) && p.steps.slice(0,size).some(Boolean));
+  const accent=kind==="Roll" && available(sel)?sel:snare??fallback;
+  for(let p=0;p<NPADS;p++){
+    const row=pads[p], out=sl.steps[p], lengths=sl.lens[p];
+    if(!row.buffer)continue;
+    out.fill(0,0,size);
+    for(let i=0;i<size;i++)delete lengths[i];
+    function put(to,from,gain=1,force=false){
+      const v=Math.min(1,force?gain:(row.steps[from]||0)*gain);
+      if(!v || out[to]>v)return;
+      out[to]=v;
+      if(!force && row.lens[from])lengths[to]=row.lens[from];
+      else delete lengths[to];
+    }
+    for(let start=0;start<size;start+=16){
+      for(let k=0;k<16;k++){
+        const i=start+k;
+        switch(kind){
+          case "Double":
+            put(i,start+2*(k%8));
+            put(i,start+2*(k%8)+1);
+            break;
+          case "Half":
+            if(k%2===0)put(i,start+k/2);
+            break;
+          case "Reverse":
+            put(i,start+15-k);
+            break;
+          case "Shuffle":
+            put(i,start+4*beats[k>>2]+((k>>2)===late?[2,0,3,1][k%4]:k%4));
+            break;
+          case "Echo":
+            put(i,i);
+            put(i,start+(k+13)%16,.55);
+            put(i,start+(k+10)%16,.28);
+            break;
+          case "Roll":
+            put(i,i);
+            if(p===accent)put(i,i,k%4===0?.96:k%2?.4:.65,true);
+            break;
+          case "Build":
+            put(i,i);
+            if(p===accent && (k>=8 || k%2===0))put(i,i,.26+.74*k/15,true);
+            break;
+          case "Drop":
+            if(k<4 || k===15)put(i,i);
+            break;
+        }
+      }
+    }
+  }
+  sl.grooves=["","","",""];
+  return sl;
+}
+fills=(()=>{
+  const panel=$("#fillMod"), grid=$("#fillPads"), strip=$("#fillSlots"), cv=$("#fillMap");
+  const keep=$("#fillKeep"), capture=$("#fillRec"), hint=$("#fillHint");
+  const defaults="Tap for a bar · Hold and slide · Lift to return";
+  const styles=[
+    ["Double","#ff8057","9253925392539253"],
+    ["Half","#92baff","9000000060000000"],
+    ["Reverse","#bb9aff","1359135913591359"],
+    ["Shuffle","#cef582","9050380057083902"],
+    ["Echo","#8ee7d4","9006004009006004"],
+    ["Roll","#ffc36d","9363936393639363"],
+    ["Build","#ff927b","2020303044566789"],
+    ["Drop","#a4bbff","9863000000000004"]
+  ];
+  let active=null,last=null,queued=-1,heldId=null,downAt=0,slid=false,remaining=0;
+  let keyHeld=null,ownsCapture=false,captureTimer,step=-1,seenSlot=curSlot;
+  const visible=()=>!panel.hidden && !$("#tool1").hidden;
+  const free=()=>[0,1,2,3,4,5,6,7].find(i=>i!==curSlot && !slotHas(i) && !chain.some(c=>c.slot===i));
+  const playable=sl=>pads.some((p,i)=>p.buffer && audible(i) &&
+    (sl?sl.steps[i]:p.steps).slice(0,patLen()).some(Boolean));
+  function draw(){
+    if(!visible())return;
+    const ctx=cv.getContext("2d"), bar=Math.floor(Math.max(0,step)/16)%patBars;
+    const rows=[];
+    for(let p=0;p<NPADS;p++){
+      if(!pads[p].buffer || !audible(p))continue;
+      const line=(active?active.sl.steps[p]:pads[p].steps).slice(bar*16,bar*16+16);
+      if(line.some(Boolean))rows.push(line);
+    }
+    const height=cv.height/Math.max(4,Math.min(8,rows.length));
+    ctx.clearRect(0,0,cv.width,cv.height);
+    if(playing && step>=0){
+      ctx.fillStyle="#f6f7fb";
+      ctx.fillRect(step%16*40,0,38,cv.height);
+    }
+    for(let j=0;j<Math.max(4,Math.min(8,rows.length));j++){
+      for(let i=0;i<16;i++){
+        const level=rows[j]?.[i]||0;
+        const current=playing && step>=0 && step%16===i;
+        ctx.fillStyle=level?(current?"#17191e":["#ff7244","#93b9ff","#c9ed8b","#ffc26b"][j%4]):
+          current?"#d6dae1":i%4===0?"#424650":"#292d34";
+        ctx.globalAlpha=level && !current?.4+.6*level:1;
+        ctx.fillRect(i*40+3,j*height+2,32,height-5);
+      }
+    }
+    ctx.globalAlpha=1;
+    $("#fillTitle").textContent=active?active.kind+" · "+SLOTNAME[curSlot]:"Pattern "+SLOTNAME[curSlot];
+    $("#fillCounter").textContent=bpm+" BPM  ·  "+(bar+1)+"/"+patBars+"  ·  "+(step<0?"–":String(step%16+1).padStart(2,"0"));
+  }
+  function refresh(){
+    if(!visible())return;
+    if(seenSlot!==curSlot){
+      last=null;queued=-1;seenSlot=curSlot;
+      release();return;
+    }
+    const target=free();
+    keep.disabled=!last || target===undefined;
+    keep.textContent=target===undefined?"Slots full":last?"Keep → "+SLOTNAME[target]:"Keep fill";
+    keep.title=last?"Copy "+last.kind+" across the full pattern":"Play a fill first";
+    [...grid.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.fill===active?.kind));
+    [...strip.children].forEach((b,i)=>{
+      b.setAttribute("aria-pressed",i===curSlot);
+      b.disabled=i!==curSlot && !slotHas(i);
+      b.classList.toggle("queued",i===queued);
+    });
+    $("#fillLaunch").textContent=queued>=0?"Next bar → "+SLOTNAME[queued]:
+      songOn?"Following song":playing?"Switch on the next bar":"Tap a pattern to select";
+    draw();
+  }
+  function release(){
+    if(active && AC){
+      for(const p of pads)for(const voice of p.voices){
+        if(voice.fillLoop)cutVoice(voice,AC.currentTime);
+      }
+    }
+    heldId=keyHeld=null;active=null;remaining=0;
+    hint.textContent=last?free()===undefined?"All eight pattern slots are in use":"Keep "+last.kind+" as a new pattern":defaults;
+    refresh();
+  }
+  function finishCapture(){
+    if(ownsCapture && capturing)stopCapture();
+    clearInterval(captureTimer);ownsCapture=false;
+    capture.textContent=capturing?"Stop":"Capture";
+    capture.setAttribute("aria-pressed",String(capturing));
+  }
+  function reset(clear=false){
+    queued=-1;step=-1;
+    if(clear)last=null;
+    release();
+    finishCapture();
+  }
+  function engage(kind){
+    if(!playable(null) && kind!=="Roll" && kind!=="Build"){
+      release();hint.textContent="Add hits to your pattern or try Roll.";return;
+    }
+    const sl=makeVariation(kind);
+    if(!playable(sl)){
+      release();hint.textContent="No audible hits in this fill. Try another.";return;
+    }
+    active=last={kind,sl};remaining=16;
+    if(!playing)play();
+    hint.textContent=kind==="Roll"?"Roll · Uses the selected sound when available":kind+" · Tap Original to return";
+    refresh();
+  }
+  for(const [name,tone,bars] of styles){
+    const b=document.createElement("button");
+    b.className="key";b.dataset.fill=name;b.style.setProperty("--tone",tone);
+    b.setAttribute("aria-pressed","false");
+    const rects=Array.from(bars,(n,k)=>'<rect x="'+(k*4)+'" y="'+(20-2*n)+'" width="3" height="'+(2*n+1)+'"/>').join("");
+    b.innerHTML='<svg viewBox="0 0 64 22" aria-hidden="true">'+rects+'</svg>'+name;
+    b.onkeydown=e=>{
+      if(e.key!==" " && e.key!=="Enter")return;
+      e.preventDefault();
+      if(e.repeat || heldId!==null || keyHeld)return;
+      keyHeld=b;downAt=performance.now();engage(name);
+    };
+    b.onkeyup=e=>{
+      if(keyHeld!==b || (e.key!==" " && e.key!=="Enter"))return;
+      e.preventDefault(); keyHeld=null;
+      if(performance.now()-downAt>=280)release();
+    };
+    b.onblur=()=>{if(keyHeld===b)release();};
+    b.onclick=e=>{if(e.detail===0 && !keyHeld && heldId===null)engage(name);};
+    grid.append(b);
+  }
+  function under(e){
+    const button=document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-fill]");
+    return grid.contains(button)?button?.dataset.fill:null;
+  }
+  grid.onpointerdown=e=>{
+    const name=under(e);
+    if(e.button!==0 || !name || heldId!==null || keyHeld)return;
+    e.preventDefault();grid.setPointerCapture(e.pointerId);
+    heldId=e.pointerId;downAt=performance.now();slid=false;
+    engage(name);
+  };
+  grid.onpointermove=e=>{
+    if(heldId!==e.pointerId)return;
+    const name=under(e);
+    if(name && name!==active?.kind){slid=true;engage(name);}
+  };
+  grid.onpointerup=e=>{
+    if(heldId!==e.pointerId)return;
+    heldId=null;
+    if(slid || performance.now()-downAt>=280)release();
+  };
+  grid.onlostpointercapture=grid.onpointercancel=e=>{if(e.pointerId===heldId)release();};
+  $("#fillDry").onclick=()=>{queued=-1;release();};
+  keep.onclick=()=>{
+    const to=free();
+    if(!last || to===undefined)return;
+    const choice=last;
+    pushUndo();
+    undoStack[undoStack.length-1].arrangement={slots:slots.slice(),chain:chain.slice()};
+    slots[to]=choice.sl;
+    last=null;
+    paintSlots();refresh();
+    hint.textContent=choice.kind+" saved · Tap "+SLOTNAME[to]+" to switch";
+  };
+  for(let i=0;i<NSLOT;i++){
+    const b=document.createElement("button");
+    b.className="key";b.textContent=SLOTNAME[i];
+    b.setAttribute("aria-label","Pattern "+SLOTNAME[i]);
+    b.onclick=()=>{
+      if(songOn){hint.textContent="Turn off Play song to launch patterns.";return;}
+      if(i===curSlot || queued===i){queued=-1;refresh();return;}
+      if(!slotHas(i))return;
+      if(playing){queued=i;refresh();}
+      else{gotoSlot(i);refresh();}
+    };
+    strip.append(b);
+  }
+  capture.onclick=()=>{
+    if(capturing){
+      const previous=takes[0];
+      stopCapture();finishCapture();
+      hint.textContent=takes[0]!==previous?"Find your take in Export.":"No sound captured. Try a longer take.";return;
+    }
+    if(!playing && !playable(null)){hint.textContent="Add a rhythm or tap Roll first.";return;}
+    startCapture();ownsCapture=true;
+    if(!playing)play();
+    const started=AC.currentTime;
+    const update=()=>{
+      if(!capturing){finishCapture();return;}
+      const sec=Math.floor(AC.currentTime-started);
+      capture.setAttribute("aria-pressed","true");
+      capture.textContent="Stop "+Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");
+    };
+    update();captureTimer=setInterval(update,250);
+    hint.textContent="Recording the mix · Stop to send it to Export";
+  };
+  function boundary(){
+    if(queued<0 || stepN%16!==0)return;
+    const target=queued;queued=-1;
+    if(songOn || !slotHas(target)){refresh();return;}
+    stepN=0;
+    gotoSlot(target);
+    queueDraft();
+  }
+  function next(){
+    if(!active)return null;
+    if(active.sl.bars!==patBars || curSlot!==seenSlot){last=null;release();return null;}
+    if(remaining===0 && heldId===null && !keyHeld){release();return null;}
+    if(remaining>0)remaining--;
+    return active.sl;
+  }
+  function show(i){
+    if(!playing || !visible())return;
+    step=i;draw();
+  }
+  function enter(){
+    if(!visible())return;
+    capture.setAttribute("aria-pressed",String(capturing));
+    capture.textContent=capturing?"Stop":"Capture";
+    refresh();
+  }
+  window.addEventListener("blur",()=>{if(visible())reset();});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden && visible())reset();});
+  return {next,boundary,show,refresh,enter,reset,changed:()=>{if(visible()){last=null;queued=-1;release();}}};
+})();
+
 /* Sampler sessions. Only pad audio goes into local storage, never streams or unassigned takes. */
 const sessions=(()=>{
   const box=$("#sessionBox"), shelf=$("#sessionShelf"), nameForm=$("#sessionName"), field=nameForm.querySelector("input");
@@ -9935,6 +10296,7 @@ const sessions=(()=>{
     if(failed && enabled){note("Download a backup before starting a new beat.");return;}
     silence();pushUndo();
     undoStack[undoStack.length-1].arrangement={slots:slots.slice(),chain:chain.slice()};
+    fills.changed();
     curSlot=chainPos=0;chain=[];slots=new Array(NSLOT).fill(null);
     songOn=songArmed=false;$("#chPlay").setAttribute("aria-pressed","false");
     grooveNames=["","","",""];
@@ -10080,6 +10442,12 @@ const sessions=(()=>{
   }
 })();
 
+if(location.hash==="#fills"){
+  selectTool(toolButtons[1]);
+  $('[aria-controls="fillMod"]').click();
+  starterReady.then(fills.refresh);
+  history.replaceState(null,"",location.pathname+location.search);
+}
 if(location.hash==="#flip")$("#openFlip").click();
 if(location.hash==="#dj"){
   $("#djOpen").click();
