@@ -1,10 +1,10 @@
 // Only the instrument itself is cached. Never cache tracks, previews or projects.
 const base = new URL(self.registration.scope);
 const prefix = "thecrate-shell-" + base.pathname + "-";
-const cacheName = prefix + "1";
+const cacheName = prefix + "2";
 const url = name => new URL(name, base).href;
 const home = url("index.html");
-const files = ["index.html", "flip.html", "app.webmanifest", "icons/crate-32.png",
+const files = ["index.html", "monitor.js", "flip.html", "app.webmanifest", "icons/crate-32.png",
   "icons/crate-180.png", "icons/crate-192.png", "icons/crate-512.png", "icons/crate.svg"].map(url);
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
