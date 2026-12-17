@@ -1487,6 +1487,56 @@ body:has(#sessionBox[open]){overflow:hidden}
   #toolRack #fillMod{gap:7px}
   #toolRack #fillPads button{height:54px}
 }
+/* Hardware mixer */
+#toolRack #midiMod{gap:10px}
+#midiMod .midiGlass{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-height:0;padding:12px 14px;background:linear-gradient(155deg,#181b21,#08090c);box-shadow:inset 0 2px 4px #0007,0 1px #ffffff26}
+.kTop,.kPorts,#kAxes,#kPages{display:flex;align-items:center;gap:6px}
+.kTop{justify-content:space-between}
+.kTop strong{font:700 14px var(--sans);letter-spacing:-.025em}
+#midiCount,#kRaw,#kCaption,#kAction{font:600 11px/1.35 var(--mono);overflow-wrap:anywhere}
+#midiCount{color:#91b7ff}
+#midiWho{font:700 19px/1.05 var(--sans);letter-spacing:-.035em}
+.kPorts{gap:16px;color:#b9bec6;font:600 12px var(--sans)}
+.kPorts span:before{content:"";display:inline-block;width:7px;height:7px;background:#5c626d;border-radius:50%;margin-right:6px}
+.kPorts .linked{color:#acf1b3}
+.kPorts .linked:before{background:currentColor;box-shadow:0 0 7px #9afd9859}
+#kAction{color:#c3cad4}
+#kPanel{min-width:0;display:grid;gap:8px;padding:8px;border:1px solid var(--hair);border-radius:8px;background:#1117220b}
+#kPages{margin-left:auto;gap:0;border-radius:5px;overflow:hidden}
+#kPanel button{color:var(--ink);border:0;background:var(--keyface);box-shadow:var(--lip);padding:0;min-height:34px;min-width:0;border-radius:4px;font:700 12px var(--sans);letter-spacing:0}
+#kPanel #kPages button{padding:0 10px;box-shadow:none;border-radius:0}
+#kPanel #kCycle{width:44px}
+#kPanel #kPages button[aria-pressed=true],#kPanel #kCycle[aria-pressed=true]{background:#91b7ff;color:#12151a}
+#kStrips{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.kStrip{display:grid;grid-template-rows:61px 34px 34px;gap:5px;min-width:0}
+#kPanel .kSelect{display:grid;grid-template-rows:14px 1fr 12px;gap:3px;justify-items:center;align-items:stretch;justify-content:stretch;background:#101216;color:#d6dbe3;box-shadow:inset 0 1px 2px #0006;padding:4px 0;font:700 11px var(--mono)}
+.kSelect i{display:block;width:44%;background:linear-gradient(to top,#9cdbb0 var(--level),#2f363f var(--level));mask-image:repeating-linear-gradient(to top,black 0 3px,transparent 3px 4px)}
+.kSelect small{font-size:9px;color:#b7c1ce}
+#kPanel .kSelect[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--signal);color:#ff8c69}
+#kPanel .kSelect.beat{background:#693324}
+#kPanel .kSolo[aria-pressed=true]{background:#f9cf69;color:#21160b}
+#kPanel .kMute[aria-pressed=true]{background:#ff673e;color:#20120e}
+#kCaption{color:var(--ink-2)}
+#kSetup{border-block:1px solid var(--hair);padding:0 2px}
+#kSetup summary{font:700 14px/42px var(--sans);cursor:pointer}
+#kSetup p,#midiHint,#midiMod>p{margin:0;font:500 13px/1.4 var(--sans);color:var(--ink-2)}
+#kSetup p{margin:9px 0 13px}
+#kSetup label{display:flex;align-items:center;gap:8px;font:600 13px var(--sans);min-height:40px;min-width:0}
+#kSetup select{min-width:0;min-height:36px;max-width:55%;font:600 12px var(--sans);letter-spacing:0;text-transform:none}
+#kDevices span{flex:1;overflow-wrap:anywhere}
+#kSetup input{width:18px;height:18px;accent-color:#fa5b32;margin:0}
+#kAxes label{flex:1}
+#kAxes label select{flex:1;max-width:none}
+#kSetup #kRaw{font:600 12px var(--mono);color:var(--cobalt)}
+@media(max-width:360px){#kStrips{gap:3px}#kPanel{padding:6px}.kPorts{gap:10px}#kPanel #kPages button{padding:0 6px}}
+
+#kLearn{display:grid;gap:10px}
+#kGuide{font:600 12px var(--sans);color:var(--ink);margin-top:3px}
+#kCaption{font-size:10px}
+#kPanel .kSelect{touch-action:none;user-select:none;cursor:ns-resize}
+#kPanel .kSelect:active{background:#283344}
+#kPanel button:disabled{opacity:.48}
+
 /* Mini monitor */
 #miniHead{flex:none;width:48px;height:44px;margin:-5px 0;padding:0;background:none;box-shadow:none;border:0;border-radius:8px;display:grid;place-items:center;color:var(--ink)}
 #miniHead canvas{display:block;width:48px;height:48px;margin:-2px;filter:drop-shadow(0 2px 1px #0004);pointer-events:none}
@@ -1731,11 +1781,39 @@ body:has(#sessionBox[open]){overflow:hidden}
     </section>
     <section class="drawer" id="tool4" hidden>
       <div id="midiMod">
-        <div class="midiGlass"><svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M20 43v-6h8v6M11 24h.1m3.9-9h.1m8.9-4h.1m8.9 4h.1m3.9 9h.1" stroke-linecap="round" stroke-width="4"/></svg><div><small>Controller input <span id="midiCount"></span></small><div id="midiWho" role="status">Not connected</div></div></div>
+        <div class="midiGlass">
+          <div class="kTop"><strong id="kTitle">MIDI</strong><span id="midiCount">USB</span></div>
+          <div id="midiWho" role="status">Connect your instruments</div>
+          <div class="kPorts"><span id="kPad">nanoPAD2</span><span id="kMix">nanoKONTROL2</span></div>
+          <div id="kAction">KORG auto-detect · USB MIDI</div>
+        </div>
         <button class="sw" id="midiConn" aria-pressed="false"><span class="led"></span><span id="midiToggle">Connect MIDI</span></button>
-        <div id="midiHint">Plug in a controller, then connect. Play its keys in order to assign the 16 pads.</div>
+        <div id="kPanel">
+          <div class="kTop"><strong id="kBank">Bank A</strong>
+            <div id="kPages"><button data-k-page="0">01–08</button><button data-k-page="1">09–16</button></div>
+            <button id="kCycle" aria-label="Switch knob function between effects and pan">FX</button>
+          </div>
+          <div id="kStrips" role="group" aria-label="Eight mixer channels"></div>
+          <div id="kGuide">Drag level bars · S solo · M mute</div>
+          <div id="kCaption"></div>
+        </div>
+        <details id="kSetup">
+          <summary>Controller setup</summary>
+          <div id="kDevices"></div>
+          <p>On Android, plug both controllers into a USB data hub. Open The Crate in Chrome, tap Connect MIDI and allow access. If a device has a generic name, choose its role above.</p>
+          <p><b>nanoKONTROL2</b> · Hold SET MARKER and CYCLE as you plug it in for CC mode. Track arrows switch groups of eight. Marker arrows change banks. SET taps the tempo. S solos, M mutes and R selects. Cycle switches between effects and pan. Play starts or pauses, Stop silences, Rec records steps. Rewind and fast-forward adjust tempo.</p>
+          <label><input type="checkbox" id="kLights" checked> Sync mixer lights</label>
+          <p id="kOut">For lights, set LED Mode to External in Korg Kontrol Editor. The R row follows the sequencer.</p>
+          <p><b>nanoPAD2</b> · Play the current bank. Turn Touch Scale off to use the XY pad. Choose effects in Perform → XY pad. Match X and Y below to the messages your pad sends. The last position sticks.</p>
+          <label><input type="checkbox" id="kScenes"> Scenes 1–4 switch banks A–D on hit</label>
+          <div id="kAxes"><label>X <select id="kX" aria-label="Horizontal MIDI control"></select></label><label>Y <select id="kY" aria-label="Vertical MIDI control"></select></label></div>
+          <p id="kRaw">Move a control to see its MIDI message.</p>
+        </details>
+        <div id="kLearn" hidden>
+        <div id="midiHint">For your own mapping, choose Custom in Controller setup. Play notes in order or use Learn.</div>
         <div class="rackRow"><button class="sw" id="midiLearn" disabled aria-pressed="false"><span class="led"></span>Learn</button> <button class="key sm" id="midiReset">Reset map</button></div>
-        <p>For a custom mapping, switch on Learn. Tap a pad or an Effects knob, then use the matching control on your device.</p>
+        <p>With Learn on, tap a pad or an Effects knob, then use its matching hardware control.</p>
+        </div>
       </div>
     </section>
     <section class="drawer" id="tool5" hidden>
@@ -2731,7 +2809,8 @@ function schedVoice(ctx, dest, pad, t, opts){
   if(opts.max) real = Math.min(real, opts.max);
 
   const g = ctx.createGain();
-  const peak = pad.level * (opts.velocity == null ? 1 : opts.velocity);
+  const realtime=ctx===AC && !opts.offline;
+  const peak = (realtime?1:pad.level) * (opts.velocity == null ? 1 : opts.velocity);
   const att  = Math.min(pad.attack, real*0.5);
   g.gain.setValueAtTime(0.0001, t);
   g.gain.linearRampToValueAtTime(peak, t + att);
@@ -2756,14 +2835,26 @@ function schedVoice(ctx, dest, pad, t, opts){
     if(!pad.hold || opts.offline) src.stop(stopAt + 0.02);
   }
   src.connect(g);
-  if(pad.pan && ctx.createStereoPanner){
-    const pn = ctx.createStereoPanner();
-    pn.pan.value = Math.max(-1, Math.min(1, pad.pan));
-    g.connect(pn); pn.connect(dest);
-  }else{
-    g.connect(dest);
+  // Keep the envelope separate from the live fader, including for held loops.
+  let levelNode=null,panner=null,tail=g;
+  if(realtime){
+    levelNode=ctx.createGain();levelNode.gain.value=pad.level;
+    g.connect(levelNode);tail=levelNode;
   }
-  return {src, g, looping, real, t, rev, s0, end:pad.end, rate:src.playbackRate.value};
+  if((realtime || pad.pan) && ctx.createStereoPanner){
+    panner=ctx.createStereoPanner();
+    panner.pan.value=Math.max(-1,Math.min(1,pad.pan||0));
+    tail.connect(panner);tail=panner;
+  }
+  tail.connect(dest);
+  return {src,g,levelNode,panner,looping,real,t,rev,s0,end:pad.end,rate:src.playbackRate.value};
+}
+function applyVoiceMix(p){
+  const pad=pads[p];
+  for(const v of pad.voices){
+    v.levelNode?.gain.setTargetAtTime(pad.level,AC.currentTime,.008);
+    v.panner?.pan.setTargetAtTime(pad.pan||0,AC.currentTime,.008);
+  }
 }
 function cutVoice(v, t){
   try{
@@ -3675,6 +3766,7 @@ function release(p){
   if(pads[p].hold && !pads[p].loop) stopPad(p);
 }
 function drawPads(){
+  korg?.refresh();
   updateBankMap();
   ORDER.forEach(slot => {
     const p = idx(slot), pad = pads[p], el = padEls[slot];
@@ -3914,7 +4006,7 @@ function syncPanel(){
   refreshSeq();
 }
 $("#pitch").addEventListener("input", e => { pads[sel].pitch = +e.target.value; syncPanel(); });
-$("#level").addEventListener("input", e => { pads[sel].level = +e.target.value/100; syncPanel(); });
+$("#level").addEventListener("input", e => { pads[sel].level = +e.target.value/100; applyVoiceMix(sel); syncPanel(); });
 $("#att").addEventListener("input",   e => { pads[sel].attack = +e.target.value/1000; syncPanel(); });
 $("#dec").addEventListener("input",   e => { pads[sel].decay = +e.target.value/100; syncPanel(); });
 $("#tMono").addEventListener("click", () => { pads[sel].mono = !pads[sel].mono; syncPanel(); });
@@ -4098,6 +4190,7 @@ function msBtn(p, which){
     ev.stopPropagation();
     if(which === "M"){ pad.mute = !pad.mute; if(pad.mute) stopPad(p); b.setAttribute("aria-pressed", pad.mute); }
     else { pad.solo = !pad.solo; b.setAttribute("aria-pressed", pad.solo); }
+    korg?.refresh();
     if(seqView === "timeline") drawTimeline();
   });
   return b;
@@ -4322,7 +4415,7 @@ function buildMixer(){
     lv.setAttribute("aria-label", "Level for " + pad.title);
     const lvV = document.createElement("span"); lvV.className = "kv"; lvV.textContent = lv.value;
     lv.addEventListener("input", e => {
-      pad.level = +e.target.value/100; lvV.textContent = e.target.value;
+      pad.level = +e.target.value/100; applyVoiceMix(p); lvV.textContent = e.target.value;
       if(p === sel) syncPanel();
     });
 
@@ -4334,7 +4427,7 @@ function buildMixer(){
     const panTxt = v => v === 0 ? "C" : (v < 0 ? "L" + -v : "R" + v);
     pnV.textContent = panTxt(+pn.value);
     pn.addEventListener("input", e => {
-      pad.pan = +e.target.value/100; pnV.textContent = panTxt(+e.target.value);
+      pad.pan = +e.target.value/100; applyVoiceMix(p); pnV.textContent = panTxt(+e.target.value);
     });
 
     const l1 = document.createElement("span"); l1.className = "silk"; l1.textContent = "Lvl";
@@ -4362,6 +4455,7 @@ function paintSeq(){
 }
 function loadedKey(){ let k=""; for(let p=0;p<NPADS;p++) if(pads[p].buffer) k += p+":"+pads[p].title+":"+pads[p].tag+","; return k; }
 function refreshSeq(){
+  korg?.refresh();
   fills?.refresh();
   forgetEmptyGrooves(); showSequenceInfo();
   const key = seqView === "mixer"
@@ -4374,6 +4468,7 @@ function refreshSeq(){
   else paintSeq();
 }
 function showStep(i){
+  if(playing) korg?.clock(i);
   fills.show(i);
   if(seqView === "timeline") return;
   if(seqView === "layers" && patBars > 1){
@@ -4437,7 +4532,7 @@ function play(){
   if($("#spotifyBox").open || $("#flipBox").open) return;
   const ctx = audio();
   if(playing) return;
-  playing = true; stepN = resumeStep%patLen(); resumeStep=0;
+  playing = true; korg?.clock(-1); stepN = resumeStep%patLen(); resumeStep=0;
   nextTime = ctx.currentTime + .06; zeroAt = nextTime-stepN*stepDur();
   timer = setInterval(schedule, TICK);
   fills?.refresh();
@@ -4448,6 +4543,7 @@ function play(){
 function stop(pause=false){
   resumeStep=pause===true ? stepN : 0;
   playing = false; clearInterval(timer); timer = null; recording = false;
+  korg?.clock(-1);
   fills?.reset();
   $("#bPlay").setAttribute("aria-pressed","false");
   $("#bPlay span").textContent="Play"; $("#bPlay").setAttribute("aria-label","Play");
@@ -4496,6 +4592,7 @@ $("#bStop").addEventListener("click", silence);
 $("#bPanic").addEventListener("click", () => { stopRepeat(); stopAll(); if(window.bowAllOff) bowAllOff(); });
 $("#bRec").addEventListener("click", () => {
   recording = !recording;
+  korg?.refresh();
   $("#bRec").setAttribute("aria-pressed", recording);
   if(recording && !playing) play();
 });
@@ -6098,24 +6195,306 @@ function midiCC(cc, val){
   inp.dispatchEvent(new Event("input", {bubbles:true}));
 }
 
-function onMidi(e){
+/* Per-port routing keeps overlapping CCs on the two nano controllers independent.
+   Only standard channel messages are used. No device programming or SysEx. */
+var korg=(()=>{
+  const kind=port=>{
+    const name=(port.name||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+    return name.includes("nanokontrol2")?"mix":name.includes("nanopad2")?"pad":"custom";
+  };
+  const portRole=new Map(),bound=new Map(),notes=new Map(),lights=new Map();
+  const role=port=>portRole.get(port.id||port) || kind(port);
+  const strips=[], btns=[...document.querySelectorAll("[data-k-page]")];
+  const pref="crate.hardware.1";
+  const fx=[...XY_TARGETS,["swing","Swing"],["vol","Master"]];
+  let page=0,pan=false,step=-1,frame=0,irTimer,ports=[],ledError=false;
+  let mixDirty=false,output=null,uiRefresh=false;
+  const title=p=>"ABCD"[Math.floor(p/16)]+String(p%16+1).padStart(2,"0");
+  const channel=i=>idx(page*8+i);
+  const say=msg=>$("#kAction").textContent=msg;
+  const status=msg=>$("#midiWho").textContent=msg;
+  const text=(e,t)=>{if(e.textContent!==t)e.textContent=t;};
+  const mark=(e,on)=>{if(e.getAttribute("aria-pressed")!==String(on))e.setAttribute("aria-pressed",on);};
+  const axis=[$("#kX"),$("#kY")];
+  const lamps=$("#kLights"),scenes=$("#kScenes");
+  let prefs={};
+  try{prefs=JSON.parse(localStorage.getItem(pref)||"{}")||{};}catch{}
+  function save(){
+    try{localStorage.setItem(pref,JSON.stringify({x:axis[0].value,y:axis[1].value,lights:lamps.checked,scenes:scenes.checked}));}catch{}
+  }
+  lamps.checked=prefs.lights!==false;
+  scenes.checked=!!prefs.scenes;
+  axis.forEach((s,i)=>{
+    s.add(new Option("Pitch bend","pb"));
+    for(let n=0;n<128;n++)s.add(new Option("CC "+n,""+n));
+    s.value=(i?prefs.y:prefs.x) || String(i+1);
+    s.onchange=()=>{
+      if(axis[1-i].value===s.value)axis[1-i].value=s.value==="1"?"2":"1";
+      save();
+    };
+  });
+  scenes.onchange=save;
+  lamps.onchange=()=>{save();attachOutput();refresh();};
+  function send(cc,on){
+    if(!output || lights.get(cc)===on || ledError)return;
+    try{output.send([176,cc,on?127:0]);lights.set(cc,on);}
+    catch{ledError=true;$("#kOut").textContent="Light feedback unavailable. Reconnect the mixer to retry.";}
+  }
+  function blackout(){
+    for(const cc of lights.keys())send(cc,false);
+    lights.clear();output=null;ledError=false;
+  }
+  function attachOutput(){
+    const enabled=midiOn && ports.some(p=>role(p)==="mix") && lamps.checked;
+    const out=enabled && Array.from(midiAccess.outputs?.values()||[]).find(p=>p.state!=="disconnected" && kind(p)==="mix");
+    if(output!==(out||null)){blackout();output=out||null;}
+    if(!ledError)$("#kOut").textContent=(enabled && !out?"No named nanoKONTROL2 output found. ":"")+
+      "For lights, set LED Mode to External in Korg Kontrol Editor. The R row follows the sequencer.";
+  }
+  function syncLights(){
+    if(!output)return;
+    send(41,playing);send(42,!playing);send(45,recording);send(46,pan);
+    for(let i=0;i<8;i++){
+      const p=channel(i);
+      send(32+i,!!pads[p].solo);send(48+i,!!pads[p].mute);
+      send(64+i,playing && step>=0 ? (step%8===i) : p===sel);
+    }
+  }
+  function render(){
+    frame=0;
+    if(mixDirty){
+      mixDirty=false;
+      if(seqView==="mixer" || seqView==="layers" || seqView==="timeline")seqKey="";
+      if(uiRefresh){drawPads();syncPanel();drawScreen();uiRefresh=false;}
+      else refreshSeq();
+    }
+    syncLights();
+    if($("#tool4").hidden)return;
+    text($("#kBank"),"Bank "+"ABCD"[bank]);
+    btns.forEach((b,i)=>mark(b,page===i));
+    text($("#kCycle"),pan?"Pan":"FX");mark($("#kCycle"),pan);
+    strips.forEach(({pick,s,m,num,pct,bar},i)=>{
+      const p=channel(i),pad=pads[p],value=Math.round(pad.level*100);
+      const name=title(p)+" "+(pad.buffer?pad.title:"Empty");
+      text(num,title(p).slice(1));text(pct,pad.buffer?String(value):"–");
+      mark(pick,sel===p);mark(s,!!pad.solo);mark(m,!!pad.mute);
+      pick.classList.toggle("beat",playing && step>=0 && step%8===i);
+      bar.style.setProperty("--level",(pad.buffer?value:0)+"%");
+      pick.setAttribute("aria-label","Select "+name);pick.title=name;
+      s.setAttribute("aria-label","Solo "+name);m.setAttribute("aria-label","Mute "+name);
+      s.disabled=m.disabled=!pad.buffer;
+    });
+    text($("#kCaption"),pan?"Knobs · Pan each channel left or right":"Knobs · Filter / Drive / Delay / Feedback / Reverb / Size / Swing / Master");
+  }
+  function refresh(){
+    if(!frame && (mixDirty || output || !$("#tool4").hidden))frame=requestAnimationFrame(render);
+  }
+  function update(p){
+    mixDirty=true;uiRefresh=uiRefresh||p===sel;refresh();queueDraft();
+  }
+  function select(p){
+    sel=p;syncPanel();drawPads();drawScreen();refresh();
+    say(title(p)+" · "+(pads[p].buffer?pads[p].title:"Empty pad"));
+  }
+  function switchPage(n){
+    page=n;refresh();
+    say(page?"Faders · Pads 09–16":"Faders · Pads 01–08");
+  }
+  function setPan(){
+    pan=!pan;refresh();
+    say(pan?"Knobs · Pan":"Knobs · Effects, swing and master");
+  }
+  function toggle(p,key){
+    const pad=pads[p];
+    if(!pad.buffer){say(title(p)+" · Empty pad");return;}
+    pad[key]=!pad[key];
+    if(key==="mute" && pad.mute)stopPad(p);
+    if(key==="solo" && pad.solo){
+      pads.forEach((track,n)=>{if(!track.solo && track.voices.length)stopPad(n);});
+    }
+    say(title(p)+" · "+key+" "+(pad[key]?"on":"off"));
+    uiRefresh=true;update(p);
+  }
+  btns.forEach((b,i)=>b.onclick=()=>switchPage(i));
+  $("#kCycle").onclick=setPan;
+  for(let i=0;i<8;i++){
+    const strip=document.createElement("div");
+    strip.className="kStrip";
+    strip.innerHTML='<button class="kSelect"><b></b><i></i><small></small></button><button class="kSolo">S</button><button class="kMute">M</button>';
+    const [pick,s,m]=strip.children,[num,bar,pct]=pick.children;
+    strips.push({pick,s,m,num,bar,pct});$("#kStrips").append(strip);
+    let drag=null;
+    pick.onpointerdown=e=>{
+      if(e.button!==0 || drag)return;
+      const p=channel(i);
+      pick.setPointerCapture(e.pointerId);
+      drag={p,id:e.pointerId,y:e.clientY,level:pads[p].level};
+      select(p);
+    };
+    pick.onpointermove=e=>{
+      if(e.pointerId!==drag?.id || drag.p!==channel(i) || !pads[drag.p].buffer)return;
+      fader(drag.p,drag.level+(drag.y-e.clientY)/125);
+    };
+    pick.onlostpointercapture=pick.onpointercancel=e=>{if(e.pointerId===drag?.id)drag=null;};
+    pick.onclick=e=>{if(!e.detail)select(channel(i));};
+    pick.onkeydown=e=>{
+      if(!["ArrowUp","ArrowDown"].includes(e.key))return;
+      e.preventDefault();
+      const p=channel(i);
+      if(pads[p].buffer)fader(p,pads[p].level+(e.key==="ArrowUp" ? .02 : -.02));
+    };
+    s.onclick=()=>toggle(channel(i),"solo");
+    m.onclick=()=>toggle(channel(i),"mute");
+  }
+  function setFX(id,label,value){
+    const input=$("#"+id);
+    const apply=()=>change(input,Math.round(+input.min+value*(input.max-input.min)));
+    // Size rebuilds the convolution buffer. Only commit the final position.
+    if(id==="fSize"){
+      clearTimeout(irTimer);irTimer=setTimeout(apply,140);
+    }else apply();
+    say(label+" · "+Math.round(value*100)+"%");
+  }
+  function fader(p,value){
+    const pad=pads[p];
+    pad.level=Math.max(0,Math.min(1,Math.round(value*100)/100));
+    say(title(p)+" · "+pad.title+" · "+Math.round(pad.level*100)+"%");
+    applyVoiceMix(p);update(p);
+  }
+  function mix(cc,v){
+    const i=cc%8,p=channel(i),pad=pads[p];
+    if(cc<8 || (cc>=16 && cc<24)){
+      if(cc>=16 && !pan){setFX(...fx[i],v/127);return;}
+      if(!pad.buffer){say(title(p)+" · Empty pad");return;}
+      if(cc<8){fader(p,v/127);return;}
+      {
+        pad.pan=Math.abs(v-63.5)<1?0:Math.round((v/127*2-1)*100)/100;
+        say(title(p)+" · Pan "+(pad.pan===0?"centre":(pad.pan<0?"L":"R")+Math.round(Math.abs(pad.pan)*100)));
+      }
+      applyVoiceMix(p);update(p);return;
+    }
+    if(!v)return;
+    if(cc>=32 && cc<40)toggle(p,"solo");
+    else if(cc>=48 && cc<56)toggle(p,"mute");
+    else if(cc>=64 && cc<72)select(p);
+    else if(cc===58 || cc===59)switchPage(cc-58);
+    else if(cc===61 || cc===62){setBank((bank+(cc===61?3:1))%4);say("Bank "+"ABCD"[bank]);queueDraft();}
+    else if(cc===46)setPan();
+    else if(cc===60)$("#tap").click();
+    else if(cc>=41 && cc<=45){
+      $("#"+["bPlay","bStop","minus","plus","bRec"][cc-41]).click();
+      say(["Play / pause","Stop","Tempo −","Tempo +","Record"][cc-41]);
+    }
+  }
+  function releaseKey(port,key){
+    const active=notes.get(port),n=active?.get(key);
+    if(n===undefined)return;
+    active.delete(key);
+    if(pads[n].hold && !pads[n].loop && !Array.from(active.values()).includes(n))stopPad(n);
+  }
+  function releasePort(port){
+    for(const key of notes.get(port)?.keys()||[])releaseKey(port,key);
+    notes.delete(port);
+  }
+  function padEvent(port,cmd,n,v,ch){
+    if(cmd===176 || cmd===224){
+      const index=axis.findIndex(a=>a.value===(cmd===224?"pb":String(n)));
+      if(index<0 || xyDown)return;
+      const value=cmd===224?(v*128+n)/16383:v/127;
+      const id=index?xyYsel.value:xyXsel.value;
+      if(index)xyY=1-value;else xyX=value;
+      setFX(id,XY_TARGETS.find(t=>t[0]===id)[1],value);
+      if(xyCv.clientWidth){
+        xyTrail.push({x:xyX,y:xyY,t:performance.now()});startXY();
+      }
+      return;
+    }
+    if(cmd!==144 && cmd!==128)return;
+    const key=ch*128+n;
+    if(cmd===128 || !v){releaseKey(port,key);return;}
+    if(n<36 || n>99){say("Outside notes 36–99 · Choose Custom to remap");return;}
+    const scene=Math.floor((n-36)/16);
+    if(scenes.checked && bank!==scene)setBank(scene);
+    const p=idx((n-36)%16),pad=pads[p];
+    select(p);
+    if(!pad.buffer)return;
+    if(pad.loop && pad.voices.length){stopPad(p);return;}
+    if(!audible(p)){say(title(p)+" · Muted by mixer");return;}
+    if(!notes.has(port))notes.set(port,new Map());
+    notes.get(port).set(key,p);
+    const velocity=Math.max(.08,v/127);
+    trigger(p,0,{velocity});
+    if(recording && playing)recordHit(p,velocity);
+    say(title(p)+" · "+pad.title+" · Velocity "+v);
+  }
+  function handle(port,cmd,n,v,ch){
+    const mode=role(port);
+    if($("#kSetup").open)$("#kRaw").textContent=(port.name||"USB")+" · Ch "+(ch+1)+" · "+
+      (cmd===176?"CC "+n+" · "+v:cmd===224?"Pitch bend "+(128*v+n):"Note "+n+" · "+v);
+    if(mode==="custom")return false;
+    if(mode==="pad")padEvent(port,cmd,n,v,ch);
+    else if(cmd===176)mix(n,v);
+    else if(cmd===144 && v)say("Use CC mode · See Controller setup");
+    return true;
+  }
+  function showRoles(){
+    let mix=false,pad=false,custom=false;
+    for(const port of ports){
+      const mode=role(port);
+      mix ||= mode==="mix";pad ||= mode==="pad";custom ||= mode==="custom";
+    }
+    $("#kPad").classList.toggle("linked",pad);
+    $("#kMix").classList.toggle("linked",mix);
+    $("#kTitle").textContent=pad||mix?"KORG · MIDI":"MIDI";
+    $("#kLearn").hidden=!custom;
+    $("#midiLearn").disabled=!custom;
+    if(!custom && midiLearn)$("#midiLearn").click();
+    status(!midiOn?"Connect your instruments":!ports.length?"Waiting for USB MIDI":ports.length+" input"+(ports.length>1?"s":"")+" connected");
+    say(pad||mix?"Ready · Play a pad or move a control":custom?"Open setup to assign a KORG controller":"KORG auto-detect · USB MIDI");
+    attachOutput();refresh();
+  }
+  function bind(){
+    const list=midiOn?[...midiAccess.inputs.values()].filter(p=>p.state!=="disconnected"):[];
+    for(const p of bound.keys())if(!list.includes(p)){
+      p.onmidimessage=null;releasePort(p);bound.delete(p);
+    }
+    const changed=list.length!==ports.length || list.some((p,i)=>ports[i]!==p);
+    ports=list;
+    if(!changed && ports.length){attachOutput();refresh();return;}
+    const group=$("#kDevices");group.replaceChildren();
+    ports.forEach((port,i)=>{
+      port.onmidimessage=e=>onMidi(e,port);
+      bound.set(port,true);
+      const row=document.createElement("label"),name=document.createElement("span"),choice=document.createElement("select");
+      name.textContent=(i+1)+" · "+(port.name||"USB MIDI");
+      for(const [id,label] of [["","Auto · "+({pad:"Pads",mix:"Mixer",custom:"Custom"})[kind(port)]],["pad","nanoPAD2"],["mix","nanoKONTROL2"],["custom","Custom"]])choice.add(new Option(label,id));
+      choice.value=portRole.get(port.id||port)||"";
+      choice.onchange=()=>{releasePort(port);portRole.set(port.id||port,choice.value);showRoles();};
+      row.append(name,choice);group.append(row);
+    });
+    if(!midiOn){clearTimeout(irTimer);midiHits=0;$("#midiCount").textContent="USB";}
+    showRoles();
+  }
+  window.addEventListener("pagehide",blackout);
+  window.addEventListener("pageshow",()=>{if(midiOn){attachOutput();refresh();}});
+  return {bind,handle,refresh,clock:i=>{step=i;syncLights();refresh();}};
+})();
+
+function onMidi(e,port){
+  if(!midiOn)return;
   if($("#spotifyBox").open || $("#djBox").open || $("#flipBox").open) return;
   const d = e.data;
   if(!d || d.length < 2) return;
   const cmd = d[0] & 0xf0, a = d[1], b = d.length > 2 ? d[2] : 0;
+  if(d.length<3 || ![128,144,176,224].includes(cmd))return;
   midiFlash();
+  if(port && korg.handle(port,cmd,a,b,d[0]&15))return;
   if(cmd === 0x90 && b > 0) midiNoteOn(a, b);
   else if(cmd === 0x80 || (cmd === 0x90 && b === 0)) midiNoteOff(a);
   else if(cmd === 0xb0) midiCC(a, b);
 }
 
-function bindMidiPorts(){
-  if(!midiAccess) return;
-  const names = [];
-  midiAccess.inputs.forEach(inp => { inp.onmidimessage = onMidi; names.push(inp.name); });
-  midiSay(names.length ? names.join(", ") : "Waiting for a MIDI device");
-  return names.length;
-}
+function bindMidiPorts(){ korg.bind(); }
 
 $("#midiConn").addEventListener("click", async () => {
   if(midiOn){
@@ -6125,7 +6504,8 @@ $("#midiConn").addEventListener("click", async () => {
     $("#midiLearn").disabled=true;
     $("#midiToggle").textContent="Connect MIDI";
     $("#midiConn").setAttribute("aria-pressed","false");
-    midiSay("disconnected");
+    midiAccess.onstatechange=null;
+    korg.bind();
     return;
   }
   if(!navigator.requestMIDIAccess){
@@ -6134,6 +6514,7 @@ $("#midiConn").addEventListener("click", async () => {
   }
   try{
     audio();                                   /* get the audio running in the same gesture */
+    $("#midiConn").disabled=true;
     midiAccess = await navigator.requestMIDIAccess({sysex:false});
     midiOn = true;
     $("#midiLearn").disabled=false;
@@ -6146,7 +6527,7 @@ $("#midiConn").addEventListener("click", async () => {
     midiSay(n === "SecurityError" || n === "NotAllowedError"
       ? "MIDI permission refused — allow it for this site and try again"
       : "couldn't open MIDI" + (n ? " (" + n + ")" : ""));
-  }
+  }finally{$("#midiConn").disabled=false;}
 });
 
 $("#midiLearn").addEventListener("click", () => {
@@ -6976,6 +7357,7 @@ function selectTool(tab){
     $(".source .toolbar").after(waveScreen);
     $(".source").append(padKnobs);
   }
+  korg.refresh();
   $("#toolName").textContent=tab?.textContent || "";
   $("#toolPad").hidden=tab!==toolButtons[1];
   if(!tab && previous) previous.focus({preventScroll:true});
@@ -10510,6 +10892,10 @@ const sessions=(()=>{
   }
 })();
 
+if(location.hash==="#midi"){
+  selectTool(toolButtons[4]);
+  history.replaceState(null,"",location.pathname+location.search);
+}
 if(location.hash==="#fills"){
   selectTool(toolButtons[1]);
   $('[aria-controls="fillMod"]').click();
