@@ -1674,6 +1674,49 @@ body:has(#sessionBox[open]){overflow:hidden}
  #arr.jamming :is(#jamInfo,#arNote,#arMixer){order:1}
 }
 
+/* Capture and motion */
+#jamTools,#moveActions,#moveSliders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:center}
+#jamTools button{background:linear-gradient(#30363b,#24292e);color:#e5e9f2;font-size:14px;min-height:48px}
+#jamTools small{font:600 10px var(--mono);letter-spacing:0;color:#bdc6d3}
+#jamTools #rewindLive{color:#93bfff}
+#jamTools #motionLive{color:#c6acf9}
+#jamTools #motionLive[aria-expanded=true]{background:#c7acfa;color:#13151a}
+#jamTools #motionLive[aria-expanded=true] small,#jamTools #toSong:enabled small{color:#2c2930}
+#jamTools #toSong:enabled{color:#181416;background:#ffbc69}
+#jamTools button:disabled{opacity:.68}
+#movePanel{display:grid;gap:6px}
+#moveSurface{border-radius:6px;background:#13111d;position:relative;touch-action:none;cursor:crosshair;user-select:none;min-height:92px;height:clamp(92px,13dvh,155px);overflow:hidden}
+#moveWave{width:100%;height:100%;display:block}
+#moveSurface span{position:absolute;color:#e3daf6;font:650 10px var(--mono);top:50%;left:5px;text-shadow:0 1px 3px #000;pointer-events:none}
+#moveSurface span:nth-of-type(2){left:50%;top:5px;transform:translateX(-50%)}
+#moveSurface span:last-child{left:auto;right:5px}
+#moveSliders{grid-template-columns:1fr 1fr}
+#moveSliders label{display:flex;align-items:center;gap:6px;font:600 11px var(--sans);min-width:0}
+#moveSliders input{width:100%;margin:0;min-width:0;height:25px;accent-color:#c6acf9}
+#moveActions{grid-template-columns:1.4fr 1.4fr .8fr}
+#moveActions button{min-height:38px;font-size:12px}
+#moveActions #moveWrite[aria-pressed=true]{background:#fc8564;color:#111}
+#moveCount{text-align:center;font:550 11px var(--mono);color:#d9c7ff}
+#arr.jamming #arVersions{display:none!important}
+#arVersions{display:flex;flex-wrap:wrap;gap:6px}
+#arVersions button{flex:1;white-space:nowrap;min-width:0}
+#arr #arVersions #hearMotion[aria-pressed=true]{background:#c7acfa;color:#16131c}
+#jamInfo details{border-top:1px solid var(--hair);padding-top:6px}
+#jamInfo summary{font-weight:650;cursor:pointer;line-height:30px}
+#jamInfo details p{margin:8px 0}
+#jamInfo #jamGuide{line-height:1.4}
+@media(min-width:850px){
+ #arVersions{grid-column:1;grid-row:7}
+ #arMixer{grid-row:8}
+ #jamTools button{min-height:59px;font-size:16px}
+}
+@media(max-width:365px){
+ #jamTools button{font-size:12px}
+ #jamTools small{font-size:10px}
+ #jamDeck #moveActions button{font-size:11px}
+ #arr #arVersions .key{font-size:11px}
+}
+
 /* Hardware mixer */
 #toolRack #midiMod{gap:10px}
 #midiMod .midiGlass{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-height:0;padding:12px 14px;background:linear-gradient(155deg,#181b21,#08090c);box-shadow:inset 0 2px 4px #0007,0 1px #ffffff26}
@@ -1857,6 +1900,21 @@ body:has(#sessionBox[open]){overflow:hidden}
         <span id="jamClock" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <span id="jamStatus" role="status"></span>
       </div>
+      <div id="movePanel" hidden>
+        <div id="moveSurface" aria-label="Move horizontally for filter and vertically for delay">
+          <canvas width="640" height="220" id="moveWave"></canvas>
+          <span>LOW PASS</span><span>DELAY ↑</span><span>HIGH PASS</span>
+        </div>
+        <div id="moveSliders">
+          <label>Filter<input id="moveFilter" type="range" min="-100" max="100" value="0"></label>
+          <label>Delay<input id="moveDelay" type="range" min="0" max="100" value="0"></label>
+        </div>
+        <div id="moveActions">
+          <button id="moveWrite" aria-pressed="false">● Loop 1 bar</button>
+          <span id="moveCount">Drag to play</span>
+          <button id="moveReset">Reset</button>
+        </div>
+      </div>
       <div id="jamPads" aria-label="Launch a section"></div>
       <div id="jamLanes" aria-label="Tracks in this section"></div>
       <div id="jamFx">
@@ -1864,6 +1922,11 @@ body:has(#sessionBox[open]){overflow:hidden}
         <button id="jamRoll" aria-pressed="false"><svg viewBox="0 0 32 16"><path d="M2 5v8m6-10v10m5-7v7m4-10v10m4-7v7m3-10v10m3-7v7m3-10v10"/></svg>Roll</button>
         <button id="jamEcho" aria-pressed="false"><svg viewBox="0 0 32 16"><path d="M2 1v14m3-12v10m5-10v10m3-8v6m5-6v6m3-5v4m5-4v4m3-3v2"/></svg>Echo</button>
         <button id="jamReverse" aria-pressed="false"><svg viewBox="0 0 32 16"><path d="M15 2 4 8l11 6zm13 0L17 8l11 6z"/></svg>Reverse</button>
+      </div>
+      <div id="jamTools">
+        <button id="rewindLive" disabled><strong>↶ Rewind</strong><small>0:00</small></button>
+        <button id="motionLive" aria-expanded="false" aria-controls="movePanel"><strong>Motion</strong><small>Open pad</small></button>
+        <button id="toSong" disabled><strong>To Song →</strong><small>0 bars</small></button>
       </div>
     </div>
     <div id="arBoard">
@@ -1873,11 +1936,22 @@ body:has(#sessionBox[open]){overflow:hidden}
   </div>
   <div id="jamInfo" hidden>
     <canvas id="jamSpectrum" width="672" height="96" role="img" aria-label="Live output spectrum"></canvas>
+    <p id="jamGuide"><b>Rewind</b> keeps up to 30 seconds of recent audio in memory. <b>To Song</b> turns your latest run into editable bars.</p>
+    <details><summary>Playing live &amp; recording moves</summary>
+    <p><b>Motion</b> opens the filter and delay pad. Drag and release, or use the sliders. Tap Loop 1 bar and move a control for 16 steps. Tap Motion again to return to the sections.</p>
+    <p><b>To Song</b> uses up to 128 bars from the current run. Sections, fills, track switches, pad hits and mixer moves follow the sixteenth-note grid. An unfinished bar rounds up. Use Rewind or Record for the exact audio.</p>
+    <p>Moves include filter, delay, feedback, reverb send, master, channel levels, pan, solos and mutes. Set your tempo before playing. Save a project to keep both arrangements.</p>
     <p><b>Tap a section</b> to switch on the next bar. Tap again to cancel. Hold repeats the section.</p>
     <p>Switch tracks for each section. Effects last one bar. <b>Record</b> saves up to four minutes of live audio.</p>
+    </details>
     <p id="jamKorg" hidden>Korg · Rewind and fast-forward cue sections. Rec captures the mix.</p>
   </div>
   <div id="jamTake" hidden><audio id="jamListen" aria-label="Listen to the live take" controls preload="none"></audio><a id="jamSave">Save live WAV ↓</a></div>
+  <div id="arVersions" hidden>
+    <button id="swapSong" class="key">Swap song</button>
+    <button id="hearMotion" class="key" aria-pressed="true">Motion on</button>
+    <button id="clearMotion" class="key">Clear moves</button>
+  </div>
   <div id="arHint">Drag a section title to move it. Tap a coloured block to mute it.</div>
   <div id="arDraft"><span>Preview · edit to keep</span><button class="key" id="arBlank">Start blank</button><button id="arKeep" class="key">Keep song</button></div>
   <div class="arEdit">
@@ -2069,6 +2143,7 @@ body:has(#sessionBox[open]){overflow:hidden}
         <div class="rackLabel">Bounce pattern <b>WAV</b></div>
         <div class="rackRow"><button class="key" id="bnc1">1 bar</button><button class="key" id="bnc2">2 bars</button><button class="key" id="bnc4">4 bars</button><button class="key" id="bnc8">8 bars</button></div>
         <div class="rackLabel">Record live audio <b>WAV</b></div>
+        <button id="samplerRewind" class="key" disabled>↶ Rewind · <span>0:00</span></button>
         <button class="sw rec" id="bCap" aria-pressed="false"><span class="led"></span><span id="bCapLbl">Capture</span></button>
       </div>
       <div id="takeView" class="surface" hidden>
@@ -2870,6 +2945,7 @@ header .modes.compact{grid-template-columns:repeat(4,minmax(0,1fr));order:1;flex
 <p>Press Play to hear a beat. Tap a pad to select it, then tap steps to add or remove hits. Rec records your playing into the pattern.</p>
 <p><b>Song</b> arranges patterns into sections. Keep the starter arrangement or start blank. Tap a track name to assign sounds, tap a block to mute it and drag a title to reorder. Play runs through once unless Loop is on. Export WAV renders the full arrangement. Save your project with the disk button.</p>
 <p><b>Song → Live</b> turns sections into performance pads. Switch on the next bar, hold a section, toggle tracks or tap Roll, Echo or Reverse for a bar. Live changes reset when you return to Arrange. Record captures your performance as a stereo WAV, including mixer changes and pad hits. Save the take before closing. On nanoKONTROL2, rewind and fast-forward cue sections and Rec toggles live recording.</p>
+<p><b>Song → Live → Rewind</b> saves up to 30 seconds of the recent mix in Export. Also available in Sampler → Export. Rewind listens only to the instrument output in memory and clears on project change or reload. Use Motion to loop a gesture, or To Song to edit the last performance. Swap song switches between two arrangements sharing the same samples and patterns. Clear moves removes mixer automation from the selected section. Motion off temporarily bypasses mixer moves during playback and export.</p>
 <p><b>Flip · Remix a song</b> sits between Sampler and DJ. Tap Play to try the demo, or Load song to open your own audio. Mute parts and drag the waves for effects. Tap Sampler to return to your pads. Switching modes pauses playback.</p>
 <p>Use the half-circle switch for graphite or silver. Open DJ and slide across the records to mix. Tap a track name to load a loop, file or pad. Choose + Pattern to copy a beat from the sequencer. Drag vertically to filter the sound.</p>
 <p>Choose an empty bank for new sounds. Import a file, record a mic or use ROM for raw PCM. Spotify opens a separate listening session.</p>
@@ -2952,11 +3028,13 @@ function makeFX(ctx, dest, fx, bpmNow){
   const out = ctx.createGain(); out.gain.value = fx.level;
 
   input.connect(drive); drive.connect(trim); trim.connect(filter);
-  filter.connect(dry); dry.connect(out);
-  filter.connect(dsend); dsend.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(out);
-  filter.connect(rsend); rsend.connect(rev); rev.connect(out);
+  const high=ctx.createBiquadFilter();high.type="highpass";high.frequency.value=0;
+  filter.connect(high);
+  high.connect(dry); dry.connect(out);
+  high.connect(dsend); dsend.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(out);
+  high.connect(rsend); rsend.connect(rev); rev.connect(out);
   out.connect(dest);
-  return {input, drive, trim, filter, delay, fb, dsend, rsend, rev, out};
+  return {input, drive, trim, filter, high, delay, fb, dsend, rsend, rev, out};
 }
 var fMode = "sweep";     /* sweep | band | notch | peak */
 function applyFilter(node, v){
@@ -3014,6 +3092,7 @@ function audio(){
   if(AC.state === "suspended" && !$("#spotifyBox").open) AC.resume();
   wakePortrait?.();
   if(arranger?.jamming)arranger.watchScope();
+  if(arranger && AC.createScriptProcessor && !capNode)ensureCapture(AC);
   return AC;
 }
 function pushFX(){
@@ -3069,7 +3148,7 @@ function schedVoice(ctx, dest, pad, t, opts){
   if(opts.max) real = Math.min(real, opts.max);
 
   const g = ctx.createGain();
-  const realtime=ctx===AC && !opts.offline;
+  const realtime=!!opts.channel || (ctx===AC && !opts.offline);
   const peak = (realtime?1:pad.level) * (opts.velocity == null ? 1 : opts.velocity);
   const att  = Math.min(pad.attack, real*0.5);
   g.gain.setValueAtTime(0.0001, t);
@@ -3098,12 +3177,12 @@ function schedVoice(ctx, dest, pad, t, opts){
   // Keep the envelope separate from the live fader, including for held loops.
   let levelNode=null,panner=null,tail=g;
   if(realtime){
-    levelNode=ctx.createGain();levelNode.gain.value=pad.level;
+    levelNode=ctx.createGain();levelNode.gain.value=opts.channel?.gain??pad.level;
     g.connect(levelNode);tail=levelNode;
   }
   if((realtime || pad.pan) && ctx.createStereoPanner){
     panner=ctx.createStereoPanner();
-    panner.pan.value=Math.max(-1,Math.min(1,pad.pan||0));
+    panner.pan.value=Math.max(-1,Math.min(1,opts.channel?.pan??(pad.pan||0)));
     tail.connect(panner);tail=panner;
   }
   tail.connect(dest);
@@ -3129,6 +3208,7 @@ function trigger(p, when, opts){
   if(!pad.buffer || $("#spotifyBox").open || $("#djBox").open || $("#flipBox").open) return;
   const ctx = audio();
   const t = when || ctx.currentTime;
+  if(arranger?.jamming && !when && !opts.audition)arranger.livePad(p,opts.velocity,t);
   if(takeRec && !opts.audition && !opts.fromTake) takeCapture(p, t, opts);
   if(lpRecording && !opts.audition && !opts.fromLoop) lpCapture(p, t, opts);
   if(pad.mono || opts.audition) stopPad(p, t);
@@ -4539,7 +4619,7 @@ function paintChain(){
     b.addEventListener("dblclick", () => { chain.splice(k,1); paintChain(); });
     row.appendChild(b);
   });
-  const total = chain.reduce((n,it) => n + it.reps*((slots[it.slot] && slots[it.slot].bars) || patBars), 0);
+  const total = chain.reduce((n,it) => n + it.reps*(it.bar!=null?1:((slots[it.slot] && slots[it.slot].bars) || patBars)), 0);
   const t = document.createElement("span");
   t.className = "silk"; t.style.opacity = ".6";
   t.textContent = total + " bars";
@@ -5344,12 +5424,12 @@ function addTake(name, blob){
 
 /* live capture straight to PCM so takes come out as WAV, not webm */
 let capNode = null, capSink = null, capL = [], capR = [], capturing = false;
-function startCapture(){
-  const ctx = audio();
+function ensureCapture(ctx){
   if(!capNode){
     capNode = ctx.createScriptProcessor(4096, 2, 2);
     capSink = ctx.createGain(); capSink.gain.value = 0;
     capNode.onaudioprocess = e => {
+      arranger?.rewindChunk(e.inputBuffer);
       if(!capturing) return;
       capL.push(new Float32Array(e.inputBuffer.getChannelData(0)));
       capR.push(new Float32Array(e.inputBuffer.getChannelData(1)));
@@ -5357,6 +5437,9 @@ function startCapture(){
     fxOut.connect(capNode);
     capNode.connect(capSink); capSink.connect(ctx.destination);
   }
+}
+function startCapture(){
+  ensureCapture(audio());
   capL = []; capR = []; capturing = true;
   $("#bCap").setAttribute("aria-pressed","true"); $("#bCapLbl").textContent = "Stop capture";
 }
@@ -7333,7 +7416,7 @@ async function rebuildPads(data,preview=false){
 async function loadProject(data,prepared){
   audio();
   const {rebuilt,lost}=prepared || await rebuildPads(data);
-  stopAll(); stop(); audio();
+  stopAll(); stop(); audio(); arranger.resetRewind();
   setBars([1,2,4,8].indexOf(data.bars) > -1 ? data.bars : 1);
   bpm = data.bpm || 90; $("#bpm").value = bpm; $("#vBpm").textContent = bpm+" bpm";
   swing = data.swing || 0; $("#swing").value = swing; $("#vSwing").textContent = swing+"%";
@@ -7366,7 +7449,7 @@ async function loadProject(data,prepared){
     curSlot = Math.min(NSLOT-1, Math.max(0, data.curSlot|0));
   }else {slots=new Array(NSLOT).fill(null);curSlot=0;}
   chain=arranger.readChain(data.chain);
-  songLayout=data.songLayout?{kit:!!data.songLayout.kit,routes:{...data.songLayout.routes}}:null;
+  songLayout=data.songLayout?{kit:!!data.songLayout.kit,routes:{...data.songLayout.routes},alternate:arranger.readAlternate(data.songLayout.alternate)}:null;
   if(data.sc){
     scOn = !!data.sc.on;
     scSource = data.sc.source == null ? -1 : data.sc.source|0;
@@ -10611,8 +10694,7 @@ var arranger=(()=>{
   let historyStack=[],active=false,loop=false,finishing=false,token=0,drag=null,rendering=false,revision=0;
   let focusStep=0,current=-1,follow=true;
   const note=s=>$("#arNote").textContent=s;
-  const clean=it=>({slot:it.slot,reps:Math.max(1,Math.min(8,it.reps|0)),
-    label:labels.includes(it.label)?it.label:"Section",mask:Number.isInteger(it.mask)?it.mask&15:15});
+  const clean=readItem;
   const readChain=items=>Array.isArray(items)?items.filter(it=>it && Number.isInteger(it.slot) && it.slot>=0 && it.slot<8).map(clean):[];
   const drumOnly=()=>pads.some(p=>p.buffer) && pads.every(p=>!p.buffer || p.drum);
   const copyLayout=l=>({kit:!!l.kit,routes:{...l.routes}});
@@ -10638,7 +10720,7 @@ var arranger=(()=>{
     const patterns=Array.from({length:8},(_,i)=>slot(i));
     length=0;
     grid=list.map(it=>{
-      const sl=patterns[it.slot],size=bars(sl)*16,begin=length;
+      const sl=barSlice(patterns[it.slot],it.bar),size=bars(sl)*16,begin=length;
       length+=size*it.reps;
       return {it,sl,size,begin,end:length};
     });
@@ -10657,6 +10739,7 @@ var arranger=(()=>{
   function initialise(){
     if(jamming)setupLive(false);
     $("#jamTake").hidden=true;$("#jamListen").pause();$("#jamListen").removeAttribute("src");
+    resetPerformance();motionOn=true;alternate=readAlternate(songLayout?.alternate);
     preview=!chain.length && !songLayout;
     if(!songLayout)layout={kit:drumOnly(),routes:{}};
     else layout=copyLayout(songLayout);
@@ -10671,12 +10754,12 @@ var arranger=(()=>{
     $("#arDownload").removeAttribute("href");note("");
   }
   function remember(){
-    historyStack.push({items:list.map(clean),layout:copyLayout(layout),chosen,preview});
+    historyStack.push({items:list.map(clean),layout:copyLayout(layout),chosen,preview,alternate,motionOn});
     if(historyStack.length>40)historyStack.shift();
   }
   function persist(){
     chain=preview?[]:list.map(clean);
-    songLayout=preview?null:copyLayout(layout);
+    songLayout=preview?null:{...copyLayout(layout),alternate};
     paintChain();queueDraft();resetFile();
   }
   function edit(fn,live=false){
@@ -10687,7 +10770,9 @@ var arranger=(()=>{
     persist();draw();
     if(!live)reveal(chosen);
   }
-  function changeEntry(prop,value){if(list[chosen])edit(()=>{list[chosen][prop]=value;});}
+  function changeEntry(prop,value){
+    if(list[chosen])edit(()=>{list[chosen][prop]=value;if(prop==="slot")delete list[chosen].bar;});
+  }
   function move(a,b){
     if(a===b || b<0 || b>=list.length)return;
     edit(()=>{list.splice(b,0,...list.splice(a,1));chosen=b;});
@@ -10733,7 +10818,7 @@ var arranger=(()=>{
     $("#arLeft").disabled=chosen<=0;
     $("#arRight").disabled=chosen>=list.length-1;
     for(const id of ["arCopy","arRemove","arEdit","arName","arPattern","arRep","arFrom"])$("#"+id).disabled=!it;
-    $("#arUndo").disabled=!historyStack.length;
+    showVersions();$("#arUndo").disabled=!historyStack.length;
     $("#arExport").disabled=!it||rendering;
     jamSwitch.disabled=!it||rendering;
     $("#arDraft").hidden=!preview;
@@ -10771,7 +10856,13 @@ var arranger=(()=>{
     const cv=document.createElement("canvas");cv.width=Math.max(320,size*it.reps*2);cv.height=70;
     const c=cv.getContext("2d"),dx=cv.width/(size*it.reps);
     const rows=[];
-    sl?.steps.forEach((v,j)=>{if(groups[j]===g && pads[j].buffer && v.slice(0,size).some(Boolean))rows.push(v);});
+    sl?.steps.forEach((v,j)=>{
+      if(groups[j]!==g || !pads[j].buffer)return;
+      const row=v.slice(0,size);
+      if(it.gates)for(let k=0;k<size;k++)if(!((it.gates[k%16]??15)&(1<<g)))row[k]=0;
+      for(const [k,p,vel] of it.taps||[])if(p===j)row[k]=vel;
+      if(row.some(Boolean))rows.push(row);
+    });
     b.classList.toggle("blank",!rows.length);
     c.fillStyle="#10151b";
     const dy=60/Math.max(1,rows.length);
@@ -10834,7 +10925,7 @@ var arranger=(()=>{
       const el=document.createElement("div");el.className="arBlock";
       el.style.cssText="--col:"+col+";--w:"+Math.min(235,82+16*(n-1))+"px";
       const head=button("arTab",it.label);
-      const caption=document.createElement("small");caption.textContent=SLOTNAME[it.slot]+" · "+n+(n===1?" bar":" bars");
+      const caption=document.createElement("small");caption.textContent=SLOTNAME[it.slot]+(it.bar==null?"":"."+(it.bar+1))+" · "+n+(n===1?" bar":" bars")+(it.moves?" ∿":"");
       head.append(caption);el.append(head);wireDrag(head,i);
       for(let g=0;g<4;g++)el.append(cell(s,i,g));
       el.append(document.createElement("i"));blocks.append(el);
@@ -10883,7 +10974,7 @@ var arranger=(()=>{
     if(!historyStack.length)return;
     if(playing)stop();
     const st=historyStack.pop();list=st.items;layout=st.layout;chosen=st.chosen;preview=st.preview;
-    cursor=focusStep=0;persist();draw();reveal(chosen);
+    alternate=st.alternate;motionOn=st.motionOn;cursor=focusStep=0;persist();draw();reveal(chosen);
   };
   $("#arFrom").onclick=()=>{seek(chosen);if(!playing)play();};
   $("#arEdit").onclick=()=>{
@@ -10892,12 +10983,12 @@ var arranger=(()=>{
     leave();gotoSlot(slotNo);$(".sequence").scrollIntoView({block:"center"});
   };
   // Live scheduling and offline rendering use the same event selection.
-  function events(s,n,emit,mask=s.it.mask){
+  function events(s,n,emit,mask=s.it.mask,allowed=audible){
     if(!s.sl)return;
     const i=(n-s.begin)%s.size;
     for(let j=0;j<pads.length;j++){
       const v=s.sl.steps[j]?.[i];
-      if(v && pads[j].buffer && (mask & (1<<groups[j])) && audible(j)){
+      if(v && pads[j].buffer && (mask & (1<<groups[j])) && allowed(j)){
         emit(j,{velocity:v,max:s.sl.lens?.[j]?.[i]});
       }
     }
@@ -10905,6 +10996,7 @@ var arranger=(()=>{
   function start(){
     if(!length){note("Add a section to play.");return false;}
     if(cursor>=length)cursor=0;
+    if(jamming && !resuming)beginPass();resuming=false;
     follow=true;finishing=false;token++;
     $("#jamListen").pause();
     if(preview && !jamming)note("Preview · Keep song saves this arrangement.");
@@ -10912,7 +11004,10 @@ var arranger=(()=>{
   }
   function halted(pause){
     token++;finishing=false;
+    releaseMix();
     if(jamming){
+      trimLookahead();resuming=pause;tailUntil=AC?AC.currentTime+.18:0;
+      if(writing)clearCycle();
       pending=-1;effect="";remaining=0;
       if(!pause)held=false;
       finishTake();
@@ -10940,14 +11035,12 @@ var arranger=(()=>{
       const n=cursor++,s=grid.find(x=>x.end>n),sd=stepDur();
       const when=nextTime+(n%2?sd*swing/100:0);
       if(!n)zeroAt=nextTime;
-      const mask=jamming?liveMasks[grid.indexOf(s)]:s.it.mask;
-      if(n===s.begin){
-        for(let j=0;j<pads.length;j++)if(pads[j].loop || !(mask&(1<<groups[j])))stopPad(j,nextTime);
+      const plan=performStep(s,n,when);
+      if(n===s.begin || n===0 || plan.mask!==lastMask){
+        for(let j=0;j<pads.length;j++)if((n===s.begin && pads[j].loop) || !(plan.mask&(1<<groups[j])))stopPad(j,nextTime);
       }
-      if(jamming && effect){
-        liveEvents(s,n,when,mask);
-        if(!--remaining)effect="";
-      }else events(s,n,(j,o)=>trigger(j,when,o),mask);
+      lastMask=plan.mask;
+      stepEvents(s,n,plan,when,live,null,(j,o)=>trigger(j,when,o));
       if(clickOn && n%4===0)clickAt(nextTime,n%16===0);
       setTimeout(()=>{
         if(token!==id)return;
@@ -10972,6 +11065,7 @@ var arranger=(()=>{
       const rendered=await renderOffline(total,oc=>{
         const fx=makeFX(oc,oc.destination,FX,bpm),bus=oc.createGain(),voices=new Map();
         bus.connect(fx.input);
+        let last=15;
         for(const s of grid){
           for(const [j,activeVoices] of voices){
             if(pads[j].loop || !(s.it.mask&(1<<groups[j]))){
@@ -10981,7 +11075,15 @@ var arranger=(()=>{
           }
           for(let n=s.begin;n<s.end;n++){
             const t=(n+(n%2?swing/100:0))*sd;
-            events(s,n,(j,o)=>{
+            const plan=performStep(s,n,t);
+            if(last!==plan.mask){
+              for(const [j,arr] of voices)if(!(plan.mask&(1<<groups[j]))){
+                for(const v of arr)if(v.looping || v.t+v.real>t)cutVoice(v,t);
+                voices.delete(j);
+              }
+            }
+            last=plan.mask;
+            stepEvents(s,n,plan,t,fx,voices,(j,o)=>{
               const pad=pads[j],duck=scOn && j===scSource;
               if(duck){
                 const gain=bus.gain;
@@ -11036,7 +11138,7 @@ var arranger=(()=>{
   }
   function leave(){
     if(!active)return;
-    silence();if(jamming)setupLive(false);active=false;root.hidden=true;
+    silence();if(jamming)setupLive(false);resetPerformance();active=false;root.hidden=true;
     $("#tool4").append(mixer);
     $(".machine").classList.remove("arranging");
     activate(mode,false);activate(home,true);
@@ -11109,7 +11211,8 @@ var arranger=(()=>{
   }
   function setupLive(on){
     if(on && (!length || rendering))return;
-    if(!on){finishTake();disconnectScope();$("#jamListen").pause();}
+    if(!on){trimLookahead();finishTake();disconnectScope();$("#jamListen").pause();clearCycle();closeSurface();resuming=false;}
+    else if(playing)beginPass();
     jamming=on;pending=lastLit=previousCue=-1;held=false;effect="";remaining=0;
     root.classList.toggle("jamming",on);
     jamSwitch.textContent=on?"Arrange":"Live";
@@ -11124,7 +11227,7 @@ var arranger=(()=>{
       if(grid[current])reveal(current);
       return;
     }
-    mountScope();watchScope();
+    mountScope();watchScope();if(AC?.createScriptProcessor)ensureCapture(AC);
     $("#arNote").textContent="";
     liveMasks=list.map(it=>it.mask);
     laneButtons.forEach((b,g)=>b.textContent=names()[g]);
@@ -11154,12 +11257,12 @@ var arranger=(()=>{
       if(ended)cursor=ended.begin;
     }
   }
-  function liveEvents(s,n,when,mask){
+  function liveEvents(s,n,mask,kind,allowed,send){
     const sl=s.sl,k=(n-s.begin)%s.size;
     if(!sl)return;
-    const enabled=j=>pads[j].buffer && (mask&(1<<groups[j])) && audible(j);
+    const enabled=j=>pads[j].buffer && (mask&(1<<groups[j])) && allowed(j);
     let roll=-1,best=0;
-    if(effect==="Roll"){
+    if(kind==="Roll"){
       for(let j=0;j<pads.length;j++){
         const pad=pads[j];
         if(!enabled(j) || pad.loop || !sl.steps[j]?.slice(0,s.size).some(Boolean))continue;
@@ -11170,14 +11273,14 @@ var arranger=(()=>{
     for(let j=0;j<pads.length;j++){
       const row=sl.steps[j];if(!row || !enabled(j))continue;
       let v=row[k],from=k;
-      if(effect==="Echo" && !pads[j].loop){
+      if(kind==="Echo" && !pads[j].loop){
         for(const lag of [3,6]){
           const prior=(k+s.size-lag)%s.size,gain=row[prior]*(lag===3?.54:.27);
           if(gain>v){v=gain;from=prior;}
         }
       }
       if(j===roll)v=Math.max(v||0,k%4===0?.97:k%2?.42:.67);
-      if(v)trigger(j,when,{velocity:v,revFlip:effect==="Reverse" && !pads[j].loop,
+      if(v)send(j,{velocity:v,revFlip:kind==="Reverse" && !pads[j].loop,
         max:j===roll?stepDur()*.96:sl.lens?.[j]?.[from]});
     }
   }
@@ -11190,9 +11293,7 @@ var arranger=(()=>{
     try{stopCapture("crate-live-"+stamp()+".wav");}
     catch{capL=[];capR=[];note("Couldn’t save this take. Try a shorter performance.");return;}
     if(takes[0]===previous){note("No audio yet. Try a longer take.");return;}
-    const t=takes[0],save=$("#jamSave");
-    $("#jamListen").src=save.href=t.url;save.download=t.name;
-    $("#jamTake").hidden=false;
+    showTake(takes[0]);
     note("Live take ready. Save it before leaving the app.");
   }
   jamRec.onclick=()=>{
@@ -11276,8 +11377,380 @@ var arranger=(()=>{
     cancelAnimationFrame(scopeFrame);scopeFrame=0;
     if(meter){fxOut.disconnect(meter);meter=null;}
   }
+  let lastMask=15;
+  // Keep the most recent stereo output in memory only. Silence after Stop
+  // must not replace a performance while the player decides what to keep.
+  const rewind=$("#rewindLive"),toSong=$("#toSong"),motionLive=$("#motionLive");
+  let ring=[],frames=0,tailUntil=0;
+  const samplerRewind=$("#samplerRewind");
+  function resetRewind(){ring=[];frames=tailUntil=0;showBuffer();}
+  function showBuffer(){
+    const sec=frames?Math.min(30,Math.ceil(frames/AC.sampleRate)):0;
+    rewind.disabled=samplerRewind.disabled=!sec;
+    const label=fmt(sec);
+    if(rewind.lastElementChild.textContent!==label){
+      rewind.lastElementChild.textContent=label;
+      samplerRewind.lastElementChild.textContent=label;
+    }
+  }
+  function rewindChunk(buf){
+    if(!playing && AC.currentTime>tailUntil){
+      const samples=buf.getChannelData(0),right=buf.getChannelData(1);
+      let audible=false;
+      for(let i=0;i<buf.length;i+=8)if(Math.abs(samples[i])>.0001 || Math.abs(right[i])>.0001){audible=true;break;}
+      if(!audible)return;
+      tailUntil=AC.currentTime+.35;
+    }
+    const block=[new Float32Array(buf.getChannelData(0)),new Float32Array(buf.getChannelData(1))];
+    ring.push(block);frames+=buf.length;
+    while(frames-ring[0][0].length>=AC.sampleRate*30)frames-=ring.shift()[0].length;
+    showBuffer();
+  }
+  function livePad(j,velocity,t){
+    if(!jamming)return;
+    tailUntil=Math.max(tailUntil,t+.3);
+    if(!playing)return;
+    const row=pass.findLast(r=>r.times[0]<=t)||pass.at(-1);
+    if(!row)return;
+    const step=row.times.reduce((best,a,k)=>Math.abs(a-t)<Math.abs(row.times[best]-t)?k:best,row.times.length-1);
+    row.taps.push([step,j,velocity??1]);
+  }
+  function showTake(t){
+    const save=$("#jamSave");
+    $("#jamListen").src=save.href=t.url;save.download=t.name;
+    $("#jamTake").hidden=false;
+  }
+  samplerRewind.onclick=rewind.onclick=()=>{
+    if(!frames)return;
+    const count=Math.min(AC.sampleRate*30,frames);
+    const buf=AC.createBuffer(2,count,AC.sampleRate);
+    let at=count-frames;
+    for(const block of ring){
+      const offset=Math.max(0,-at);
+      for(let c=0;c<2;c++)buf.getChannelData(c).set(block[c].subarray(offset),Math.max(0,at));
+      at+=block[0].length;
+    }
+    addTake("crate-rewind-"+stamp()+".wav",encodeWav(buf));
+    if(!jamming){takesEl.scrollIntoView({block:"nearest"});return;}
+    showTake(takes[0]);
+    note("Rewind saved in Export. Download the WAV to keep it.");
+    $("#jamTake").scrollIntoView({block:"nearest"});
+  };
+  // Each performance bar references its source pattern. Automation lives on
+  // the bar so copying, moving or repeating it also moves the gestures.
+  const ranges={filt:[-100,100],dly:[0,100],rev:[0,100],level:[0,1],fb:[0,.85]};
+  const mixKeys=Object.keys(ranges);
+  const props={v:"level",p:"pan",m:"mute",s:"solo"};
+  function readItem(it){
+    const row={slot:it.slot,reps:Math.max(1,Math.min(8,it.reps|0)),
+      label:labels.includes(it.label)?it.label:"Section",mask:Number.isInteger(it.mask)?it.mask&15:15};
+    if(Number.isInteger(it.bar) && it.bar>=0 && it.bar<8)row.bar=it.bar;
+    if(Array.isArray(it.gates))row.gates=it.gates.slice(0,16).map(n=>n&15);
+    if(Array.isArray(it.fills))row.fills=it.fills.slice(0,16).map(s=>effects.includes(s)?s:"");
+    if(Array.isArray(it.taps))row.taps=it.taps.slice(0,256).filter(a=>Array.isArray(a) &&
+      Number.isInteger(a[0]) && a[0]>=0 && a[0]<16 && Number.isInteger(a[1]) && a[1]>=0 && a[1]<NPADS && Number.isFinite(a[2]))
+      .map(([k,j,v])=>[k,j,Math.max(0,Math.min(v,1))]);
+    if(it.moves && typeof it.moves==="object"){
+      const moves={};
+      for(const [key,values] of Object.entries(it.moves)){
+        const bounds=mixKeys.includes(key)?ranges[key]:
+          /^[vpms]\d{1,2}$/.test(key) && +key.slice(1)<NPADS?[key[0]==="p"?-1:0,1]:null;
+        if(!bounds || !Array.isArray(values) || values.length!==16 || !values.every(Number.isFinite))continue;
+        moves[key]=values.map(v=>Math.max(bounds[0],Math.min(bounds[1],v)));
+      }
+      if(Object.keys(moves).length)row.moves=moves;
+    }
+    return row;
+  }
+  function barSlice(sl,i){
+    if(!sl || i==null)return sl;
+    const start=16*(i%bars(sl));
+    return {bars:1,steps:sl.steps.map(a=>a.slice(start,start+16)),
+      lens:sl.lens?.map(a=>Array.from({length:16},(_,k)=>a?.[start+k]))};
+  }
+  let pass=[],resuming=false,alternate=null,motionOn=true;
+  let writing=null,cycle=null,cycleIndex=0,previousRaw=null,touched=new Set();
+  function sampleMix(){
+    const out={};
+    for(const key of mixKeys)out[key]=FX[key];
+    pads.forEach((pad,i)=>{
+      if(pad.buffer)for(const [prefix,key] of Object.entries(props))out[prefix+i]=+pad[key];
+    });
+    return out;
+  }
+  function changed(states){
+    const keys=Object.keys(states[0]),out={};
+    for(const key of keys){
+      if(states.some(st=>st[key]!==states[0][key]))out[key]=states.map(st=>st[key]);
+    }
+    return out;
+  }
+  function showPass(){
+    toSong.disabled=!pass.length;
+    toSong.lastElementChild.textContent=pass.length+(pass.length===1?" bar":" bars");
+  }
+  function beginPass(){
+    pass=[];showPass();previousRaw=sampleMix();touched.clear();resuming=false;
+  }
+  function captureStep(s,n,when,mask,kind,state){
+    const k=n%16;
+    let row=pass.at(-1);
+    if(!row || k===0 || row.source.it!==s.it){
+      row={source:s,bar:Math.floor((n-s.begin)%s.size/16),masks:[],fills:[],times:[],states:[],taps:[]};
+      pass.push(row);if(pass.length>128)pass.shift();showPass();
+    }
+    while(row.states.length<k){
+      row.states.push(state);row.fills.push("");row.masks.push(mask);row.times.push(when-(k-row.times.length)*stepDur());
+    }
+    row.masks[k]=mask;row.fills[k]=kind;row.times[k]=when;row.states[k]=state;
+  }
+  function trimLookahead(){
+    if(!pass.length || !AC)return;
+    const time=AC.currentTime+.004;
+    while(pass.length>1 && pass.at(-1).times[0]>time && !pass.at(-1).taps.length)pass.pop();
+    const row=pass.at(-1);
+    while(row.times.length>1 && row.times.at(-1)>time && !row.taps.some(x=>x[0]===row.times.length-1)){
+      row.times.pop();row.states.pop();row.fills.pop();row.masks.pop();
+    }
+    showPass();
+  }
+  function convert(){
+    if(!pass.length)return;
+    if(playing)stop();
+    const recorded=changed(pass.flatMap(row=>row.states));
+    const items=[];
+    for(const row of pass){
+      const {slot,label}=row.source.it;
+      const item={slot,label,reps:1,mask:row.masks.reduce((a,b)=>a|b,0)};
+      if(row.source.size>16 || row.source.it.bar!=null)item.bar=row.source.it.bar??row.bar;
+      if(row.masks.some(mask=>mask!==item.mask)){
+        // A lane switched off for the entire bar remains editable in Arrange.
+        item.gates=Array.from({length:16},(_,k)=>(row.masks[k]??row.masks.at(-1)) | (15^item.mask));
+      }
+      if(row.fills.some(Boolean))item.fills=row.fills.slice();
+      if(row.taps.length){
+        item.taps=row.taps;
+        for(const [,j] of row.taps)item.mask|=1<<groups[j];
+        const extra=item.mask & ~row.masks.reduce((a,b)=>a|b,0);
+        if(extra)item.gates=(item.gates || Array(16).fill(15)).map(g=>g&~extra);
+      }
+      if(Object.keys(recorded).length){
+        item.moves={};
+        for(const key of Object.keys(recorded))item.moves[key]=Array.from({length:16},(_,k)=>(row.states[k]||row.states.at(-1))[key]);
+      }
+      const last=items.at(-1);
+      const simple=x=>x && x.bar==null && !x.gates && !x.moves && !x.taps && !x.fills;
+      if(simple(item) && simple(last) && item.slot===last.slot && item.mask===last.mask && item.label===last.label && last.reps<8)last.reps++;
+      else items.push(item);
+    }
+    setupLive(false);
+    edit(()=>{
+      alternate={items:list.map(clean),kit:layout.kit,routes:{...layout.routes}};
+      list=items.map(clean);chosen=0;motionOn=true;
+    });
+    pass=[];showPass();
+    note("Jam arranged. Switch back with Swap song. Save the project to keep both versions.");
+    window.scrollTo(0,0);
+  }
+  toSong.onclick=convert;
+  function resetPerformance(){
+    beginPass();previousRaw=null;
+    clearCycle();closeSurface();
+  }
+  function readAlternate(a){
+    if(!a || !Array.isArray(a.items))return null;
+    return {items:readChain(a.items),kit:!!a.kit,routes:{...a.routes}};
+  }
+  $("#swapSong").onclick=()=>{
+    if(!alternate)return;
+    edit(()=>{
+      const old=alternate;
+      alternate={items:list.map(clean),kit:layout.kit,routes:{...layout.routes}};
+      list=old.items.map(clean);layout=copyLayout(old);chosen=0;
+    });
+    beginPass();note("Swapped arrangements. Both share the same patterns and sounds.");
+  };
+  $("#hearMotion").onclick=()=>{
+    if(playing)stop();
+    motionOn=!motionOn;field();resetFile();
+    note(motionOn?"Motion plays with your song.":"Motion bypassed for playback and export.");
+  };
+  $("#clearMotion").onclick=()=>edit(()=>{delete list[chosen].moves;});
+  function showVersions(){
+    const any=list.some(it=>it.moves);
+    $("#arVersions").hidden=!any && !alternate;
+    $("#swapSong").hidden=!alternate;
+    $("#hearMotion").hidden=$("#clearMotion").hidden=!any;
+    $("#hearMotion").setAttribute("aria-pressed",motionOn);
+    $("#hearMotion").textContent=motionOn?"Motion on":"Motion off";
+    $("#clearMotion").disabled=!list[chosen]?.moves;
+  }
+  function moveAt(moves,k){
+    const state={};
+    for(const key in moves)state[key]=moves[key][k];
+    return state;
+  }
+  function performStep(s,n,when){
+    const k=n%16,index=grid.indexOf(s);
+    let mix=motionOn?moveAt(s.it.moves,k):{};
+    const mask=(jamming?liveMasks[index]:s.it.mask)&(s.it.gates?.[k]??15);
+    const kind=(jamming && effect) || s.it.fills?.[k] || "";
+    if(jamming){
+      const raw=sampleMix();
+      if(previousRaw)for(const key in raw)if(raw[key]!==previousRaw[key])touched.add(key);
+      previousRaw=raw;
+      for(const key of touched)delete mix[key];
+      if(cycle){
+        Object.assign(mix,moveAt(cycle,cycleIndex));cycleIndex=(cycleIndex+1)%16;
+      }
+      const state={...raw,...mix};
+      if(writing){
+        writing.push(state);
+        if(writing.length===16){
+          cycle=changed(writing);writing=null;cycleIndex=0;
+          if(!Object.keys(cycle).length)cycle=null;
+          else if(movePointer!==null)lockedPointer=movePointer;
+        }
+      }
+      captureStep(s,n,when,mask,kind,state);
+      if(!$("#movePanel").hidden || cycle || writing)paintMove(state);
+      if(effect && !--remaining)effect="";
+    }
+    return {mix,mask,kind};
+  }
+  const movePad=$("#moveSurface"),moveWave=$("#moveWave"),moveWrite=$("#moveWrite");
+  const moveFilter=$("#moveFilter"),moveDelay=$("#moveDelay");
+  let movePointer=null,lockedPointer=null,rest=null;
+  function paintMove(state=FX){
+    const label=writing?"Writing "+writing.length+"/16":cycle?"Looping "+(cycleIndex||16)+"/16":"Drag to play";
+    $("#moveCount").textContent=label;
+    moveWrite.textContent=cycle?"Stop loop":writing?"Cancel":"● Loop 1 bar";
+    moveWrite.setAttribute("aria-pressed",!!(cycle||writing));
+    motionLive.lastElementChild.textContent=writing?"Writing":cycle?"Looping":$("#movePanel").hidden?"Open pad":"Sections";
+    if($("#movePanel").hidden)return;
+    moveFilter.value=state.filt;moveDelay.value=state.dly;
+    const c=moveWave.getContext("2d");
+    c.clearRect(0,0,640,220);
+    c.fillStyle="#615475";
+    for(let x=0;x<=640;x+=20)for(let y=10;y<=220;y+=20)c.fillRect(x,y,2,2);
+    const x=(state.filt+100)*3.2,y=210-state.dly*2;
+    c.lineWidth=2;c.strokeStyle="#cd9bff66";c.beginPath();
+    c.moveTo(x,0);c.lineTo(x,220);c.moveTo(0,y);c.lineTo(640,y);c.stroke();
+    if(cycle || writing){
+      c.strokeStyle="#d3b3ff";c.lineWidth=4;c.beginPath();
+      for(let i=0;i<(cycle?16:writing.length);i++){
+        const frame=cycle?{...FX,...moveAt(cycle,i)}:writing[i];
+        c.lineTo((frame.filt+100)*3.2,210-frame.dly*2);
+      }
+      c.stroke();
+    }
+    c.fillStyle="#dfc5ff";c.beginPath();c.arc(x,y,13,0,2*Math.PI);c.fill();
+  }
+  function clearCycle(){
+    cycle=null;writing=null;cycleIndex=0;paintMove();
+  }
+  function gesture(filt,dly){
+    if(cycle)clearCycle();
+    change($("#fFilt"),Math.round(filt));change($("#fDly"),Math.round(dly));
+    paintMove();
+  }
+  function lift(){
+    if(!rest)return;
+    const v=rest;rest=null;movePointer=lockedPointer=null;
+    change($("#fFilt"),v.filt);change($("#fDly"),v.dly);paintMove();
+  }
+  function closeSurface(){
+    lift();$("#movePanel").hidden=true;jamPads.hidden=false;motionLive.setAttribute("aria-expanded","false");paintMove();
+  }
+  motionLive.onclick=()=>{
+    if(!$("#movePanel").hidden){closeSurface();return;}
+    jamPads.hidden=true;$("#movePanel").hidden=false;
+    motionLive.setAttribute("aria-expanded","true");paintMove();
+  };
+  movePad.onpointerdown=e=>{
+    if(movePointer!==null || e.button!==0)return;
+    movePad.setPointerCapture(e.pointerId);movePointer=e.pointerId;rest={filt:FX.filt,dly:FX.dly};
+    movePad.onpointermove(e);
+  };
+  movePad.onpointermove=e=>{
+    if(e.pointerId!==movePointer || e.pointerId===lockedPointer)return;
+    const r=movePad.getBoundingClientRect();
+    gesture(200*(e.clientX-r.left)/r.width-100,100*(r.bottom-e.clientY)/r.height);
+  };
+  movePad.onlostpointercapture=movePad.onpointercancel=movePad.onpointerup=e=>{if(movePointer===e.pointerId)lift();};
+  moveFilter.oninput=moveDelay.oninput=()=>gesture(+moveFilter.value,+moveDelay.value);
+  moveWrite.onclick=()=>{
+    if(cycle || writing){clearCycle();return;}
+    writing=[];cycleIndex=0;if(!playing)play();paintMove();
+  };
+  $("#moveReset").onclick=()=>{lift();clearCycle();gesture(0,0);};
+  // Drive the same Web Audio parameters for real-time playback and the WAV.
+  function padMix(mix,j){
+    return {gain:mix["v"+j]??pads[j].level,pan:mix["p"+j]??(pads[j].pan||0)};
+  }
+  function canHear(mix){
+    const solo=pads.some((p,j)=>mix["s"+j]??p.solo);
+    return j=>!(mix["m"+j]??pads[j].mute) && (!solo || (mix["s"+j]??pads[j].solo));
+  }
+  function glide(param,v,time){param.setTargetAtTime(v,time,.008);}
+  function moveMix(fx,mix,time,voices,allowed){
+    const before=fx.lastMove||{};
+    fx.lastMove=mix;
+    if(!Object.keys(before).length && !Object.keys(mix).length)return;
+    for(const [key,param,amount] of [["dly",fx.dsend.gain,.01],["rev",fx.rsend.gain,.01],["level",fx.out.gain,1],["fb",fx.fb.gain,1]]){
+      if(key in mix || key in before)glide(param,(mix[key]??FX[key])*amount,time);
+    }
+    if("filt" in mix || "filt" in before){
+      const v=mix.filt??FX.filt;
+      if(fMode==="sweep"){
+        // Filter type isn't schedulable. Two stages permit crossing centre.
+        fx.filter.type="lowpass";
+        const lo=Math.max(0,-v/100),hi=Math.max(0,v/100);
+        glide(fx.filter.frequency,20000*Math.pow(.01,lo),time);
+        glide(fx.filter.Q,lo?1+6*lo:0,time);
+        glide(fx.high.frequency,hi?20*Math.pow(125,hi):0,time);
+        glide(fx.high.Q,hi?1+5*hi:0,time);
+      }else glide(fx.filter.frequency,90*Math.pow(100,(v+100)/200),time);
+    }
+    for(let j=0;j<pads.length;j++){
+      const vs=voices?voices.get(j):pads[j].voices;
+      if(!vs?.length)continue;
+      if(!allowed(j)){
+        if(voices){for(const v of vs)if(v.looping || v.t+v.real>time)cutVoice(v,time);voices.delete(j);}
+        else stopPad(j,time);
+        continue;
+      }
+      const m=padMix(mix,j);
+      for(const v of vs){
+        if(!v.looping && v.t+v.real<time)continue;
+        if(v.levelNode)glide(v.levelNode.gain,m.gain,time);
+        if(v.panner)glide(v.panner.pan,m.pan,time);
+      }
+    }
+  }
+  function releaseMix(){
+    if(!live?.lastMove)return;
+    live.lastMove=null;
+    for(const p of [live.dsend.gain,live.rsend.gain,live.fb.gain,live.out.gain,live.filter.frequency,live.filter.Q,live.high.frequency,live.high.Q]){
+      p.cancelScheduledValues(0);
+    }
+    live.high.frequency.value=0;pushFX();
+  }
+  function stepEvents(s,n,plan,t,fx,voices,emit){
+    const {mask,kind,mix}=plan,allowed=canHear(mix);
+    moveMix(fx,mix,t,voices,allowed);
+    const k=n%16;
+    const playHit=(j,o)=>emit(j,{...o,channel:padMix(mix,j)});
+    // A manually struck pad may fall just before a solo is released when
+    // snapped to the grid. It already passed the live mixer at input time.
+    const extras=s.it.taps?.filter(([step,j])=>step===k && pads[j]?.buffer && (s.it.mask&(1<<groups[j])))||[];
+    const send=(j,o)=>{if(!extras.some(a=>a[1]===j))playHit(j,o);};
+    if(kind)liveEvents(s,n,mask,kind,allowed,send);
+    else events(s,n,send,mask,allowed);
+    for(const [,j,v] of extras)playHit(j,{velocity:v});
+  }
   function keepPreview(){if(active && preview)edit(()=>{},true);}
-  return {open,leave,start,halted,tick,readChain,clean,initialise,keepPreview,jamControl,setupLive,watchScope,get liveTake(){return liveTake;},get jamming(){return jamming;},get active(){return active;}};
+  return {open,leave,start,halted,tick,readChain,clean,initialise,keepPreview,resetRewind,rewindChunk,livePad,readAlternate,jamControl,setupLive,watchScope,get liveTake(){return liveTake;},get jamming(){return jamming;},get active(){return active;}};
 })();
 
 /* Sampler sessions. Only pad audio goes into local storage, never streams or unassigned takes. */
@@ -11704,7 +12177,7 @@ const sessions=(()=>{
     silence();pushUndo();
     undoStack[undoStack.length-1].arrangement={slots:slots.slice(),chain:chain.slice(),songLayout};
     fills.changed();
-    curSlot=chainPos=0;chain=[];songLayout=null;slots=new Array(NSLOT).fill(null);
+    arranger.resetRewind();curSlot=chainPos=0;chain=[];songLayout=null;slots=new Array(NSLOT).fill(null);
     songOn=songArmed=false;$("#chPlay").setAttribute("aria-pressed","false");
     grooveNames=["","","",""];
     clearSteps();setBars(1);paintSlots();drawPads();
