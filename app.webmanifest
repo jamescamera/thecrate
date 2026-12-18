@@ -2,7 +2,7 @@
   "id": "./",
   "name": "The Crate",
   "short_name": "The Crate",
-  "description": "Make beats, remix songs and mix loops with a pocket sampler, Flip and DJ.",
+  "description": "Make beats, remix tracks, mix loops and arrange songs in The Crate.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
@@ -16,6 +16,7 @@
     {"src":"icons/crate-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
   ],
   "shortcuts": [
+    {"name":"Arrange a song","short_name":"Song","url":"./#song","icons":[{"src":"icons/crate-192.png","sizes":"192x192","type":"image/png"}]},
     {"name":"Play live fills","short_name":"Fills","url":"./#fills","icons":[{"src":"icons/crate-192.png","sizes":"192x192","type":"image/png"}]},
     {"name":"Flip a song","short_name":"Flip","url":"./#flip","icons":[{"src":"icons/crate-192.png","sizes":"192x192","type":"image/png"}]},
     {"name":"Mix two loops","short_name":"DJ","url":"./#dj","icons":[{"src":"icons/crate-192.png","sizes":"192x192","type":"image/png"}]}

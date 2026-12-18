@@ -1487,6 +1487,113 @@ body:has(#sessionBox[open]){overflow:hidden}
   #toolRack #fillMod{gap:7px}
   #toolRack #fillPads button{height:54px}
 }
+/* Song mode */
+.machine>.modes,#djBox .modes{grid-template-columns:repeat(4,minmax(0,1fr))}
+.modes .mode:nth-child(4)[aria-current]{color:#ffcb78}
+.modes .mode:nth-child(4)::after{background:#ffbb69}
+#djBox header .modes{max-width:480px}
+@media(max-width:550px){
+ .machine>.modes .mode{gap:4px;min-height:44px;font-size:15px;letter-spacing:-.05em}
+ .machine>.modes .mode small,#djBox .modes .mode svg{display:none}
+ .machine>.modes .mode svg{width:16px;height:16px}
+}
+@media(max-width:374px){
+ .machine>.modes .mode{font-size:14px}
+ .machine>.modes .mode:first-child svg{display:none}
+ #djBox .modes .mode{font-size:12px}
+}
+.machine.arranging :is(.console,.sequence,#toolDock),.machine.arranging #bRec{display:none!important}
+#arr{--sgold:#ffbe69;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-bottom:8px;min-width:0}
+#arr .key,#arr select,#arDialog select,#arDone{font:650 13px var(--sans);text-transform:none;letter-spacing:-.015em;min-width:0;min-height:39px;padding:5px 10px}
+#arr button,#arr select{touch-action:manipulation}
+#arr button:disabled,#arr select:disabled{opacity:.42}
+.arTop,.arLabel,#arCounter,#arDraft,#arSounds label,#arDialog>label{display:flex;align-items:center;gap:7px;min-width:0}
+.arTop strong{font:700 23px/1 var(--sans);letter-spacing:-.065em}
+#arLength{font:700 12px var(--mono);color:var(--ink-2)}
+#arUndo,.arLabel b,#arDraft span{margin-left:auto}
+#arr #arExport,#arr #arKeep,#arr #arAdd{color:#11161d;background:#ffbc69}
+#arGlass{--row:clamp(38px,5.45dvh,60px);--hdr:48px;display:grid;gap:10px;padding:14px;background:linear-gradient(160deg,#14171c,#08090b);border-radius:11px;box-shadow:inset 0 2px 6px #000b,0 1px 1px #fff4;color:#eee;font:600 12px var(--mono);grid-template-columns:minmax(0,1fr)}
+#arCounter{justify-content:space-between}
+#arNow{font:700 19px/1 var(--sans);letter-spacing:-.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#arTime{color:#c1cada;white-space:nowrap;letter-spacing:-.05em}
+#arOverview{height:22px;display:flex;position:relative;align-items:stretch;overflow:hidden;gap:2px}
+#arOverview button{background:var(--col);opacity:.44;min-width:0;padding:0;border:none;box-shadow:none;border-radius:2px;position:relative}
+#arOverview button.chosen{opacity:1}
+#arOverview button:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(var(--bar) - 1px),#15171a55 calc(var(--bar) - 1px) var(--bar))}
+#arBoard{display:grid;grid-template-columns:77px minmax(0,1fr);gap:4px}
+#arHeads,.arBlock{display:grid;grid-template-rows:var(--hdr) repeat(4,var(--row));gap:4px;position:relative}
+#arGlass #arHeads button,.arBlock button{background:#20242a;color:#c0c6d0;min-width:0;min-height:0;border-radius:4px;font:650 12px var(--sans);letter-spacing:-.015em;box-shadow:none;border:0;text-align:left;padding:6px;overflow:hidden}
+#arGlass #arHeads button{background:#171a1f;color:var(--lane,#aeb6bf);padding-left:6px;box-shadow:inset 2px 0 var(--lane,#424951)}
+#arHeads small{display:block;color:#a6acb4;font:500 10px var(--mono)}
+#arScroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#555c68 transparent;overscroll-behavior-x:contain}
+#arBlocks{display:flex;position:relative;gap:4px;min-width:100%;width:max-content}
+.arBlock{min-width:90px;flex:1 0 var(--w);width:var(--w)}
+#arr .arBlock .arTab{touch-action:none;cursor:grab;user-select:none;display:block;padding:4px 8px;white-space:nowrap;font-size:13px;border-top:3px solid var(--col);color:#e5e9f1}
+.arTab small{display:block;font:600 10px var(--mono);margin-top:4px;color:#b9c3cf}
+#arr .arBlock.chosen .arTab{background:var(--col);color:#15151a}
+#arr .chosen .arTab small{color:#282a31}
+#arr .arCell{background:var(--lane);padding:3px 4px;position:relative}
+#arr .arCell[aria-pressed=false],#arr .arCell.blank{background:#1b1e23}
+#arr .arCell[aria-pressed=false] canvas{opacity:.38;filter:invert(1)}
+.arCell canvas{display:block;height:100%;width:100%;pointer-events:none}
+#arr .arCell.blank:after{content:"+";position:absolute;inset:0;display:grid;place-items:center;font:500 16px var(--mono);color:#818792}
+.arBlock.dragging{z-index:4;position:relative;opacity:.86;pointer-events:none}
+.arBlock.target .arTab{outline:2px solid white;outline-offset:-2px}
+.arBlock i{display:none;pointer-events:none;position:absolute;top:var(--hdr);bottom:0;width:2px;background:#fff;box-shadow:0 0 4px #000;z-index:2}
+.arBlock i:before{content:"";position:absolute;top:0;left:-4px;border:5px solid transparent;border-top:6px solid white}
+.arBlock.sounding i{display:block}
+#arHint,#arNote,#arDraft,#arDialog p{font:500 13px/1.35 var(--sans);color:var(--ink-2)}
+#arNote:empty{display:none}
+#arDraft{border-left:3px solid #ee9944;padding-left:9px}
+#arDraft span,.arLabel b{margin-left:0;margin-right:auto;font-weight:700}
+.arEdit{display:grid;gap:11px;border-block:1px solid var(--hair);padding:11px 0 14px}
+.arLabel b{font:700 16px/1.05 var(--sans);letter-spacing:-.045em}
+#arFields,.arTools{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:6px;min-width:0}
+#arFields label{display:grid;gap:4px;font:600 12px var(--sans);color:var(--ink-2);min-width:0}
+#arFields select{width:100%}
+.arTools{grid-template-columns:1fr 1fr 1.35fr 1.9fr 1.8fr}
+#arr .arTools button{padding-inline:3px}
+#arr #arLeft,#arr #arRight{font-size:20px}
+#arDownload{display:block;text-align:center;padding:13px;border-radius:6px;text-decoration:none;background:#b2e5ad;color:#101514;font:700 14px var(--sans)}
+#arMixer summary{font:700 15px/40px var(--sans);cursor:pointer}
+#arDialog{width:min(440px,94vw);max-height:82dvh;padding:18px}
+#arDialog header{justify-content:space-between;margin-bottom:12px}
+#arDialog h2{font:700 22px var(--sans);letter-spacing:-.05em}
+#arDialog label{justify-content:space-between;font:600 14px var(--sans);min-height:46px}
+#arSounds label{border-top:1px solid var(--hair)}
+#arSounds span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#arSounds select{max-width:55%}
+#arDialog p{margin:8px 0 14px}
+@media(max-width:480px){
+ #arGlass{padding:10px 8px;--hdr:45px}
+ #arBoard{grid-template-columns:62px minmax(0,1fr)}
+ #arGlass #arHeads button{font-size:11px;padding-right:2px}
+ #arTime{font-size:11px}
+ #arNow{font-size:17px}
+ #arr .key,#arr select{font-size:12px;padding:5px 7px}
+ #arHint{font-size:12px}
+ #arDraft span{font-size:12px}
+}
+@media(min-width:850px){
+ #arr{grid-template-columns:minmax(0,1fr) 300px;gap:14px 20px;align-items:start}
+ .arTop,#arMixer{grid-column:1/-1}
+ #arGlass{grid-row:2/6}
+ #arDraft,.arEdit,#arNote,#arDownload{grid-column:2}
+ #arHint{grid-column:1;grid-row:6}
+ #arMixer{grid-row:7}
+ .arLabel b{font-size:14px}
+ #arr .key{padding-inline:6px}
+}
+#arMixer #midiMod{gap:10px}
+#arMixer #midiConn{min-height:44px;font:700 13px var(--sans);text-transform:none;letter-spacing:0}
+#arMixer #midiConn[aria-pressed=false]{background:var(--blue);color:#10151a}
+@media(min-width:850px){
+ #arDraft{grid-row:2}
+ .arEdit{grid-row:3}
+ #arNote{grid-row:4}
+ #arDownload{grid-row:5}
+}
+
 /* Hardware mixer */
 #toolRack #midiMod{gap:10px}
 #midiMod .midiGlass{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-height:0;padding:12px 14px;background:linear-gradient(155deg,#181b21,#08090c);box-shadow:inset 0 2px 4px #0007,0 1px #ffffff26}
@@ -1629,11 +1736,13 @@ body:has(#sessionBox[open]){overflow:hidden}
   <button type="button" class="mode" aria-current="page" disabled aria-label="Sampler · Make beats"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff6841" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></svg><span>Sampler<small>Make beats</small></span></button>
   <button type="button" class="mode" id="openFlip" aria-label="Flip · Remix a song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 7Q5 1 11 7T23 7M1 12Q5 6 11 12T23 12M1 17Q5 11 11 17T23 17" stroke="currentColor" fill="none" stroke-width="2.7"/></svg><span>Flip<small>Remix a song</small></span></button>
   <button type="button" class="mode" id="djOpen" aria-label="DJ · Mix two loops"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke-width="2.8"><circle cx="8" cy="12" r="6.5" stroke="#ff6946"/><circle cx="16" cy="12" r="6.5" stroke="#83aeff"/></g></svg><span>DJ<small>Mix two loops</small></span></button>
+  <button class="mode" id="openSong" aria-label="Song · Arrange patterns"><svg viewBox="0 0 24 24" fill="#ffbe69" aria-hidden="true"><path d="M1 3h7v5H1zm9 0h13v5H10zM1 10h14v5H1zm16 0h6v5h-6zM1 17h4v5H1zm6 0h12v5H7z"/></svg><span>Song<small>Arrange beats</small></span></button>
 </div>
 <div class="rail">
   <div class="run">
     <button class="key" id="bPlay" aria-label="Play" aria-pressed="false"><i></i><span>Play</span></button>
     <button class="key" id="bStop" aria-label="Stop"><i></i><span>Stop</span></button>
+    <button class="sw" id="arLoop" aria-pressed="false" hidden>Loop</button>
     <button class="key" id="bRec" aria-label="Record" aria-pressed="false"><i></i><span>Rec</span></button>
   </div>
   <div class="clock">
@@ -1652,6 +1761,41 @@ body:has(#sessionBox[open]){overflow:hidden}
         <button class="sw" id="bClick" aria-pressed="false"><span class="led"></span>Click</button>
 
 </div>
+<section id="arr" hidden aria-label="Song arranger">
+  <div class="arTop">
+    <strong>Song</strong><span id="arLength"></span>
+    <button id="arUndo" class="key">Undo</button>
+    <button id="arExport" class="key">Export WAV</button>
+  </div>
+  <div id="arGlass">
+    <div id="arCounter"><b id="arNow"></b><span id="arTime"></span></div>
+    <div id="arOverview" aria-label="Seek through song"></div>
+    <div id="arBoard">
+      <div id="arHeads"><button id="arRoutes" title="Assign sounds to tracks">Tracks</button></div>
+      <div id="arScroll"><div id="arBlocks"></div></div>
+    </div>
+  </div>
+  <div id="arHint">Drag a section title to move it. Tap a coloured block to mute it.</div>
+  <div id="arDraft"><span>Preview · edit to keep</span><button class="key" id="arBlank">Start blank</button><button id="arKeep" class="key">Keep song</button></div>
+  <div class="arEdit">
+    <div class="arLabel"><b id="arWhich">Section</b><button id="arFrom" class="key">Play here</button><button id="arAdd" class="key">+ Section</button></div>
+    <div id="arFields">
+      <label>Section<select id="arName"></select></label>
+      <label>Pattern<select id="arPattern"></select></label>
+      <label>Repeats<select id="arRep"></select></label>
+    </div>
+    <div class="arTools">
+      <button class="key" id="arLeft" aria-label="Move section left">←</button>
+      <button class="key" id="arRight" aria-label="Move section right">→</button>
+      <button class="key" id="arCopy">Copy</button>
+      <button class="key" id="arEdit">Edit beat</button>
+      <button class="key" id="arRemove">Remove</button>
+    </div>
+  </div>
+  <div id="arNote" role="status"></div>
+  <a id="arDownload" hidden>Save song WAV ↓</a>
+  <details id="arMixer"><summary>Live mixer &amp; MIDI</summary></details>
+</section>
 <nav id="toolDock" aria-label="Studio tools">
 <button aria-expanded="false" aria-pressed="false" aria-controls="tool0"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9v6m4-9v12m4-16v20m4-15v10m4-12v14m4-10v6"/></svg>Sound</button><button aria-expanded="false" aria-pressed="false" aria-controls="tool1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Perform</button><button aria-expanded="false" aria-pressed="false" aria-controls="tool2"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 8h8m4 0h8M2 16h3m4 0h13M10 5h4v6h-4zM5 13h4v6H5z"/></svg>Effects</button><button aria-expanded="false" aria-pressed="false" aria-controls="tool3"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M20 10a8 8 0 1 0-2 8M14 10h6V4M9 9l5 3-5 3z"/></svg>Looper</button><button aria-expanded="false" aria-pressed="false" aria-controls="tool4"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M7 11v2m10-2v2M9 8v1m6-1v1m-3-2v1m0 9v4"/></svg>MIDI</button><button aria-expanded="false" aria-pressed="false" aria-controls="tool5"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M3 14v6h18v-6"/></svg>Export</button></nav>
 <div class="console">
@@ -1933,6 +2077,7 @@ body:has(#sessionBox[open]){overflow:hidden}
           <button class="key sm danger" id="slotClr">Empty this one</button>
         </div>
         <div class="seq-head">
+          <button class="key sm" id="arOld">Open Song ↗</button>
           <button class="key sm" id="chAdd">Add pattern</button>
           <button class="sw" id="chPlay" aria-pressed="false"><span class="led"></span>Play song</button>
           <button class="key sm" id="chClr">Clear song</button>
@@ -1950,6 +2095,12 @@ body:has(#sessionBox[open]){overflow:hidden}
 
 </section>
 <output id="notice" role="status" hidden></output></main>
+<dialog id="arDialog" aria-label="Assign song tracks">
+  <header><h2>Song tracks</h2><button class="key" id="arDone">Done</button></header>
+  <label>Track layout <select id="arLayout"><option value="kit">Drum kit</option><option value="band">Full band</option></select></label>
+  <p>Assign a sound to a track across the song. For an empty block, assign a sound with hits in that pattern or use Edit beat to add hits.</p>
+  <div id="arSounds"></div>
+</dialog>
 <dialog id="flipBox" aria-label="Flip · Remix a song"><div id="flipHost"></div></dialog>
 <template id="flipTemplate">
 <style>
@@ -2085,7 +2236,7 @@ iframe{border:0;width:100%;height:154px}
 }
 
 header{flex-wrap:wrap}
-header .modes.compact{order:1;flex-basis:100%}
+header .modes.compact{grid-template-columns:repeat(4,minmax(0,1fr));order:1;flex-basis:100%}
 #crateList button{overflow:hidden;display:block;text-overflow:ellipsis;text-align:left}
 @media(min-width:900px),(orientation:landscape) and (min-width:540px) and (max-height:570px){
  header .modes.compact{order:0;flex-basis:0;max-width:410px}
@@ -2278,6 +2429,7 @@ header .modes.compact{order:1;flex-basis:100%}
 #micDeck .channelKey:not([aria-pressed=true]):not(:disabled) i{background:#f77544}
 #micKey b.loaded:not(.on){box-shadow:0 0 0 1px #715120}
 
+@media(max-width:540px){header .modes .mode svg{display:none}header .modes.compact .mode{font-size:13px}}
 </style>
 <div class="flipStage"><main>
 <header>
@@ -2287,6 +2439,7 @@ header .modes.compact{order:1;flex-basis:100%}
   <button type="button" class="mode" id="flipClose" aria-label="Sampler · Make beats"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff6841" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></svg>Sampler</button>
   <button type="button" class="mode" aria-current="page" disabled aria-label="Flip · Remix a song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 7Q5 1 11 7T23 7M1 12Q5 6 11 12T23 12M1 17Q5 11 11 17T23 17" stroke="currentColor" fill="none" stroke-width="2.7"/></svg>Flip</button>
   <button type="button" class="mode" id="flipToDJ" aria-label="DJ · Mix two loops"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke-width="2.8"><circle cx="8" cy="12" r="6.5" stroke="#ff6946"/><circle cx="16" cy="12" r="6.5" stroke="#83aeff"/></g></svg>DJ</button>
+  <button class="mode" id="flipToSong" aria-label="Song · Arrange patterns"><svg viewBox="0 0 24 24" fill="#ffbe69" aria-hidden="true"><path d="M1 3h7v5H1zm9 0h13v5H10zM1 10h14v5H1zm16 0h6v5h-6zM1 17h4v5H1zm6 0h12v5H7z"/></svg>Song</button>
 </div>
   <button id="load" class="lime"><b>+</b> Load song</button>
   <button id="help" aria-label="How to play">?</button>
@@ -2429,6 +2582,7 @@ header .modes.compact{order:1;flex-basis:100%}
   <button type="button" class="mode" id="djClose" aria-label="Sampler · Make beats"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff6841" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></svg>Sampler</button>
   <button type="button" class="mode" id="djToFlip" aria-label="Flip · Remix a song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 7Q5 1 11 7T23 7M1 12Q5 6 11 12T23 12M1 17Q5 11 11 17T23 17" stroke="currentColor" fill="none" stroke-width="2.7"/></svg>Flip</button>
   <button type="button" class="mode" aria-current="page" disabled aria-label="DJ · Mix two loops"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke-width="2.8"><circle cx="8" cy="12" r="6.5" stroke="#ff6946"/><circle cx="16" cy="12" r="6.5" stroke="#83aeff"/></g></svg>DJ</button>
+  <button class="mode" id="djToSong" aria-label="Song · Arrange patterns"><svg viewBox="0 0 24 24" fill="#ffbe69" aria-hidden="true"><path d="M1 3h7v5H1zm9 0h13v5H10zM1 10h14v5H1zm16 0h6v5h-6zM1 17h4v5H1zm6 0h12v5H7z"/></svg>Song</button>
 </div><button class="finish" aria-label="Graphite finish" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18z"/></svg></button></header>
   <div class="glass">
     <div class="djHead"><b>Thumb DJ</b><span class="djTempo"><i aria-hidden="true"></i><span id="djBpm"></span></span><time id="djTime">00:00</time></div>
@@ -2611,6 +2765,7 @@ header .modes.compact{order:1;flex-basis:100%}
 <dialog id="helpBox" aria-label="Quick guide"><header><h2>Quick guide</h2><button class="key" aria-label="Close" onclick="this.closest('dialog').close()">✕</button></header><button class="key" id="guideApp" aria-haspopup="dialog">Install &amp; offline mode</button>
 <label id="showHead" hidden><input type="checkbox" id="headCheck" checked>Show 3D portrait on sampler</label>
 <p>Press Play to hear a beat. Tap a pad to select it, then tap steps to add or remove hits. Rec records your playing into the pattern.</p>
+<p><b>Song</b> arranges patterns into sections. Keep the starter arrangement or start blank. Tap a track name to assign sounds, tap a block to mute it and drag a title to reorder. Play runs through once unless Loop is on. Export WAV renders the full arrangement. Save your project with the disk button.</p>
 <p><b>Flip · Remix a song</b> sits between Sampler and DJ. Tap Play to try the demo, or Load song to open your own audio. Mute parts and drag the waves for effects. Tap Sampler to return to your pads. Switching modes pauses playback.</p>
 <p>Use the half-circle switch for graphite or silver. Open DJ and slide across the records to mix. Tap a track name to load a loop, file or pad. Choose + Pattern to copy a beat from the sequencer. Drag vertically to filter the sound.</p>
 <p>Choose an empty bank for new sounds. Import a file, record a mic or use ROM for raw PCM. Spotify opens a separate listening session.</p>
@@ -2935,7 +3090,7 @@ function undo(){
     return;
   }
   if(st.arrangement){
-    slots=st.arrangement.slots; chain=st.arrangement.chain;
+    slots=st.arrangement.slots; chain=st.arrangement.chain;songLayout=st.arrangement.songLayout||null;
   }else if(curSlot!==st.curSlot) slots[curSlot]=snapSlot();
   curSlot=st.curSlot;
   grooveNames=st.grooves.slice();
@@ -4201,6 +4356,7 @@ function msBtn(p, which){
 const NSLOT = 8, SLOTNAME = "ABCDEFGH";
 var slots = new Array(NSLOT).fill(null);
 var curSlot = 0;
+var songLayout=null;
 var chain = [];                       /* [{slot, reps}] */
 var songOn = false, chainPos = 0, chainRep = 0, songArmed = false;
 
@@ -4320,12 +4476,13 @@ $("#chAdd").addEventListener("click", () => {
   setStatus("Added " + SLOTNAME[curSlot] + " to the song — tap its chip to change repeats.");
 });
 $("#chClr").addEventListener("click", () => {
-  chain = []; chainPos = 0; chainRep = 0;
+  chain = []; songLayout=null; chainPos = 0; chainRep = 0;
   if(songOn){ songOn = false; $("#chPlay").setAttribute("aria-pressed","false"); }
   paintChain();
 });
 $("#chPlay").addEventListener("click", () => {
   if(!chain.length){ setStatus("Nothing in the song yet — add a pattern first."); return; }
+  if(songLayout && !songOn){arranger.open();if(arranger.active)play();return;}
   songOn = !songOn;
   $("#chPlay").setAttribute("aria-pressed", songOn);
   if(songOn){
@@ -4487,6 +4644,7 @@ function audible(p){
 var fills;
 function schedule(){
   const ctx = audio();
+  if(arranger?.active)return arranger.tick(ctx);
   while(nextTime < ctx.currentTime + LOOKAHEAD){
     fills.boundary();
     if(stepN === 0 && songOn && songArmed){ songAdvance(); songArmed = false; }
@@ -4532,6 +4690,7 @@ function play(){
   if($("#spotifyBox").open || $("#flipBox").open) return;
   const ctx = audio();
   if(playing) return;
+  if(arranger?.active && !arranger.start())return;
   playing = true; korg?.clock(-1); stepN = resumeStep%patLen(); resumeStep=0;
   nextTime = ctx.currentTime + .06; zeroAt = nextTime-stepN*stepDur();
   timer = setInterval(schedule, TICK);
@@ -4544,6 +4703,7 @@ function stop(pause=false){
   resumeStep=pause===true ? stepN : 0;
   playing = false; clearInterval(timer); timer = null; recording = false;
   korg?.clock(-1);
+  if(arranger?.active)arranger.halted(pause);
   fills?.reset();
   $("#bPlay").setAttribute("aria-pressed","false");
   $("#bPlay span").textContent="Play"; $("#bPlay").setAttribute("aria-label","Play");
@@ -6269,7 +6429,7 @@ var korg=(()=>{
       else refreshSeq();
     }
     syncLights();
-    if($("#tool4").hidden)return;
+    if($("#tool4").hidden && !$("#arMixer").open)return;
     text($("#kBank"),"Bank "+"ABCD"[bank]);
     btns.forEach((b,i)=>mark(b,page===i));
     text($("#kCycle"),pan?"Pan":"FX");mark($("#kCycle"),pan);
@@ -6287,7 +6447,7 @@ var korg=(()=>{
     text($("#kCaption"),pan?"Knobs · Pan each channel left or right":"Knobs · Filter / Drive / Delay / Feedback / Reverb / Size / Swing / Master");
   }
   function refresh(){
-    if(!frame && (mixDirty || output || !$("#tool4").hidden))frame=requestAnimationFrame(render);
+    if(!frame && (mixDirty || output || !$("#tool4").hidden || $("#arMixer").open))frame=requestAnimationFrame(render);
   }
   function update(p){
     mixDirty=true;uiRefresh=uiRefresh||p===sel;refresh();queueDraft();
@@ -6930,7 +7090,7 @@ function projectData(){
   const out = { app:"the-crate", version:7, bpm, swing, transpose, bars:patBars, fMode, fx:Object.assign({},FX),
                 slots: patterns.map(sl => sl ? {bars:sl.bars, grooves:sl.grooves, steps:sl.steps.map(a => a.slice()),
                         lens: sl.lens ? sl.lens.map(o => Object.assign({}, o)) : []} : null),
-                curSlot, chain: chain.map(it => ({slot:it.slot, reps:it.reps})),
+                curSlot, chain:chain.map(arranger.clean), songLayout,
                 sc: {on:scOn, source:scSource, amt:scAmt, rel:scRel},
                 midi: {notes:Object.assign({}, noteMap), cc:Object.assign({}, ccMap), next:autoSlot},
                 pads:[], _emb:0 };
@@ -6967,6 +7127,7 @@ async function projectJSON(){
   return out;
 }
 $("#bSave").addEventListener("click", async () => {
+  arranger.keepPreview();
   setStatus("Packing project…");
   let proj;
   try{proj=await projectJSON();}
@@ -7096,8 +7257,9 @@ async function loadProject(data,prepared){
       lens: (sl.lens||[]).map(o => Object.assign({}, o||{}))
     } : null);
     curSlot = Math.min(NSLOT-1, Math.max(0, data.curSlot|0));
-  }
-  if(Array.isArray(data.chain)) chain = data.chain.map(it => ({slot:it.slot|0, reps:it.reps||1}));
+  }else {slots=new Array(NSLOT).fill(null);curSlot=0;}
+  chain=arranger.readChain(data.chain);
+  songLayout=data.songLayout?{kit:!!data.songLayout.kit,routes:{...data.songLayout.routes}}:null;
   if(data.sc){
     scOn = !!data.sc.on;
     scSource = data.sc.source == null ? -1 : data.sc.source|0;
@@ -7117,6 +7279,7 @@ async function loadProject(data,prepared){
   sel = 0; setBank(0); seqKey = ""; refreshSeq();
 
   syncFx(); document.querySelectorAll("#fxSliders input").forEach(inp=>inp.dispatchEvent(new Event("input")));
+  if(arranger.active)arranger.initialise();
   if(lost > 0) setStatus("Loaded — " + lost + " sample" + (lost>1?"s":"") + " couldn't be rebuilt.");
   else { setStatus("Project loaded."); }
 }
@@ -7130,7 +7293,7 @@ addEventListener("keydown", e => {
   if(e.code==="Space" && e.target.matches("button:focus-visible") && e.target!==$("#bPlay")) return;
   if((e.metaKey||e.ctrlKey||e.altKey) && e.key.toLowerCase()!=="z") return;
   if(e.repeat && e.code==="Space"){e.preventDefault();return;}
-  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z"){ e.preventDefault(); undo(); return; }
+  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z"){ e.preventDefault(); if(arranger?.active)$("#arUndo").click();else undo(); return; }
   if(e.key === "Escape"){ silence(); if(!$("#toolRack").hidden) selectTool(null); return; }
   if(e.code === "Space"){ e.preventDefault(); playing ? stop(true) : play(); return; }
   const k = e.key.toLowerCase(), slot = KEYMAP.indexOf(k);
@@ -7257,6 +7420,7 @@ function switchFromFlip(toDJ){
 }
 flipBox.oncancel=e=>{e.preventDefault();switchFromFlip(false);};
 $("#openFlip").onclick=e=>{
+  arranger?.leave();
   if(micPending || micOn || capturing || takeRec || lpRecording || lpRecArm || recording){
     e.preventDefault();setStatus("Finish recording before opening Flip.");return;
   }
@@ -8653,6 +8817,7 @@ $("#romDemo").onclick=()=>{
     $("#djOpen").click();
   };
   $("#djOpen").onclick=()=>{
+    arranger?.leave();
     if(micPending || micOn || capturing || takeRec || lpRecording || lpRecArm || recording)
       return setStatus("Finish recording before switching to DJ mode.");
     silence();
@@ -10020,6 +10185,7 @@ try{
 
 $("#flipClose").onclick=()=>switchFromFlip(false);
 $("#flipToDJ").onclick=()=>switchFromFlip(true);
+$("#flipToSong").onclick=()=>{switchFromFlip(false);arranger.open();};
 return {
   chooseSong(){$("#load").click();},
   leave(){
@@ -10255,7 +10421,7 @@ fills=(()=>{
     if(!last || to===undefined)return;
     const choice=last;
     pushUndo();
-    undoStack[undoStack.length-1].arrangement={slots:slots.slice(),chain:chain.slice()};
+    undoStack[undoStack.length-1].arrangement={slots:slots.slice(),chain:chain.slice(),songLayout};
     slots[to]=choice.sl;
     last=null;
     paintSlots();refresh();
@@ -10321,6 +10487,444 @@ fills=(()=>{
   window.addEventListener("blur",()=>{if(visible())reset();});
   document.addEventListener("visibilitychange",()=>{if(document.hidden && visible())reset();});
   return {next,boundary,show,refresh,enter,reset,changed:()=>{if(visible()){last=null;queued=-1;release();}}};
+})();
+
+/* Song shares the sampler's pattern slots, pads and output chain. Section
+   switches read the slots directly and never swap the beat being edited. */
+var arranger=(()=>{
+  const root=$("#arr"),blocks=$("#arBlocks"),scroll=$("#arScroll"),overview=$("#arOverview");
+  const mode=$("#openSong"),home=$(".machine>.modes .mode"),mixer=$("#midiMod");
+  const labels=["Intro","Verse","Chorus","Breakdown","Bridge","Hook","Outro","Section"];
+  const colors=["#ffb96a","#85baff","#c6ee7d","#c0a3f4","#70d7cf","#ff9475","#efa3bf","#ccd1da"];
+  const lanes=["#ff7754","#84b7fc","#c5e778","#c19af7"];
+  const names=()=>layout.kit?["Kick","Snare","Hats","Perc"]:["Drums","Bass","Samples","Vocals"];
+  const fmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+  const tag=i=>"ABCD"[Math.floor(i/16)]+String(i%16+1).padStart(2,"0");
+  let list=[],grid=[],groups=[],length=0,cursor=0,chosen=0,preview=false,layout={kit:false,routes:{}};
+  let historyStack=[],active=false,loop=false,finishing=false,token=0,drag=null,rendering=false,revision=0;
+  let focusStep=0,current=-1,follow=true;
+  const note=s=>$("#arNote").textContent=s;
+  const clean=it=>({slot:it.slot,reps:Math.max(1,Math.min(8,it.reps|0)),
+    label:labels.includes(it.label)?it.label:"Section",mask:Number.isInteger(it.mask)?it.mask&15:15});
+  const readChain=items=>Array.isArray(items)?items.filter(it=>it && Number.isInteger(it.slot) && it.slot>=0 && it.slot<8).map(clean):[];
+  const drumOnly=()=>pads.some(p=>p.buffer) && pads.every(p=>!p.buffer || p.drum);
+  const copyLayout=l=>({kit:!!l.kit,routes:{...l.routes}});
+  function lane(p,i){
+    const fixed=layout.routes[i];
+    if(Number.isInteger(fixed) && fixed>=0 && fixed<4)return fixed;
+    const name=p.voice||p.title||"";
+    if(layout.kit){
+      if(/kick|bass drum|^bd\b/i.test(name))return 0;
+      if(/snare|clap|^sd\b/i.test(name))return 1;
+      if(/^(ch|oh)\b|hat|ride|cymbal|crash/i.test(name))return 2;
+      return 3;
+    }
+    if(["BASS","303"].includes(p.kit) || /^(sub|bass)\b/i.test(name))return 1;
+    if(/vocal|vox\b|voice|a cappella|acapella/i.test(name+" "+p.artist))return 3;
+    if(p.kit==="ROM-8" && i%16>=13)return 2;
+    return p.drum?0:2;
+  }
+  function slot(i){return i===curSlot?{bars:patBars,steps:pads.map(p=>p.steps),lens:pads.map(p=>p.lens)}:slots[i];}
+  const bars=sl=>[1,2,4,8].includes(sl?.bars)?sl.bars:1;
+  function compile(){
+    groups=pads.map(lane);
+    const patterns=Array.from({length:8},(_,i)=>slot(i));
+    length=0;
+    grid=list.map(it=>{
+      const sl=patterns[it.slot],size=bars(sl)*16,begin=length;
+      length+=size*it.reps;
+      return {it,sl,size,begin,end:length};
+    });
+  }
+  function sketch(){
+    const available=[curSlot,...Array.from({length:8},(_,i)=>i).filter(i=>i!==curSlot)].filter(i=>
+      slot(i)?.steps.some((row,p)=>pads[p]?.buffer && row.some(Boolean)));
+    if(!available.length)return [];
+    return [["Intro",2,5,0],["Verse",4,7,0],["Chorus",4,15,1],["Breakdown",2,12,2],["Chorus",2,15,1],["Outro",2,5,0]].map(([label,reps,mask,i])=>{
+      const n=available[i]??available[0],sl=slot(n);
+      let used=0;
+      sl.steps.forEach((v,p)=>{if(pads[p]?.buffer && v.some(Boolean))used|=1<<lane(pads[p],p);});
+      return {slot:n,label,reps,mask:used&mask?mask:15};
+    });
+  }
+  function initialise(){
+    preview=!chain.length && !songLayout;
+    if(!songLayout)layout={kit:drumOnly(),routes:{}};
+    else layout=copyLayout(songLayout);
+    list=preview?sketch():readChain(chain);
+    preview=preview && list.length>0;
+    chosen=cursor=focusStep=0;historyStack=[];current=-1;
+    resetFile();draw();scroll.scrollLeft=0;
+  }
+  function resetFile(){
+    revision++;
+    $("#arDownload").hidden=true;
+    $("#arDownload").removeAttribute("href");note("");
+  }
+  function remember(){
+    historyStack.push({items:list.map(clean),layout:copyLayout(layout),chosen,preview});
+    if(historyStack.length>40)historyStack.shift();
+  }
+  function persist(){
+    chain=preview?[]:list.map(clean);
+    songLayout=preview?null:copyLayout(layout);
+    paintChain();queueDraft();resetFile();
+  }
+  function edit(fn,live=false){
+    if(playing && !live)stop();
+    remember();preview=false;fn();
+    chosen=Math.min(Math.max(0,chosen),Math.max(0,list.length-1));
+    if(!live)cursor=focusStep=0;
+    persist();draw();
+    if(!live)reveal(chosen);
+  }
+  function changeEntry(prop,value){if(list[chosen])edit(()=>{list[chosen][prop]=value;});}
+  function move(a,b){
+    if(a===b || b<0 || b>=list.length)return;
+    edit(()=>{list.splice(b,0,...list.splice(a,1));chosen=b;});
+  }
+  function button(cls,caption,action){
+    const b=document.createElement("button");b.type="button";b.className=cls;b.textContent=caption;
+    if(action)b.onclick=action;return b;
+  }
+  const heads=lanes.map((color,i)=>{
+    const b=button("","",()=>routes(i));b.style.setProperty("--lane",color);
+    $("#arHeads").append(b);return b;
+  });
+  labels.forEach(label=>$("#arName").add(new Option(label,label)));
+  for(let n=1;n<=8;n++)$("#arRep").add(new Option(n+"×",n));
+  function routes(i){
+    const box=$("#arDialog"),host=$("#arSounds");host.replaceChildren();
+    $("#arLayout").value=layout.kit?"kit":"band";
+    const order=pads.map((p,j)=>j).filter(j=>pads[j].buffer);
+    if(i!=null)order.sort((a,b)=>(groups[b]===i)-(groups[a]===i));
+    for(const j of order){
+      const label=document.createElement("label"),name=document.createElement("span"),sel=document.createElement("select");
+      name.textContent=tag(j)+" · "+pads[j].title;
+      names().forEach((label,k)=>sel.add(new Option(label,k)));sel.value=groups[j];
+      sel.onchange=()=>edit(()=>{layout.routes[j]=+sel.value;});
+      label.append(name,sel);host.append(label);
+    }
+    if(!order.length)host.textContent="Load sounds in Sampler to assign them here.";
+    if(!box.open)box.showModal();
+    box.scrollTop=0;
+  }
+  $("#arLayout").onchange=e=>{edit(()=>{layout={kit:e.target.value==="kit",routes:{}};});routes();};
+  $("#arDone").onclick=()=>$("#arDialog").close();
+  $("#arRoutes").onclick=()=>routes();
+  function reveal(i){
+    const b=blocks.children[i];if(!b)return;
+    const left=b.offsetLeft,right=left+b.offsetWidth;
+    if(left<scroll.scrollLeft)scroll.scrollLeft=left;
+    else if(right>scroll.scrollLeft+scroll.clientWidth)scroll.scrollLeft=right-scroll.clientWidth;
+  }
+  function field(){
+    const it=list[chosen];
+    $("#arWhich").textContent=it?"Section "+(chosen+1):"New song";
+    $("#arLeft").disabled=chosen<=0;
+    $("#arRight").disabled=chosen>=list.length-1;
+    for(const id of ["arCopy","arRemove","arEdit","arName","arPattern","arRep","arFrom"])$("#"+id).disabled=!it;
+    $("#arUndo").disabled=!historyStack.length;
+    $("#arExport").disabled=!it||rendering;
+    $("#arDraft").hidden=!preview;
+    $("#arHint").textContent=!it?"Add a section to start with pattern "+SLOTNAME[curSlot]+".":"Drag titles to reorder. Tap blocks to mute. Use Tracks to assign sounds.";
+    if(!it)return;
+    $("#arName").value=it.label;$("#arRep").value=it.reps;
+    const picker=$("#arPattern");picker.replaceChildren();
+    for(let i=0;i<8;i++){
+      const any=slot(i)?.steps.some(a=>a.some(Boolean));
+      picker.add(new Option(SLOTNAME[i]+(any?"":" · empty"),i));
+    }
+    picker.value=it.slot;
+    blocks.querySelectorAll(".arBlock").forEach((el,k)=>el.classList.toggle("chosen",k===chosen));
+    [...overview.children].forEach((el,k)=>el.classList.toggle("chosen",k===chosen));
+  }
+  function choose(i){
+    chosen=i;field();reveal(i);
+    if(!playing){cursor=focusStep=grid[i].begin;position(focusStep);}
+  }
+  function cell(section,i,g){
+    const {it,sl,size}=section;
+    const enabled=!!(it.mask&(1<<g));
+    const b=button("arCell","",()=>{
+      if(b.classList.contains("blank")){
+        chosen=i;field();routes(g);return;
+      }
+      edit(()=>{chosen=i;it.mask^=1<<g;},playing);
+      if(playing && current===i && !(it.mask&(1<<g))){
+        pads.forEach((p,j)=>{if(groups[j]===g && p.voices.length)stopPad(j);});
+      }
+    });
+    b.setAttribute("aria-label",names()[g]+" · "+it.label+" "+(i+1));
+    b.setAttribute("aria-pressed",enabled);
+    b.style.setProperty("--lane",lanes[g]);
+    const cv=document.createElement("canvas");cv.width=Math.max(320,size*it.reps*2);cv.height=70;
+    const c=cv.getContext("2d"),dx=cv.width/(size*it.reps);
+    const rows=[];
+    sl?.steps.forEach((v,j)=>{if(groups[j]===g && pads[j].buffer && v.slice(0,size).some(Boolean))rows.push(v);});
+    b.classList.toggle("blank",!rows.length);
+    c.fillStyle="#10151b";
+    const dy=60/Math.max(1,rows.length);
+    rows.forEach((v,k)=>{
+      for(let step=0;step<size*it.reps;step++){
+        const j=step%size;if(!v[j])continue;
+        c.globalAlpha=.38+.56*v[j];
+        const h=Math.min(dy*.78,rows.length===1?45*v[j]+9:20);
+        c.fillRect(step*dx+dx*.09,5+(k+.5)*dy-h/2,dx*.79,h);
+      }
+    });
+    b.append(cv);return b;
+  }
+  function wireDrag(tab,i){
+    tab.onpointerdown=e=>{
+      if(e.button!==0||drag)return;
+      tab.setPointerCapture(e.pointerId);
+      drag={id:e.pointerId,x:e.clientX,offset:scroll.scrollLeft,index:i,to:i,el:tab.parentNode};
+    };
+    tab.onpointermove=e=>{
+      if(drag?.id!==e.pointerId)return;
+      if(!drag.moved && Math.abs(e.clientX-drag.x)<6)return;
+      drag.moved=true;
+      const rect=scroll.getBoundingClientRect();
+      scroll.scrollLeft+=e.clientX>rect.right-18?12:e.clientX<rect.left+18?-12:0;
+      drag.el.classList.add("dragging");
+      drag.el.style.transform="translateX("+(e.clientX-drag.x+scroll.scrollLeft-drag.offset)+"px)";
+      const x=e.clientX-rect.left+scroll.scrollLeft;
+      const cols=[...blocks.children];
+      drag.to=cols.findIndex(el=>x<el.offsetLeft+el.offsetWidth);
+      if(drag.to<0)drag.to=cols.length-1;
+      cols.forEach((el,k)=>el.classList.toggle("target",k===drag.to));
+    };
+    tab.onpointerup=tab.onpointercancel=tab.onlostpointercapture=e=>{
+      if(drag?.id!==e.pointerId)return;
+      const d=drag;drag=null;
+      d.el.style.transform="";d.el.classList.remove("dragging");
+      blocks.querySelector(".target")?.classList.remove("target");
+      if(e.type==="pointerup"){
+        if(d.moved)move(i,d.to);else choose(i);
+      }
+    };
+    tab.onclick=e=>{if(!e.detail)choose(i);};
+  }
+  function draw(){
+    compile();drag=null;
+    const x=scroll.scrollLeft;
+    blocks.replaceChildren();overview.replaceChildren();
+    heads.forEach((b,g)=>{
+      b.textContent=names()[g];
+      const count=document.createElement("small");
+      const n=groups.filter((n,p)=>n===g && pads[p].buffer).length;
+      count.textContent=n+(n===1?" pad":" pads");b.append(count);
+    });
+    for(const [i,s] of grid.entries()){
+      const {it,begin,end}=s,n=(end-begin)/16,col=colors[labels.indexOf(it.label)];
+      const mini=button("","",()=>seek(i));
+      mini.style.cssText="--col:"+col+";flex:"+n+";--bar:"+(100/n)+"%";
+      mini.setAttribute("aria-label","Cue "+it.label+" at bar "+(begin/16+1));overview.append(mini);
+      const el=document.createElement("div");el.className="arBlock";
+      el.style.cssText="--col:"+col+";--w:"+Math.min(235,82+16*(n-1))+"px";
+      const head=button("arTab",it.label);
+      const caption=document.createElement("small");caption.textContent=SLOTNAME[it.slot]+" · "+n+(n===1?" bar":" bars");
+      head.append(caption);el.append(head);wireDrag(head,i);
+      for(let g=0;g<4;g++)el.append(cell(s,i,g));
+      el.append(document.createElement("i"));blocks.append(el);
+    }
+    scroll.scrollLeft=x;
+    field();current=-1;position(focusStep);
+  }
+  function position(n){
+    focusStep=n;
+    const i=grid.findIndex(s=>n>=s.begin && n<s.end),s=grid[i];
+    if(i!==current){
+      blocks.children[current]?.classList.remove("sounding");
+      current=i;
+      if(s && playing && follow)reveal(i);
+    }
+    if(s){
+      const el=blocks.children[i];
+      el.classList.toggle("sounding",playing || n>0);
+      el.lastChild.style.left=100*(n-s.begin)/(s.end-s.begin)+"%";
+    }
+    $("#arNow").textContent=s?s.it.label+" · Bar "+(1+Math.floor(n/16)):length?"End":"No sections";
+    $("#arTime").textContent=fmt(n*stepDur())+" / "+fmt(length*stepDur());
+    $("#arLength").textContent=(length/16)+" bars";
+  }
+  function seek(i){
+    const running=playing;
+    if(running)stop();
+    choose(i);follow=true;if(running)play();
+  }
+  $("#arName").onchange=e=>changeEntry("label",e.target.value);
+  $("#arRep").onchange=e=>changeEntry("reps",+e.target.value);
+  $("#arPattern").onchange=e=>changeEntry("slot",+e.target.value);
+  $("#arLeft").onclick=()=>move(chosen,chosen-1);
+  $("#arRight").onclick=()=>move(chosen,chosen+1);
+  $("#arKeep").onclick=()=>edit(()=>{},true);
+  $("#arBlank").onclick=()=>edit(()=>list=[]);
+  $("#arAdd").onclick=()=>edit(()=>{
+    const at=list.length?chosen+1:0;
+    list.splice(at,0,{slot:curSlot,reps:1,label:at?"Verse":"Intro",mask:15});chosen=at;
+  });
+  $("#arCopy").onclick=()=>edit(()=>{list.splice(chosen+1,0,{...list[chosen]});chosen++;});
+  $("#arRemove").onclick=()=>edit(()=>list.splice(chosen,1));
+  $("#arUndo").onclick=()=>{
+    if(!historyStack.length)return;
+    if(playing)stop();
+    const st=historyStack.pop();list=st.items;layout=st.layout;chosen=st.chosen;preview=st.preview;
+    cursor=focusStep=0;persist();draw();reveal(chosen);
+  };
+  $("#arFrom").onclick=()=>{seek(chosen);if(!playing)play();};
+  $("#arEdit").onclick=()=>{
+    const slotNo=list[chosen].slot;
+    if(preview){preview=false;persist();}
+    leave();gotoSlot(slotNo);$(".sequence").scrollIntoView({block:"center"});
+  };
+  // Live scheduling and offline rendering use the same event selection.
+  function events(s,n,emit){
+    if(!s.sl)return;
+    const i=(n-s.begin)%s.size;
+    for(let j=0;j<pads.length;j++){
+      const v=s.sl.steps[j]?.[i];
+      if(v && pads[j].buffer && (s.it.mask & (1<<groups[j])) && audible(j)){
+        emit(j,{velocity:v,max:s.sl.lens?.[j]?.[i]});
+      }
+    }
+  }
+  function start(){
+    if(!length){note("Add a section to play.");return false;}
+    if(cursor>=length)cursor=0;
+    follow=true;finishing=false;token++;
+    if(preview)note("Preview · Keep song saves this arrangement.");
+    position(cursor);return true;
+  }
+  function halted(pause){
+    token++;finishing=false;
+    cursor=pause?Math.min(length,focusStep+1):0;
+    position(pause?focusStep:0);
+  }
+  function tick(ctx){
+    if(finishing || !length)return;
+    const id=token;
+    while(nextTime<ctx.currentTime+LOOKAHEAD){
+      if(cursor>=length){
+        if(!loop){
+          finishing=true;
+          setTimeout(()=>{
+            if(id!==token)return;
+            stop();position(length);note("Song finished.");
+          },Math.max(0,(nextTime-ctx.currentTime)*1000));
+          return;
+        }
+        cursor=0;
+      }
+      const n=cursor++,s=grid.find(x=>x.end>n),sd=stepDur();
+      const when=nextTime+(n%2?sd*swing/100:0);
+      if(!n)zeroAt=nextTime;
+      if(n===s.begin){
+        for(let j=0;j<pads.length;j++)if(pads[j].loop || !(s.it.mask&(1<<groups[j])))stopPad(j,nextTime);
+      }
+      events(s,n,(j,o)=>trigger(j,when,o));
+      if(clickOn && n%4===0)clickAt(nextTime,n%16===0);
+      setTimeout(()=>{
+        if(token!==id)return;
+        korg.clock(n%16);position(n);
+      },Math.max(0,(when-ctx.currentTime)*1000));
+      nextTime+=sd;
+    }
+  }
+  async function exportSong(){
+    if(rendering || !length)return;
+    if(playing)stop();
+    const sd=stepDur(),body=length*sd,total=body+3.2;
+    const version=revision;
+    const rate=audio().sampleRate;
+    if(total*rate>24000000){
+      note("Song too long for a single render on this device. Reduce repeats or remove sections.");return;
+    }
+    rendering=true;field();note("Rendering "+length/16+" bars…");
+    const filename="crate-song-"+bpm+"bpm-"+stamp()+".wav";
+    try{
+      let hits=0;
+      const rendered=await renderOffline(total,oc=>{
+        const fx=makeFX(oc,oc.destination,FX,bpm),bus=oc.createGain(),voices=new Map();
+        bus.connect(fx.input);
+        for(const s of grid){
+          for(const [j,activeVoices] of voices){
+            if(pads[j].loop || !(s.it.mask&(1<<groups[j]))){
+              for(const v of activeVoices)cutVoice(v,s.begin*sd);
+              voices.delete(j);
+            }
+          }
+          for(let n=s.begin;n<s.end;n++){
+            const t=(n+(n%2?swing/100:0))*sd;
+            events(s,n,(j,o)=>{
+              const pad=pads[j],duck=scOn && j===scSource;
+              if(duck){
+                const gain=bus.gain;
+                gain.cancelScheduledValues(t);gain.setValueAtTime(1,t);
+                gain.linearRampToValueAtTime(Math.max(.02,1-scAmt),t+.012);
+                gain.linearRampToValueAtTime(1,t+.012+scRel);
+              }
+              let recent=(voices.get(j)||[]).filter(v=>v.looping || v.t+v.real>t);
+              if(pad.mono){for(const v of recent)cutVoice(v,t);recent=[];}
+              const voice=schedVoice(oc,duck?fx.input:bus,pad,t,{...o,offline:true,until:body});
+              if(voice){hits++;recent.push(voice);voices.set(j,recent);}
+            });
+          }
+        }
+        for(const arr of voices.values())for(const v of arr)if(v.looping || v.t+v.real>body)cutVoice(v,body);
+      },2);
+      if(!hits){note("Nothing audible. Enable a track with hits or edit the beat.");return;}
+      const wav=encodeWav(rendered);
+      addTake(filename,wav);
+      if(version!==revision)return;
+      const a=$("#arDownload");a.href=takes[0].url;a.download=filename;a.hidden=false;
+      a.textContent="Save WAV · "+(wav.size/1048576).toFixed(1)+" MB ↓";
+      note("Stereo WAV ready with an effects tail. Also in Sampler → Export.");
+      a.scrollIntoView({block:"nearest"});
+    }catch{note("Couldn’t render the WAV. Try fewer repeats or a shorter arrangement.");}
+    finally{rendering=false;field();}
+  }
+  $("#arExport").onclick=exportSong;
+  $("#arLoop").onclick=()=>{loop=!loop;$("#arLoop").setAttribute("aria-pressed",loop);};
+  $("#bpm").addEventListener("input",()=>{if(active){position(focusStep);resetFile();}});
+  scroll.addEventListener("pointerdown",()=>{if(playing)follow=false;});
+  function activate(b,on){
+    b.disabled=on;
+    if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
+  }
+  function open(){
+    if(active)return;
+    if(micPending || micOn || capturing || takeRec || lpRecording || lpRecArm || recording){
+      setStatus("Finish recording before opening Song.");return;
+    }
+    silence();
+    if(!toolRack.hidden)selectTool(null);
+    songOn=songArmed=false;$("#chPlay").setAttribute("aria-pressed","false");
+    slots[curSlot]=snapSlot();
+    active=true;root.hidden=false;
+    $(".machine").classList.add("arranging");
+    activate(home,false);activate(mode,true);
+    $("#bRec").disabled=true;$("#arLoop").hidden=false;
+    $("#arMixer").append(mixer);
+    initialise();window.scrollTo(0,0);
+    starterReady.then(()=>{if(active && !list.length && !historyStack.length && !chain.length)initialise();});
+  }
+  function leave(){
+    if(!active)return;
+    silence();active=false;root.hidden=true;
+    $("#tool4").append(mixer);
+    $(".machine").classList.remove("arranging");
+    activate(mode,false);activate(home,true);
+    $("#bRec").disabled=false;$("#arLoop").hidden=true;
+    paintSlots();syncPanel();drawPads();drawScreen();korg.refresh();window.scrollTo(0,0);
+  }
+  $("#arMixer").ontoggle=()=>korg.refresh();
+  mode.onclick=open;home.onclick=leave;
+  $("#djToSong").onclick=()=>{$("#djClose").click();open();};
+  $("#arOld").onclick=open;
+  function keepPreview(){if(active && preview)edit(()=>{},true);}
+  return {open,leave,start,halted,tick,readChain,clean,initialise,keepPreview,get active(){return active;}};
 })();
 
 /* Sampler sessions. Only pad audio goes into local storage, never streams or unassigned takes. */
@@ -10648,7 +11252,7 @@ const sessions=(()=>{
           await change({rename:{id:entry.id,name},expected:entry.version});
           if(current?.id===entry.id){current=null;projectName=name;indicator("");}
           if(resumeId===entry.id)resume.hidden=true;
-        }else await storeBeat(snapshot(),name);
+        }else {arranger.keepPreview();await storeBeat(snapshot(),name);}
         await list();note("Saved “"+name+"” on this device.");
       }catch(error){report(error);}
     };
@@ -10745,12 +11349,13 @@ const sessions=(()=>{
     if(!box.open || !safe())return;
     if(failed && enabled){note("Download a backup before starting a new beat.");return;}
     silence();pushUndo();
-    undoStack[undoStack.length-1].arrangement={slots:slots.slice(),chain:chain.slice()};
+    undoStack[undoStack.length-1].arrangement={slots:slots.slice(),chain:chain.slice(),songLayout};
     fills.changed();
-    curSlot=chainPos=0;chain=[];slots=new Array(NSLOT).fill(null);
+    curSlot=chainPos=0;chain=[];songLayout=null;slots=new Array(NSLOT).fill(null);
     songOn=songArmed=false;$("#chPlay").setAttribute("aria-pressed","false");
     grooveNames=["","","",""];
     clearSteps();setBars(1);paintSlots();drawPads();
+    if(arranger.active)arranger.initialise();
     current=null;projectName="";last=snapshot().signature;
     indicator("");dismissed=true;resume.hidden=true;box.close();
     setStatus("Fresh beat. Your sounds and tempo are ready.");
@@ -10892,6 +11497,10 @@ const sessions=(()=>{
   }
 })();
 
+if(location.hash==="#song"){
+  starterReady.then(()=>arranger.open());
+  history.replaceState(null,"",location.pathname+location.search);
+}
 if(location.hash==="#midi"){
   selectTool(toolButtons[4]);
   history.replaceState(null,"",location.pathname+location.search);
