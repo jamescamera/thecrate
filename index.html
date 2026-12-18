@@ -1594,6 +1594,86 @@ body:has(#sessionBox[open]){overflow:hidden}
  #arDownload{grid-row:5}
 }
 
+/* Song performance */
+#arr #jamSwitch{background:#ceef83;color:#141813;font-weight:750;display:flex;align-items:center;gap:5px}
+#jamSwitch:before,#jamRec:before{content:"";width:8px;height:8px;background:currentColor;border-radius:50%}
+#arr #jamSwitch[aria-pressed=true]{background:#373d46;color:#fff}
+#jamSwitch[aria-pressed=true]:before{display:none}
+#arr #jamRec{margin-left:auto;display:flex;align-items:center;gap:7px;min-width:88px;justify-content:center}
+#jamRec:before{background:#ff542f;width:11px;height:11px}
+#arr #jamRec[aria-pressed=true]{background:#ff6845;color:#180a06;font-variant-numeric:tabular-nums}
+#jamRec[aria-pressed=true]:before{border-radius:1px;background:currentColor}
+#arr.jamming :is(#arBoard,#arDraft,#arUndo,#arExport,.arEdit,#arHint){display:none!important}
+#arr.jamming #arOverview button{opacity:.42}
+#arr.jamming #arOverview button.lit{opacity:1}
+#arr.jamming #arOverview button.cued{opacity:1;box-shadow:inset 0 0 0 2px #fff}
+#jamDeck,#jamInfo{display:grid;gap:10px;min-width:0}
+#jamStrip{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:17px}
+#jamClock{display:flex;gap:4px}
+#jamClock i{height:9px;width:13px;border-radius:1px;background:#3d424b}
+#jamClock i.beat{background:#ceef83;box-shadow:0 0 7px #c5ee8080}
+#jamStatus{color:#d8f59b;font:600 12px var(--mono);letter-spacing:-.03em}
+#jamPads,#jamLanes,#jamFx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#jamPads{grid-template-columns:repeat(3,minmax(0,1fr));max-height:clamp(168px,31dvh,320px);overflow-y:auto;padding:2px 1px 5px}
+#jamDeck button{position:relative;overflow:hidden;border:0;border-radius:6px;display:grid;align-content:center;justify-items:center;gap:5px;min-height:49px;min-width:0;font:700 13px/1.1 var(--sans);letter-spacing:-.03em;background:linear-gradient(#3f444c,#30353c);color:#e7ebf2;padding:5px 1px;box-shadow:inset 0 1px #ffffff38,0 2px 0 #111,0 3px 4px #000b}
+#jamDeck button:active{transform:translateY(2px);box-shadow:inset 0 2px 6px #0005}
+#jamPads button{background:linear-gradient(160deg,#2c3037,#1b1f26);color:var(--col);text-align:left;justify-items:start;padding:9px 8px;min-height:clamp(64px,9dvh,90px);border-top:3px solid currentColor;font-size:clamp(14px,3.8vw,20px);letter-spacing:-.05em}
+#jamPads small{font:600 10px var(--mono);color:#bdc4cd;letter-spacing:-.035em}
+#jamPads .lit,#jamLanes button[aria-pressed=true]{background:var(--col);color:#14181b;border-color:transparent}
+#jamPads .lit small{color:#25292e}
+#jamPads .cued{box-shadow:inset 0 0 0 2px #fff;background:#f2f5ee;color:#17191d}
+#jamPads .cued small{color:#262c2f}
+#jamPads .lit:after{content:"";position:absolute;bottom:0;left:0;width:var(--played,0%);height:5px;background:#16181c77}
+#jamLanes button:before{content:"";width:16px;height:3px;background:var(--col);border-radius:2px}
+#jamLanes button[aria-pressed=true]:before{background:#1b2228}
+#jamFx svg{width:32px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+#jamFx button[aria-pressed=true]{background:#ceef83;color:#171c1d}
+#jamFx #jamHold[aria-pressed=true]{background:#ffbe69}
+#jamInfo{font:500 13px/1.4 var(--sans);color:var(--ink-2)}
+#jamInfo b{color:var(--ink)}
+#jamInfo p{margin:0}
+#jamTake{display:flex;align-items:center;gap:8px}
+#jamTake audio{min-width:0;width:0;height:40px;flex:1}
+#jamSave{font:700 13px var(--sans);background:#ceef83;padding:13px 10px;color:#12171c;text-decoration:none;border-radius:6px}
+@media(max-width:360px){
+ #jamPads button{padding-inline:5px;font-size:13px}
+ #jamPads small{font-size:9px}
+ #jamDeck,#jamInfo{gap:7px}
+ #jamStatus{font-size:11px}
+ #arr .arTop{gap:4px}
+ #arr .arTop strong{font-size:20px}
+ #arr .arTop .key{padding-inline:5px}
+ #arr #arLength{font-size:11px}
+}
+@media(min-width:850px){
+ #jamInfo,#jamTake{grid-column:2}
+ #jamInfo{grid-row:2}
+ #jamTake{grid-row:3}
+ #jamPads button{padding-left:14px}
+ #jamPads small{font-size:12px}
+ #jamFx button,#jamLanes button{min-height:64px;font-size:15px}
+}
+#arr.jamming #arDownload,#arr:not(.jamming) #jamTake{display:none!important}
+#jamSpectrum{width:100%;height:clamp(42px,6.7dvh,68px);display:block;border-radius:4px;background:#080b0f}
+#jamPads button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+#jamPads .cued{border-color:var(--col)}
+#jamInfo{padding-bottom:2px}
+@media(min-width:850px){
+ #jamSpectrum{height:125px;padding:12px;border-radius:10px;box-shadow:inset 0 2px 6px #000b,0 1px 1px #fff3}
+ #jamInfo{gap:14px;font-size:14px}
+}
+@media(max-height:700px) and (max-width:849px){
+ #jamSpectrum{height:30px}
+ #jamDeck,#arr.jamming #arGlass{gap:6px}
+ #jamPads button{min-height:54px}
+ #jamDeck :is(#jamLanes,#jamFx) button{min-height:43px}
+}
+#jamPads:has(> :only-child){grid-template-columns:1fr}
+#jamPads:has(> :nth-child(2):last-child),#jamPads:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:849px){
+ #arr.jamming :is(#jamInfo,#arNote,#arMixer){order:1}
+}
+
 /* Hardware mixer */
 #toolRack #midiMod{gap:10px}
 #midiMod .midiGlass{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-height:0;padding:12px 14px;background:linear-gradient(155deg,#181b21,#08090c);box-shadow:inset 0 2px 4px #0007,0 1px #ffffff26}
@@ -1764,17 +1844,40 @@ body:has(#sessionBox[open]){overflow:hidden}
 <section id="arr" hidden aria-label="Song arranger">
   <div class="arTop">
     <strong>Song</strong><span id="arLength"></span>
+    <button id="jamRec" class="key" aria-pressed="false" hidden>Record</button>
     <button id="arUndo" class="key">Undo</button>
     <button id="arExport" class="key">Export WAV</button>
+    <button id="jamSwitch" class="key" aria-pressed="false">Live</button>
   </div>
   <div id="arGlass">
     <div id="arCounter"><b id="arNow"></b><span id="arTime"></span></div>
     <div id="arOverview" aria-label="Seek through song"></div>
+    <div id="jamDeck" hidden>
+      <div id="jamStrip">
+        <span id="jamClock" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span id="jamStatus" role="status"></span>
+      </div>
+      <div id="jamPads" aria-label="Launch a section"></div>
+      <div id="jamLanes" aria-label="Tracks in this section"></div>
+      <div id="jamFx">
+        <button id="jamHold" aria-pressed="false" title="Repeat the playing section"><svg viewBox="0 0 32 16"><path d="M4 10V7q0-4 4-4h17m-3-3 4 3-4 3M28 6v3q0 4-4 4H7m3 3-4-3 4-3"/></svg>Hold</button>
+        <button id="jamRoll" aria-pressed="false"><svg viewBox="0 0 32 16"><path d="M2 5v8m6-10v10m5-7v7m4-10v10m4-7v7m3-10v10m3-7v7m3-10v10"/></svg>Roll</button>
+        <button id="jamEcho" aria-pressed="false"><svg viewBox="0 0 32 16"><path d="M2 1v14m3-12v10m5-10v10m3-8v6m5-6v6m3-5v4m5-4v4m3-3v2"/></svg>Echo</button>
+        <button id="jamReverse" aria-pressed="false"><svg viewBox="0 0 32 16"><path d="M15 2 4 8l11 6zm13 0L17 8l11 6z"/></svg>Reverse</button>
+      </div>
+    </div>
     <div id="arBoard">
       <div id="arHeads"><button id="arRoutes" title="Assign sounds to tracks">Tracks</button></div>
       <div id="arScroll"><div id="arBlocks"></div></div>
     </div>
   </div>
+  <div id="jamInfo" hidden>
+    <canvas id="jamSpectrum" width="672" height="96" role="img" aria-label="Live output spectrum"></canvas>
+    <p><b>Tap a section</b> to switch on the next bar. Tap again to cancel. Hold repeats the section.</p>
+    <p>Switch tracks for each section. Effects last one bar. <b>Record</b> saves up to four minutes of live audio.</p>
+    <p id="jamKorg" hidden>Korg · Rewind and fast-forward cue sections. Rec captures the mix.</p>
+  </div>
+  <div id="jamTake" hidden><audio id="jamListen" aria-label="Listen to the live take" controls preload="none"></audio><a id="jamSave">Save live WAV ↓</a></div>
   <div id="arHint">Drag a section title to move it. Tap a coloured block to mute it.</div>
   <div id="arDraft"><span>Preview · edit to keep</span><button class="key" id="arBlank">Start blank</button><button id="arKeep" class="key">Keep song</button></div>
   <div class="arEdit">
@@ -2766,6 +2869,7 @@ header .modes.compact{grid-template-columns:repeat(4,minmax(0,1fr));order:1;flex
 <label id="showHead" hidden><input type="checkbox" id="headCheck" checked>Show 3D portrait on sampler</label>
 <p>Press Play to hear a beat. Tap a pad to select it, then tap steps to add or remove hits. Rec records your playing into the pattern.</p>
 <p><b>Song</b> arranges patterns into sections. Keep the starter arrangement or start blank. Tap a track name to assign sounds, tap a block to mute it and drag a title to reorder. Play runs through once unless Loop is on. Export WAV renders the full arrangement. Save your project with the disk button.</p>
+<p><b>Song → Live</b> turns sections into performance pads. Switch on the next bar, hold a section, toggle tracks or tap Roll, Echo or Reverse for a bar. Live changes reset when you return to Arrange. Record captures your performance as a stereo WAV, including mixer changes and pad hits. Save the take before closing. On nanoKONTROL2, rewind and fast-forward cue sections and Rec toggles live recording.</p>
 <p><b>Flip · Remix a song</b> sits between Sampler and DJ. Tap Play to try the demo, or Load song to open your own audio. Mute parts and drag the waves for effects. Tap Sampler to return to your pads. Switching modes pauses playback.</p>
 <p>Use the half-circle switch for graphite or silver. Open DJ and slide across the records to mix. Tap a track name to load a loop, file or pad. Choose + Pattern to copy a beat from the sequencer. Drag vertically to filter the sound.</p>
 <p>Choose an empty bank for new sounds. Import a file, record a mic or use ROM for raw PCM. Spotify opens a separate listening session.</p>
@@ -2909,6 +3013,7 @@ function audio(){
   }
   if(AC.state === "suspended" && !$("#spotifyBox").open) AC.resume();
   wakePortrait?.();
+  if(arranger?.jamming)arranger.watchScope();
   return AC;
 }
 function pushFX(){
@@ -5219,7 +5324,7 @@ async function takeToPad(t){
 function addTake(name, blob){
   takes.unshift({name, blob, url:URL.createObjectURL(blob), size:blob.size});
   if(takes.length>8) URL.revokeObjectURL(takes.pop().url);
-  setStatus("Take ready in Export. Save it or send it to a pad.");
+  if(!arranger?.jamming)setStatus("Take ready in Export. Save it or send it to a pad.");
   $("#takeCount").textContent=takes.length;
   takesEl.innerHTML = "";
   takes.slice(0,8).forEach(t => {
@@ -5255,7 +5360,7 @@ function startCapture(){
   capL = []; capR = []; capturing = true;
   $("#bCap").setAttribute("aria-pressed","true"); $("#bCapLbl").textContent = "Stop capture";
 }
-function stopCapture(){
+function stopCapture(filename){
   capturing = false;
   $("#bCap").setAttribute("aria-pressed","false"); $("#bCapLbl").textContent = "Capture";
   const n = capL.reduce((a,c) => a + c.length, 0);
@@ -5265,7 +5370,7 @@ function stopCapture(){
   let o = 0;
   for(let i=0;i<capL.length;i++){ l.set(capL[i], o); r.set(capR[i], o); o += capL[i].length; }
   capL = []; capR = [];
-  addTake("crate-take-" + stamp() + ".wav", encodeWav(buf));
+  addTake(filename || "crate-take-" + stamp() + ".wav", encodeWav(buf));
 }
 $("#bCap").addEventListener("click", () => capturing ? stopCapture() : startCapture());
 
@@ -6413,7 +6518,7 @@ var korg=(()=>{
   }
   function syncLights(){
     if(!output)return;
-    send(41,playing);send(42,!playing);send(45,recording);send(46,pan);
+    send(41,playing);send(42,!playing);send(45,recording || !!arranger?.liveTake);send(46,pan);
     for(let i=0;i<8;i++){
       const p=channel(i);
       send(32+i,!!pads[p].solo);send(48+i,!!pads[p].mute);
@@ -6429,6 +6534,7 @@ var korg=(()=>{
       else refreshSeq();
     }
     syncLights();
+    $("#jamKorg").hidden=!midiOn;
     if($("#tool4").hidden && !$("#arMixer").open)return;
     text($("#kBank"),"Bank "+"ABCD"[bank]);
     btns.forEach((b,i)=>mark(b,page===i));
@@ -6541,6 +6647,7 @@ var korg=(()=>{
     else if(cc===61 || cc===62){setBank((bank+(cc===61?3:1))%4);say("Bank "+"ABCD"[bank]);queueDraft();}
     else if(cc===46)setPan();
     else if(cc===60)$("#tap").click();
+    else if(arranger?.jamControl(cc))return;
     else if(cc>=41 && cc<=45){
       $("#"+["bPlay","bStop","minus","plus","bRec"][cc-41]).click();
       say(["Play / pause","Stop","Tempo −","Tempo +","Record"][cc-41]);
@@ -7293,7 +7400,7 @@ addEventListener("keydown", e => {
   if(e.code==="Space" && e.target.matches("button:focus-visible") && e.target!==$("#bPlay")) return;
   if((e.metaKey||e.ctrlKey||e.altKey) && e.key.toLowerCase()!=="z") return;
   if(e.repeat && e.code==="Space"){e.preventDefault();return;}
-  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z"){ e.preventDefault(); if(arranger?.active)$("#arUndo").click();else undo(); return; }
+  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z"){ e.preventDefault(); if(arranger?.active){if(!arranger.jamming)$("#arUndo").click();}else undo(); return; }
   if(e.key === "Escape"){ silence(); if(!$("#toolRack").hidden) selectTool(null); return; }
   if(e.code === "Space"){ e.preventDefault(); playing ? stop(true) : play(); return; }
   const k = e.key.toLowerCase(), slot = KEYMAP.indexOf(k);
@@ -10548,6 +10655,8 @@ var arranger=(()=>{
     });
   }
   function initialise(){
+    if(jamming)setupLive(false);
+    $("#jamTake").hidden=true;$("#jamListen").pause();$("#jamListen").removeAttribute("src");
     preview=!chain.length && !songLayout;
     if(!songLayout)layout={kit:drumOnly(),routes:{}};
     else layout=copyLayout(songLayout);
@@ -10626,6 +10735,7 @@ var arranger=(()=>{
     for(const id of ["arCopy","arRemove","arEdit","arName","arPattern","arRep","arFrom"])$("#"+id).disabled=!it;
     $("#arUndo").disabled=!historyStack.length;
     $("#arExport").disabled=!it||rendering;
+    jamSwitch.disabled=!it||rendering;
     $("#arDraft").hidden=!preview;
     $("#arHint").textContent=!it?"Add a section to start with pattern "+SLOTNAME[curSlot]+".":"Drag titles to reorder. Tap blocks to mute. Use Tracks to assign sounds.";
     if(!it)return;
@@ -10747,9 +10857,11 @@ var arranger=(()=>{
     }
     $("#arNow").textContent=s?s.it.label+" · Bar "+(1+Math.floor(n/16)):length?"End":"No sections";
     $("#arTime").textContent=fmt(n*stepDur())+" / "+fmt(length*stepDur());
-    $("#arLength").textContent=(length/16)+" bars";
+    $("#arLength").textContent=(length/16)+(length===16?" bar":" bars");
+    if(jamming)paintLive();
   }
   function seek(i){
+    if(jamming){launch(i);return;}
     const running=playing;
     if(running)stop();
     choose(i);follow=true;if(running)play();
@@ -10780,12 +10892,12 @@ var arranger=(()=>{
     leave();gotoSlot(slotNo);$(".sequence").scrollIntoView({block:"center"});
   };
   // Live scheduling and offline rendering use the same event selection.
-  function events(s,n,emit){
+  function events(s,n,emit,mask=s.it.mask){
     if(!s.sl)return;
     const i=(n-s.begin)%s.size;
     for(let j=0;j<pads.length;j++){
       const v=s.sl.steps[j]?.[i];
-      if(v && pads[j].buffer && (s.it.mask & (1<<groups[j])) && audible(j)){
+      if(v && pads[j].buffer && (mask & (1<<groups[j])) && audible(j)){
         emit(j,{velocity:v,max:s.sl.lens?.[j]?.[i]});
       }
     }
@@ -10794,11 +10906,17 @@ var arranger=(()=>{
     if(!length){note("Add a section to play.");return false;}
     if(cursor>=length)cursor=0;
     follow=true;finishing=false;token++;
-    if(preview)note("Preview · Keep song saves this arrangement.");
+    $("#jamListen").pause();
+    if(preview && !jamming)note("Preview · Keep song saves this arrangement.");
     position(cursor);return true;
   }
   function halted(pause){
     token++;finishing=false;
+    if(jamming){
+      pending=-1;effect="";remaining=0;
+      if(!pause)held=false;
+      finishTake();
+    }
     cursor=pause?Math.min(length,focusStep+1):0;
     position(pause?focusStep:0);
   }
@@ -10806,12 +10924,14 @@ var arranger=(()=>{
     if(finishing || !length)return;
     const id=token;
     while(nextTime<ctx.currentTime+LOOKAHEAD){
+      if(jamming)liveBoundary();
       if(cursor>=length){
         if(!loop){
           finishing=true;
           setTimeout(()=>{
             if(id!==token)return;
-            stop();position(length);note("Song finished.");
+            if(loop || (jamming && (pending>=0 || held))){finishing=false;tick(ctx);return;}
+            const recorded=liveTake;stop();position(length);if(!recorded)note("Song finished.");
           },Math.max(0,(nextTime-ctx.currentTime)*1000));
           return;
         }
@@ -10820,10 +10940,14 @@ var arranger=(()=>{
       const n=cursor++,s=grid.find(x=>x.end>n),sd=stepDur();
       const when=nextTime+(n%2?sd*swing/100:0);
       if(!n)zeroAt=nextTime;
+      const mask=jamming?liveMasks[grid.indexOf(s)]:s.it.mask;
       if(n===s.begin){
-        for(let j=0;j<pads.length;j++)if(pads[j].loop || !(s.it.mask&(1<<groups[j])))stopPad(j,nextTime);
+        for(let j=0;j<pads.length;j++)if(pads[j].loop || !(mask&(1<<groups[j])))stopPad(j,nextTime);
       }
-      events(s,n,(j,o)=>trigger(j,when,o));
+      if(jamming && effect){
+        liveEvents(s,n,when,mask);
+        if(!--remaining)effect="";
+      }else events(s,n,(j,o)=>trigger(j,when,o),mask);
       if(clickOn && n%4===0)clickAt(nextTime,n%16===0);
       setTimeout(()=>{
         if(token!==id)return;
@@ -10912,7 +11036,7 @@ var arranger=(()=>{
   }
   function leave(){
     if(!active)return;
-    silence();active=false;root.hidden=true;
+    silence();if(jamming)setupLive(false);active=false;root.hidden=true;
     $("#tool4").append(mixer);
     $(".machine").classList.remove("arranging");
     activate(mode,false);activate(home,true);
@@ -10923,8 +11047,237 @@ var arranger=(()=>{
   mode.onclick=open;home.onclick=leave;
   $("#djToSong").onclick=()=>{$("#djClose").click();open();};
   $("#arOld").onclick=open;
+  // Live uses a private set of track switches. Only the arrangement editor writes the project.
+  const jamDeck=$("#jamDeck"), jamPads=$("#jamPads"), jamSwitch=$("#jamSwitch"), jamRec=$("#jamRec");
+  const effects=["Roll","Echo","Reverse"];
+  let jamming=false,held=false,pending=-1,liveMasks=[],effect="",remaining=0;
+  let liveTake=false,recTimer,recStart=0,lastLit=-1,previousCue=-1;
+  const liveIndex=()=>current>=0?current:0;
+  const laneButtons=lanes.map((color,g)=>{
+    const b=button("","",()=>{
+      const i=liveIndex();
+      liveMasks[i]^=1<<g;
+      if(!(liveMasks[i] & (1<<g)))pads.forEach((pad,p)=>{
+        if(groups[p]===g && pad.voices.length)stopPad(p);
+      });
+      paintLive();
+    });
+    b.style.setProperty("--col",color);$("#jamLanes").append(b);return b;
+  });
+  function paintLive(){
+    if(!jamming)return;
+    const i=liveIndex(),s=grid[i];if(!s)return;
+    if(lastLit!==i || previousCue!==pending){
+      for(const k of new Set([lastLit,previousCue,i,pending])){
+        if(k<0)continue;
+        const b=jamPads.children[k];
+        b.classList.toggle("lit",k===i);
+        b.setAttribute("aria-pressed",k===i);
+        b.classList.toggle("cued",k===pending);
+        overview.children[k].classList.toggle("lit",k===i);
+        overview.children[k].classList.toggle("cued",k===pending);
+        b.lastChild.textContent=k===pending?"NEXT BAR":b.dataset.caption;
+      }
+      if(i!==lastLit && pending<0 && playing){
+        const el=jamPads.children[i],y=el.getBoundingClientRect(),r=jamPads.getBoundingClientRect();
+        if(y.top<r.top)jamPads.scrollTop+=y.top-r.top;
+        else if(y.bottom>r.bottom)jamPads.scrollTop+=y.bottom-r.bottom;
+      }
+      if(i!==lastLit)laneButtons.forEach((b,g)=>{
+        b.disabled=!s.sl?.steps.some((row,j)=>groups[j]===g && pads[j]?.buffer && row.slice(0,s.size).some(Boolean));
+        b.title=b.disabled?"Add hits in Edit beat to use this track":"Toggle "+names()[g];
+      });
+      lastLit=i;previousCue=pending;
+    }
+    const progress=focusStep>=length?0:(focusStep-s.begin+(playing?1:0))/(s.end-s.begin);
+    jamPads.children[i].style.setProperty("--played",100*progress+"%");
+    const status=pending>=0?"Next · "+list[pending].label+" "+(pending+1):
+      !playing?"Tap a section to play":held?"Holding · "+s.it.label:
+      effect?effect+" · "+Math.ceil(remaining/4)+(remaining>4?" beats":" beat"):("Bar "+(1+Math.floor((focusStep-s.begin)/16))+" of "+((s.end-s.begin)/16));
+    if($("#jamStatus").textContent!==status)$("#jamStatus").textContent=status;
+    [...$("#jamClock").children].forEach((el,k)=>el.classList.toggle("beat",playing && k===Math.floor(focusStep%16/4)));
+    laneButtons.forEach((b,g)=>b.setAttribute("aria-pressed",!b.disabled && !!(liveMasks[i]&(1<<g))));
+    $("#jamHold").setAttribute("aria-pressed",held);
+    for(const kind of effects)$("#jam"+kind).setAttribute("aria-pressed",effect===kind);
+  }
+  function launch(i){
+    if(!jamming || !grid[i])return;
+    if(!playing){
+      choose(i);play();paintLive();return;
+    }
+    pending=pending===i?-1:i;paintLive();
+  }
+  function setupLive(on){
+    if(on && (!length || rendering))return;
+    if(!on){finishTake();disconnectScope();$("#jamListen").pause();}
+    jamming=on;pending=lastLit=previousCue=-1;held=false;effect="";remaining=0;
+    root.classList.toggle("jamming",on);
+    jamSwitch.textContent=on?"Arrange":"Live";
+    jamSwitch.setAttribute("aria-pressed",on);
+    jamDeck.hidden=$("#jamInfo").hidden=jamRec.hidden=!on;
+    jamPads.replaceChildren();
+    if(!on){
+      if(!$("#jamTake").hidden)note("Find live takes in Sampler → Export.");
+      if(playing && grid[current]){
+        for(let p=0;p<pads.length;p++)if(!(grid[current].it.mask&(1<<groups[p])))stopPad(p);
+      }
+      if(grid[current])reveal(current);
+      return;
+    }
+    mountScope();watchScope();
+    $("#arNote").textContent="";
+    liveMasks=list.map(it=>it.mask);
+    laneButtons.forEach((b,g)=>b.textContent=names()[g]);
+    grid.forEach(({it,begin,end},i)=>{
+      const b=button("",it.label,()=>launch(i)),n=(end-begin)/16;
+      b.style.setProperty("--col",colors[labels.indexOf(it.label)]);
+      b.dataset.caption=String(i+1).padStart(2,"0")+" · "+n+(n===1?" bar":" bars");
+      const small=document.createElement("small");small.textContent=b.dataset.caption;b.append(small);
+      jamPads.append(b);
+    });
+    paintLive();
+  }
+  jamSwitch.onclick=()=>setupLive(!jamming);
+  $("#jamHold").onclick=()=>{held=!held;paintLive();};
+  for(const kind of effects)$("#jam"+kind).onclick=()=>{
+    effect=effect===kind?"":kind;remaining=effect?16:0;
+    if(!playing && effect)play();
+    paintLive();
+  };
+  // Resolve jumps on the audio clock before scheduling the downbeat.
+  function liveBoundary(){
+    if(cursor===focusStep || cursor%16!==0)return;
+    if(pending>=0){
+      cursor=grid[pending].begin;pending=-1;
+    }else if(held && cursor){
+      const ended=grid.find(s=>s.end===cursor);
+      if(ended)cursor=ended.begin;
+    }
+  }
+  function liveEvents(s,n,when,mask){
+    const sl=s.sl,k=(n-s.begin)%s.size;
+    if(!sl)return;
+    const enabled=j=>pads[j].buffer && (mask&(1<<groups[j])) && audible(j);
+    let roll=-1,best=0;
+    if(effect==="Roll"){
+      for(let j=0;j<pads.length;j++){
+        const pad=pads[j];
+        if(!enabled(j) || pad.loop || !sl.steps[j]?.slice(0,s.size).some(Boolean))continue;
+        const score=/snare|clap|^sd\b/i.test(pad.voice||pad.title)?4:pad.drum?3:2;
+        if(score>best){best=score;roll=j;}
+      }
+    }
+    for(let j=0;j<pads.length;j++){
+      const row=sl.steps[j];if(!row || !enabled(j))continue;
+      let v=row[k],from=k;
+      if(effect==="Echo" && !pads[j].loop){
+        for(const lag of [3,6]){
+          const prior=(k+s.size-lag)%s.size,gain=row[prior]*(lag===3?.54:.27);
+          if(gain>v){v=gain;from=prior;}
+        }
+      }
+      if(j===roll)v=Math.max(v||0,k%4===0?.97:k%2?.42:.67);
+      if(v)trigger(j,when,{velocity:v,revFlip:effect==="Reverse" && !pads[j].loop,
+        max:j===roll?stepDur()*.96:sl.lens?.[j]?.[from]});
+    }
+  }
+  function finishTake(){
+    if(!liveTake)return;
+    liveTake=false;clearInterval(recTimer);
+    jamRec.setAttribute("aria-pressed","false");jamRec.textContent="Record";
+    korg.refresh();
+    const previous=takes[0];
+    try{stopCapture("crate-live-"+stamp()+".wav");}
+    catch{capL=[];capR=[];note("Couldn’t save this take. Try a shorter performance.");return;}
+    if(takes[0]===previous){note("No audio yet. Try a longer take.");return;}
+    const t=takes[0],save=$("#jamSave");
+    $("#jamListen").src=save.href=t.url;save.download=t.name;
+    $("#jamTake").hidden=false;
+    note("Live take ready. Save it before leaving the app.");
+  }
+  jamRec.onclick=()=>{
+    if(liveTake){finishTake();return;}
+    if(!jamming || capturing || !length)return;
+    document.querySelectorAll("audio").forEach(a=>a.pause());
+    try{startCapture();}catch{note("Live recording unavailable in this browser.");return;}
+    liveTake=true;recStart=AC.currentTime;korg.refresh();
+    jamRec.setAttribute("aria-pressed","true");
+    if(!playing)play();
+    if(!playing){finishTake();return;}
+    const update=()=>{
+      const sec=AC.currentTime-recStart;
+      if(sec>=240){finishTake();note("Four-minute limit reached. Save your take below.");return;}
+      jamRec.textContent="Stop "+fmt(sec);
+    };
+    note("");update();recTimer=setInterval(update,250);
+  };
+  $("#jamListen").onplay=()=>{if(playing)stop();};
+  function jamControl(cc){
+    if(!jamming || cc<43 || cc>45)return false;
+    if(cc===45)jamRec.click();
+    else launch(((pending>=0?pending:liveIndex())+(cc===43?-1:1)+list.length)%list.length);
+    return true;
+  }
+  // Meter the final mix without feeding the analyser back into the output.
+  const scope=$("#jamSpectrum"),scopeCtx=scope.getContext("2d");
+  const wide=matchMedia("(min-width:850px)"),quiet=matchMedia("(prefers-reduced-motion: reduce)");
+  let meter=null,levels,scopeFrame=0,lastPaint=0;
+  const peaks=new Float32Array(48);
+  function mountScope(){
+    (wide.matches?$("#jamInfo"):jamDeck).prepend(scope);
+    scope.height=wide.matches?224:96;
+    peaks.fill(0);paintScope(0);
+  }
+  wide.addEventListener("change",()=>{if(jamming)mountScope();});
+  function paintScope(now){
+    if(!jamming)return;
+    if(now && (now-lastPaint<(quiet.matches?125:36) || document.hidden))return;
+    lastPaint=now;
+    const c=scopeCtx,h=scope.height,rows=h/8;
+    c.fillStyle="#080b0f";c.fillRect(0,0,scope.width,h);
+    if(meter)meter.getByteFrequencyData(levels);
+    let from=1;
+    for(let i=0;i<48;i++){
+      const to=Math.max(from+1,Math.round(4*Math.pow(96,(i+1)/48)));
+      let strength=0;
+      if(meter)for(let k=from;k<to;k++)strength=Math.max(strength,levels[k]);
+      from=to;
+      const n=Math.round(strength*rows/255);
+      peaks[i]=Math.max(n,peaks[i]-(quiet.matches?1:.36));
+      c.fillStyle="hsl("+Math.round(12+168*i/47)+" 88% 68%)";
+      for(let j=0;j<rows;j++){
+        c.globalAlpha=j<n?1:j===0?.34:.084;
+        c.fillRect(i*14+1,h-j*8-7,11,5);
+      }
+      if(peaks[i]>1){
+        c.globalAlpha=1;c.fillStyle="#ffeac7";
+        c.fillRect(i*14+1,Math.max(0,h-Math.ceil(peaks[i])*8-3),11,3);
+      }
+    }
+    c.globalAlpha=1;
+  }
+  function watchScope(){
+    if(!AC || !jamming || scopeFrame)return;
+    meter=AC.createAnalyser();meter.fftSize=1024;
+    meter.minDecibels=-87;meter.maxDecibels=-18;meter.smoothingTimeConstant=.72;
+    levels=new Uint8Array(meter.frequencyBinCount);fxOut.connect(meter);
+    let silentSince=0;
+    function frame(t){
+      if(!jamming)return;
+      paintScope(t);
+      if(playing || peaks.some(n=>n>0))silentSince=0;
+      else if(!silentSince)silentSince=t;
+      else if(t-silentSince>1200){disconnectScope();return;}
+      scopeFrame=requestAnimationFrame(frame);
+    }
+    scopeFrame=requestAnimationFrame(frame);
+  }
+  function disconnectScope(){
+    cancelAnimationFrame(scopeFrame);scopeFrame=0;
+    if(meter){fxOut.disconnect(meter);meter=null;}
+  }
   function keepPreview(){if(active && preview)edit(()=>{},true);}
-  return {open,leave,start,halted,tick,readChain,clean,initialise,keepPreview,get active(){return active;}};
+  return {open,leave,start,halted,tick,readChain,clean,initialise,keepPreview,jamControl,setupLive,watchScope,get liveTake(){return liveTake;},get jamming(){return jamming;},get active(){return active;}};
 })();
 
 /* Sampler sessions. Only pad audio goes into local storage, never streams or unassigned takes. */
@@ -11069,7 +11422,7 @@ const sessions=(()=>{
       try{
         current=await storeBeat(snap);
         failed=false;
-        if(firstSave && !box.open && !document.querySelector("dialog[open]") && $("#notice").hidden){
+        if(firstSave && !arranger?.jamming && !box.open && !document.querySelector("dialog[open]") && $("#notice").hidden){
           setStatus("Draft saved on this device. Tap the folder for Sessions.");
         }
         firstSave=false;
@@ -11497,8 +11850,9 @@ const sessions=(()=>{
   }
 })();
 
-if(location.hash==="#song"){
-  starterReady.then(()=>arranger.open());
+if(location.hash==="#song" || location.hash==="#live"){
+  const perform=location.hash==="#live";
+  starterReady.then(()=>{arranger.open();if(perform && arranger.active)arranger.setupLive(true);});
   history.replaceState(null,"",location.pathname+location.search);
 }
 if(location.hash==="#midi"){
